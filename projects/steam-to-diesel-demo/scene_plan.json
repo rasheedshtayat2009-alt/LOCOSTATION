@@ -1,0 +1,159 @@
+{
+  "title": "The Last Steam Giants / The Diesel Challenger",
+  "topic": "The historical transition from steam to diesel locomotives, US railroads, 1936-1943",
+  "fps": 30,
+  "size": "1920x1080",
+  "scenes": [
+    {
+      "id": "s01-title",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": { "title": "LOCOSTATION", "kicker": "A railway history film", "duration": 4 },
+      "assets": [],
+      "verification_status": "n/a (title card, no sourced material)"
+    },
+    {
+      "id": "s02-chapter1",
+      "type": "chapter-transition",
+      "params": { "title": "THE LAST STEAM GIANTS", "kicker": "Part one", "duration": 3.5 },
+      "assets": [],
+      "verification_status": "n/a (chapter card)"
+    },
+    {
+      "id": "s03-steam-horizon",
+      "type": "fullscreen-footage",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/steam-to-diesel-demo/render/clips/steam_horizon_1936.mp4",
+        "caption": "GREAT PLAINS, U.S. · 1936",
+        "cameraMove": "slowPushIn"
+      },
+      "assets": ["ia:CEP515"],
+      "verification_status": "verified: public domain (archive.org stated), excerpt of 'The Plow That Broke the Plains' (1936, US Resettlement Administration)"
+    },
+    {
+      "id": "s04-cnw-clinton",
+      "type": "archival-photo",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/steam-to-diesel-demo/cache/cnw_class_h_clinton_1943/cnw_class_h_clinton_1943.jpg",
+        "duration": 7,
+        "caption": "CLINTON, IOWA · APRIL 1943",
+        "panDirection": "in"
+      },
+      "assets": ["loc:fsac.1a34807"],
+      "verification_status": "verified: US government work (FSA/OWI, Jack Delano), public domain"
+    },
+    {
+      "id": "s05-cnw-wipers",
+      "type": "archival-photo",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/steam-to-diesel-demo/cache/cnw_class_h_wipers_1943/cnw_class_h_wipers_1943.jpg",
+        "duration": 6.5,
+        "caption": "CHICAGO & NORTH WESTERN RY. · CLASS H",
+        "panDirection": "right"
+      },
+      "assets": ["loc:fsac.1a34805"],
+      "verification_status": "verified: US government work (FSA/OWI, Jack Delano), public domain"
+    },
+    {
+      "id": "s06-chapter2",
+      "type": "chapter-transition",
+      "params": { "title": "THE DIESEL CHALLENGER", "kicker": "Part two", "duration": 3.5 },
+      "assets": [],
+      "verification_status": "n/a (chapter card)"
+    },
+    {
+      "id": "s07-emd-ft-argentine",
+      "type": "archival-photo",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/steam-to-diesel-demo/cache/emd_ft_santa_fe_argentine_1943/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 7.5,
+        "caption": "ARGENTINE YARD, KANSAS CITY, KS · 1943",
+        "panDirection": "left"
+      },
+      "assets": ["loc:fsac.1a34711"],
+      "verification_status": "verified: US government work (FSA/OWI, Jack Delano), public domain; locomotive identified as EMD FT via corroborating Wikimedia Commons mirror caption"
+    },
+    {
+      "id": "s08-diesel-exterior",
+      "type": "fullscreen-footage",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/steam-to-diesel-demo/render/clips/diesel_exterior_1940.mp4",
+        "caption": "STREAMLINED DIESEL-ELECTRIC LOCOMOTIVE · 1940",
+        "cameraMove": "slowPushIn"
+      },
+      "assets": ["ia:passenger_train/passenger_train.mp4"],
+      "verification_status": "verified: public domain (archive.org stated); 'diesel-electric' stated in the film's own narration. Manufacturer/model NOT named in the source and is deliberately not claimed here."
+    },
+    {
+      "id": "s09-diesel-engineroom",
+      "type": "fullscreen-footage",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/steam-to-diesel-demo/render/clips/diesel_engineroom_1940.mp4",
+        "caption": "DIESEL PRIME MOVER · ENGINE ROOM, 1940",
+        "cameraMove": "static"
+      },
+      "assets": ["ia:passenger_train/passenger_train.mp4"],
+      "verification_status": "verified: same source film as s08; cylinder count not claimed (not reliably countable from the source frame)"
+    },
+    {
+      "id": "s10-engineering-cutaway",
+      "type": "engineering-cutaway",
+      "params": {
+        "duration": 11,
+        "title": "TRACTIVE POWER: TWO WAYS TO TURN A WHEEL",
+        "leftLabel": "STEAM — cylinder drives the wheel directly through a connecting rod and crank",
+        "rightLabel": "DIESEL-ELECTRIC — the engine turns a generator; electric current turns a traction motor at the wheel"
+      },
+      "assets": [],
+      "verification_status": "original schematic, explicitly labeled illustrative, not a measured drawing of any specific locomotive (no CAD/blueprint source available for this demo)"
+    },
+    {
+      "id": "s11-patent",
+      "type": "document-reveal",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/steam-to-diesel-demo/render/images/patent_all-1.jpg",
+        "duration": 7,
+        "caption": "U.S. PATENT 2,304,895 · R. M. DILWORTH · 1942",
+        "focusRegion": { "x": 0.15, "y": 0.55, "w": 0.65, "h": 0.33 }
+      },
+      "assets": ["patent:US2304895A"],
+      "verification_status": "verified (medium confidence): US patent publication, not protected by copyright; Dilworth led the EMD FT design team in this period"
+    },
+    {
+      "id": "s12-route-map",
+      "type": "route-map",
+      "params": {
+        "duration": 8,
+        "title": "TWO RAILROAD TOWNS, 1943",
+        "bounds": { "lonMin": -98, "lonMax": -86, "latMin": 37, "latMax": 43 },
+        "points": [
+          { "label": "Kansas City, KS", "sublabel": "Santa Fe Argentine Yard", "lat": 39.07, "lon": -94.64, "primary": true },
+          { "label": "Clinton, Iowa", "sublabel": "C&NW Roundhouse", "lat": 41.84, "lon": -90.19, "primary": true },
+          { "label": "Chicago", "lat": 41.88, "lon": -87.63, "primary": false },
+          { "label": "Omaha", "lat": 41.26, "lon": -95.93, "primary": false }
+        ],
+        "routeBetween": [0, 1]
+      },
+      "assets": ["loc:fsac.1a34711", "loc:fsac.1a34805"],
+      "verification_status": "locations are real (named directly in the LOC source captions); plotted by approximate real latitude/longitude, explicitly labeled schematic/not to scale, no borders drawn"
+    },
+    {
+      "id": "s13-steam-echo",
+      "type": "fullscreen-footage",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/steam-to-diesel-demo/render/clips/steam_nara_1920s.mp4",
+        "caption": "U.S. NATIONAL ARCHIVES FOOTAGE",
+        "cameraMove": "static"
+      },
+      "assets": ["ia:CEP180"],
+      "verification_status": "verified: US federal government record (National Archives and Records Service), public domain"
+    },
+    {
+      "id": "s14-end-card",
+      "type": "chapter-transition",
+      "params": { "title": "LOCOSTATION", "kicker": "Thank you for watching", "duration": 5 },
+      "assets": [],
+      "verification_status": "n/a (end card)"
+    }
+  ]
+}

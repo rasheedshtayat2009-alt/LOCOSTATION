@@ -58,3 +58,44 @@ Generated from SOURCES.jsonl -- do not hand-edit; re-run the report command inst
 - **Local cache:** `/home/user/locostation/projects/steam-to-diesel-demo/cache/passenger_train_diesel_1940/passenger_train.mp4`
 - **Notes:** Full 11:13 film downloaded (h.264 mp4, ~70 MB -- picked explicitly over the 336 MB mpeg2 derivative for a reasonable demo-project cache size). Diesel-electric identification is stated in the film's own narration (verified against archive.org's auto-generated ASR transcript, line ~15: 'this big streamlined diesel electric locomotive'), not guessed from footage alone. | licenseurl explicitly public domain / CC0.
 
+## Mrs. Viola Sievers, one of the wipers at the roundhouse giving a giant "H" class locomotive a bath of live steam, Clinton, Iowa. Mrs. Sievers is the sole support of her mother and has a son-in-law in the Army
+
+- **Asset id:** `loc:fsac.1a34807`
+- **Type:** photo
+- **Source:** loc -- http://www.loc.gov/item/2017878364/
+- **Author / credit:** Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print
+- **Date:** 1943 April
+- **License:** US Government Work (FSA/OWI photograph, public domain)
+- **Commercial use:** True
+- **Subject (as stated by source):** Chicago and North Western Railway steam locomotive, named in the source caption as one of the railroad's 'giant H class locomotives' (C&NW's class H was a 4-8-4 'Northern' type; the wheel arrangement itself is general railfan knowledge, not stated in this particular caption). Mrs. Viola Sievers, a wiper, giving the locomotive a bath of live steam in the roundhouse at Clinton, Iowa, April 1943. Photographer Jack Delano, FSA/OWI collection.
+- **Spec:** 640x503 0.0s
+- **Local cache:** `/home/user/locostation/projects/steam-to-diesel-demo/cache/cnw_class_h_clinton_1943/cnw_class_h_clinton_1943.jpg`
+- **Notes:** Route/location reference: Chicago & North Western roundhouse, Clinton, Iowa (stated directly in the source caption). Part of the same April 1943 Delano assignment as several sibling LOC items (fsac.1a34804-1a34806) with near-identical captions naming the same 'H class' locomotives. | Farm Security Administration / Office of War Information photographs are US federal government work, PD in the US; rights_advisory text ('No known restrictions') is consistent with but not itself the basis for this.
+
+## C. & N.W. R.R., women wipers employed at the roundhouse cleaning one of the giant "H" class locomotives, Clinton, Iowa
+
+- **Asset id:** `loc:fsac.1a34805`
+- **Type:** photo
+- **Source:** loc -- http://www.loc.gov/item/2017878362/
+- **Author / credit:** Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print
+- **Date:** 1943 April
+- **License:** US Government Work (FSA/OWI photograph, public domain)
+- **Commercial use:** True
+- **Subject (as stated by source):** Chicago and North Western Railway steam locomotive, named in the source caption as one of the railroad's 'giant H class locomotives' (C&NW's class H was a 4-8-4 'Northern' type; wheel arrangement is general railfan knowledge, not stated in this caption). 'C. & N.W. R.R., women wipers employed at the roundhouse cleaning one of the giant H class locomotives, Clinton, Iowa.' Photographer Jack Delano, FSA/OWI collection, April 1943.
+- **Spec:** 640x504 0.0s
+- **Local cache:** `/home/user/locostation/projects/steam-to-diesel-demo/cache/cnw_class_h_wipers_1943/cnw_class_h_wipers_1943.jpg`
+- **Notes:** Companion image to cnw_class_h_clinton_1943 (fsac.1a34807) from the same Delano assignment -- a wider view of the same locomotive class and location. Route/location reference: Chicago & North Western roundhouse, Clinton, Iowa. | Farm Security Administration / Office of War Information photographs are US federal government work, PD in the US; rights_advisory text ('No known restrictions') is consistent with but not itself the basis for this.
+
+## Dynamic Braking and Control System (US Patent 2,304,895)
+
+- **Asset id:** `patent:US2304895A`
+- **Type:** document
+- **Source:** google_patents -- https://patents.google.com/patent/US2304895A/en
+- **Author / credit:** Richard M. Dilworth (inventor; chief engineer, Electro-Motive Division, who led the EMD FT design team), assignor to General Motors Corporation
+- **Date:** filed 1942-04-09, granted 1942-12-15
+- **License:** US patent document (granted/published by the USPTO) -- not protected by copyright; an official US government publication
+- **Commercial use:** True
+- **Subject (as stated by source):** A dynamic-braking and motor-control circuit for diesel-electric locomotives, filed by Richard M. Dilworth (General Motors / Electro-Motive Division) in April 1942, in the same period and by the same engineer credited with leading the EMD FT design team. Technical drawings (schematic control diagrams) on sheets 1-2.
+- **Local cache:** `/home/user/locostation/projects/steam-to-diesel-demo/cache/dilworth_dynamic_braking_patent_1942/US2304895.pdf`
+- **Notes:** Found via Google Patents' own search API (patents.google.com/xhr/query), not via this engine's ia/commons/loc adapters (no Google Patents adapter exists yet -- out of scope for this build per the brief). License reasoning: granted US patent specifications and drawings, as published by the USPTO, are official government publications and not subject to copyright (distinct from any patent *rights* in the invention itself, which have long since expired -- granted 1942, patents of that era had a 17-year term). Confidence is medium rather than high because this reasoning is this engine's own (grounded in well-established US patent-publication practice, not in a specific license field the source states), unlike the LOC/archive.org/Commons judge_rights() functions which only read an explicit license field.
+
