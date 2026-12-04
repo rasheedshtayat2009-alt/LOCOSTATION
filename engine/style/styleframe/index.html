@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LOCOSTATION — style frame</title>
+<style>
+  /* Fonts pinned locally from google/fonts (OFL) — see /engine/assets/fonts/CREDITS.md */
+  @font-face { font-family: 'Barlow Condensed'; src: url('../../assets/fonts/BarlowCondensed-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Barlow Condensed'; src: url('../../assets/fonts/BarlowCondensed-SemiBold.ttf') format('truetype'); font-weight: 600; }
+  @font-face { font-family: 'Barlow Condensed'; src: url('../../assets/fonts/BarlowCondensed-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url('../../assets/fonts/Inter-Variable.ttf') format('truetype-variations'); font-weight: 100 900; }
+  @font-face { font-family: 'IBM Plex Mono'; src: url('../../assets/fonts/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'IBM Plex Mono'; src: url('../../assets/fonts/IBMPlexMono-Medium.ttf') format('truetype'); font-weight: 500; }
+
+  :root {
+    --steel-black: #101820;
+    --industrial-gray: #34434D;
+    --historical-ivory: #E7E2D6;
+    --warm-copper: #C69A52;
+    --rust-accent: #A84B32;
+  }
+  html, body { margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: var(--steel-black); }
+  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+  /* ---- background: a placeholder "aged archival photograph" --------------
+     There is no real archive photo on hand for this draft; this canvas is a
+     clearly-synthetic stand-in (a soft steel-toned gradient, a vignette and a
+     grain layer) only to prove the composition's palette and type. A real
+     film must replace this with an actual licensed/public-domain archival
+     photograph or footage frame, per STYLE.md §2 and §9 (never a faked grade). */
+  #bg { position: absolute; inset: 0; }
+  canvas { display: block; }
+
+  /* ---- type treatment ----------------------------------------------- */
+  #type-layer {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 160px 120px 160px;
+    box-sizing: border-box;
+  }
+  .tech-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm-copper);
+    margin: 0 0 22px 0;
+  }
+  .tech-label .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--warm-copper);
+    margin-right: 14px;
+    transform: translateY(-2px);
+  }
+  h1.headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 148px;
+    line-height: 1.0;
+    letter-spacing: 0.5px;
+    color: var(--historical-ivory);
+    margin: 0 0 18px 0;
+    text-shadow: 0 2px 22px rgba(16, 24, 32, 0.55);
+  }
+  p.subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.3;
+    color: var(--historical-ivory);
+    opacity: 0.86;
+    max-width: 1300px;
+    margin: 0 0 46px 0;
+  }
+  .rule {
+    width: 120px; height: 3px;
+    background: var(--rust-accent);
+    margin-bottom: 30px;
+  }
+  #corner-mark {
+    position: absolute; top: 64px; left: 160px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--historical-ivory);
+    opacity: 0.55;
+    text-transform: uppercase;
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+      rgba(16,24,32,0) 45%,
+      rgba(16,24,32,0.18) 78%,
+      rgba(16,24,32,0.5) 100%);
+  }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <div id="bg"><canvas id="bgCanvas" width="1920" height="1080"></canvas></div>
+    <div id="vignette"></div>
+    <div id="corner-mark">LOCOSTATION — Cinematic Railway Heritage</div>
+    <div id="type-layer">
+      <div class="tech-label"><span class="dot"></span>No. 844 &middot; 4-8-4 &middot; BUILT 1944</div>
+      <h1 class="headline">THE LAST STEAM GIANTS</h1>
+      <div class="rule"></div>
+      <p class="subtitle">A restrained look at the locomotives that outlasted the age of steam — archival footage and photographs, treated naturally, held long enough to read.</p>
+    </div>
+  </div>
+
+  <script>
+    // Draws a plausible monochrome "aged photograph" placeholder: a steel-toned
+    // gradient standing in for a railway-yard archival still, with a seeded
+    // grain layer and soft vignette. This is a deliberate, clearly-synthetic
+    // placeholder for this draft style frame — not a real archival photograph.
+    // (Grain/vignette approach is a from-scratch Canvas2D take on the same idea
+    // described in vendor/lemo-opuscar/styles/kino-montage/STYLE.md §2 — "a fixed
+    // seeded noise canvas multiplied over the frame" — written independently here.)
+    const c = document.getElementById('bgCanvas');
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+
+    // base tonal gradient: steel black at top, industrial gray midtone, settling
+    // toward a slightly lighter horizon band (stands in for a yard / sky line)
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0.0, '#0c1116');
+    grad.addColorStop(0.45, '#232e36');
+    grad.addColorStop(0.62, '#3b4750');
+    grad.addColorStop(0.75, '#2a343c');
+    grad.addColorStop(1.0, '#141b21');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // a few soft diagonal "light shaft" bands, like light through a shop roof,
+    // to break up the flat gradient without inventing a specific scene
+    ctx.save();
+    ctx.globalAlpha = 0.05;
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = '#e7e2d6';
+      ctx.beginPath();
+      const x = i * 420 - 200;
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + 180, 0);
+      ctx.lineTo(x + 520, H);
+      ctx.lineTo(x + 340, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // a simple silhouette suggestion of a locomotive boiler + wheel, kept
+    // abstract on purpose (this is a placeholder, not a real photograph)
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = '#0a0d10';
+    ctx.beginPath();
+    ctx.ellipse(1480, 760, 520, 120, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1180, 860, 130, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1560, 870, 150, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // fixed-seed grain: deterministic PRNG so the frame is reproducible
+    let seed = 1337;
+    function rand() {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    }
+    const grainCanvas = document.createElement('canvas');
+    grainCanvas.width = W; grainCanvas.height = H;
+    const gctx = grainCanvas.getContext('2d');
+    const imgData = gctx.createImageData(W, H);
+    for (let i = 0; i < imgData.data.length; i += 4) {
+      const v = Math.floor(rand() * 255);
+      imgData.data[i] = v; imgData.data[i + 1] = v; imgData.data[i + 2] = v;
+      imgData.data[i + 3] = 255;
+    }
+    gctx.putImageData(imgData, 0, 0);
+    ctx.save();
+    ctx.globalAlpha = 0.06; // matches tokens.mjs motion.grainOpacity default
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.drawImage(grainCanvas, 0, 0);
+    ctx.restore();
+  </script>
+</body>
+</html>

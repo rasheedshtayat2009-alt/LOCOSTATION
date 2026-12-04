@@ -1,0 +1,20 @@
+{
+ "slug": "locostation-railway",
+ "en": "LOCOSTATION — Cinematic Railway Heritage",
+ "cn": "铁路历史电影纪录片",
+ "category_en": "Edit & Documentary",
+ "category_cn": "剪辑纪实",
+ "based_on": "kino-montage",
+ "borrows": [
+  "archive-lighttable",
+  "precise-mechanism"
+ ],
+ "created": "2026-12-04",
+ "line": "A steel-and-ivory documentary look that treats real railway footage and photographs naturally, lets a slow push-in and a held frame carry the history, and never shouts it in constructivist red.",
+ "line_cn": "钢铁与象牙色调的纪录片质感：以自然的方式呈现真实的铁路影像与照片，用缓慢推近与沉静的定格讲述历史，而不是用构成主义的红色呐喊。",
+ "uses": [
+  "Locomotive and railway heritage histories",
+  "Industrial anniversaries and restorations",
+  "Museum and archive railway collections"
+ ]
+}
