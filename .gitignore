@@ -1,0 +1,11 @@
+node_modules/
+*.mp4
+*.mov
+*.wav
+*.mp3
+projects/*/cache/
+projects/*/render/
+engine/assets/fonts/*.ttf
+engine/assets/fonts/*.otf
+*.log
+.DS_Store
