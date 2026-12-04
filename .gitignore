@@ -9,3 +9,4 @@ engine/assets/fonts/*.ttf
 engine/assets/fonts/*.otf
 *.log
 .DS_Store
+__pycache__/
