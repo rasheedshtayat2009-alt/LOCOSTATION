@@ -1,0 +1,170 @@
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s01-title.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s01-title.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s01-title.html (8093 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s01-title.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s01-title.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4s fps=30 frames=120 size=1920x1080 encoder=libx264
+[capture] frame 0/120  0.1s
+[capture] frame 60/120  4.3s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s01-title.mp4  (120 frames, 10.6s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s02-chapter1.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s02-chapter1.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s02-chapter1.html (8091 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s02-chapter1.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s02-chapter1.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.5s fps=30 frames=105 size=1920x1080 encoder=libx264
+[capture] frame 0/105  0.1s
+[capture] frame 60/105  4.1s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s02-chapter1.mp4  (105 frames, 9.4s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s03-steam-horizon.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s03-steam-horizon.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s03-steam-horizon.html (7771 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s03-steam-horizon.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s03-steam-horizon.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.942267s fps=30 frames=268 size=1920x1080 encoder=libx264
+[capture] frame 0/268  0.1s
+[capture] frame 60/268  7.9s
+[capture] frame 120/268  21.2s
+[capture] frame 180/268  31.5s
+[capture] frame 240/268  45.2s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s03-steam-horizon.mp4  (268 frames, 52.4s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s04-cnw-clinton.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s04-cnw-clinton.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s04-cnw-clinton.html (8162 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s04-cnw-clinton.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s04-cnw-clinton.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7s fps=30 frames=210 size=1920x1080 encoder=libx264
+[capture] frame 0/210  0.1s
+[capture] frame 60/210  4.7s
+[capture] frame 120/210  9.2s
+[capture] frame 180/210  14.1s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s04-cnw-clinton.mp4  (210 frames, 18.1s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s05-cnw-wipers.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s05-cnw-wipers.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s05-cnw-wipers.html (8176 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s05-cnw-wipers.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s05-cnw-wipers.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=6.5s fps=30 frames=195 size=1920x1080 encoder=libx264
+[capture] frame 0/195  0.1s
+[capture] frame 60/195  4.6s
+[capture] frame 120/195  9.7s
+[capture] frame 180/195  14.7s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s05-cnw-wipers.mp4  (195 frames, 17.9s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s06-chapter2.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s06-chapter2.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s06-chapter2.html (8091 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s06-chapter2.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s06-chapter2.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.5s fps=30 frames=105 size=1920x1080 encoder=libx264
+[capture] frame 0/105  0.1s
+[capture] frame 60/105  3.8s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s06-chapter2.mp4  (105 frames, 9.0s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s07-emd-ft-argentine.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s07-emd-ft-argentine.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s07-emd-ft-argentine.html (8190 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s07-emd-ft-argentine.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s07-emd-ft-argentine.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7.5s fps=30 frames=225 size=1920x1080 encoder=libx264
+[capture] frame 0/225  0.1s
+[capture] frame 60/225  4.6s
+[capture] frame 120/225  9.0s
+[capture] frame 180/225  13.8s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s07-emd-ft-argentine.mp4  (225 frames, 18.6s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s08-diesel-exterior.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s08-diesel-exterior.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s08-diesel-exterior.html (7793 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s08-diesel-exterior.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s08-diesel-exterior.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.008s fps=30 frames=240 size=1920x1080 encoder=libx264
+[capture] frame 0/240  0.1s
+[capture] frame 60/240  6.4s
+[capture] frame 120/240  15.7s
+[capture] frame 180/240  23.5s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s08-diesel-exterior.mp4  (240 frames, 33.3s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s09-diesel-engineroom.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s09-diesel-engineroom.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s09-diesel-engineroom.html (7784 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s09-diesel-engineroom.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s09-diesel-engineroom.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.008s fps=30 frames=240 size=1920x1080 encoder=libx264
+[capture] frame 0/240  0.1s
+[capture] frame 60/240  5.8s
+[capture] frame 120/240  14.1s
+[capture] frame 180/240  22.2s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s09-diesel-engineroom.mp4  (240 frames, 33.2s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs engineering-cutaway /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s10-engineering-cutaway.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s10-engineering-cutaway.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s10-engineering-cutaway.html (15348 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s10-engineering-cutaway.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s10-engineering-cutaway.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=11s fps=30 frames=330 size=1920x1080 encoder=libx264
+[capture] frame 0/330  0.1s
+[capture] frame 60/330  3.7s
+[capture] frame 120/330  7.9s
+[capture] frame 180/330  12.1s
+[capture] frame 240/330  16.3s
+[capture] frame 300/330  20.4s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s10-engineering-cutaway.mp4  (330 frames, 24.4s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs document-reveal /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s11-patent.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s11-patent.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s11-patent.html (8479 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s11-patent.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s11-patent.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7s fps=30 frames=210 size=1920x1080 encoder=libx264
+[capture] frame 0/210  0.1s
+[capture] frame 60/210  5.0s
+[capture] frame 120/210  10.3s
+[capture] frame 180/210  15.6s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s11-patent.mp4  (210 frames, 20.3s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs route-map /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s12-route-map.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s12-route-map.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s12-route-map.html (10509 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s12-route-map.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s12-route-map.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8s fps=30 frames=240 size=1920x1080 encoder=libx264
+[capture] frame 0/240  0.1s
+[capture] frame 60/240  3.8s
+[capture] frame 120/240  7.9s
+[capture] frame 180/240  12.0s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s12-route-map.mp4  (240 frames, 17.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s13-steam-echo.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s13-steam-echo.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s13-steam-echo.html (7770 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s13-steam-echo.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s13-steam-echo.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.1041s fps=30 frames=123 size=1920x1080 encoder=libx264
+[capture] frame 0/123  0.1s
+[capture] frame 60/123  8.4s
+[capture] frame 120/123  21.6s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s13-steam-echo.mp4  (123 frames, 24.6s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s14-end-card.params.json /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s14-end-card.html
+wrote /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s14-end-card.html (8093 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/pages/s14-end-card.html /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s14-end-card.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5s fps=30 frames=150 size=1920x1080 encoder=libx264
+[capture] frame 0/150  0.1s
+[capture] frame 60/150  4.4s
+[capture] frame 120/150  8.5s
+[capture] done: /home/user/locostation/projects/steam-to-diesel-demo/render/segments/s14-end-card.mp4  (150 frames, 12.7s)
+
+$ node /home/user/locostation/engine/render/assemble.mjs /home/user/locostation/projects/steam-to-diesel-demo/render/segments.txt /home/user/locostation/projects/steam-to-diesel-demo/render/assembled_silent.mp4
+[assemble] probing 14 segment(s)...
+[assemble] all segments match: {"codec":"h264","width":1920,"height":1080,"fps":"30/1","pix_fmt":"yuv420p"}
+[assemble] done: /home/user/locostation/projects/steam-to-diesel-demo/render/assembled_silent.mp4
+
+Assembled silent cut: /home/user/locostation/projects/steam-to-diesel-demo/render/assembled_silent.mp4
