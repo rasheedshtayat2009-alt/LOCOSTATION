@@ -34,8 +34,8 @@ def run_module(module, args_list):
 
 MANUAL_ONLY_ITEMS = [
     "Final subjective judgment on whether narration timing *feels* right against picture "
-    "(automated narration-sync checks, once built, can verify numeric alignment against a "
-    "forced-alignment timestamp file, but not editorial pacing judgment).",
+    "(the automated narration-sync check below verifies numeric alignment against a "
+    "forced-alignment timestamp file when one is supplied, but not editorial pacing judgment).",
     "True kinematic/engineering correctness of any mechanical diagram (see mechanical_plausibility.py's "
     "own scope note -- only parameter sanity is automated).",
     "Historical-period and locomotive-model verification for any asset not already verified at "
@@ -59,6 +59,9 @@ def main():
     ap.add_argument("--project-root", default=".")
     ap.add_argument("--segments-dir", default=None)
     ap.add_argument("--expected-duration", type=float, default=None)
+    ap.add_argument("--alignment", default=None,
+                     help="path to a forced-alignment JSON (engine/alignment/align.py output), "
+                          "for the narration-sync check; omit if this project has no recorded VO yet")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -101,6 +104,10 @@ def main():
         vc_args += ["--segments-dir", args.segments_dir]
     rc, out, err = run_module("visual_consistency.py", vc_args)
     record("Visual consistency across scene cuts", out, False)  # flag-only, never hard-fails
+
+    ns_args = [args.scene_plan] + (["--alignment", args.alignment] if args.alignment else [])
+    rc, out, err = run_module("narration_sync.py", ns_args)
+    record("Narration-sync (scene duration vs. real forced-alignment timing)", out, rc != 0)
 
     report = []
     report.append(f"# LOCOSTATION Quality Report: {os.path.basename(args.video)}\n")
