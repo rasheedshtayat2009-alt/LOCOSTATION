@@ -1,0 +1,357 @@
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s01-autumn-nineteen-thirty.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s01-autumn-nineteen-thirty.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s01-autumn-nineteen-thirty.html (8233 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s01-autumn-nineteen-thirty.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s01-autumn-nineteen-thirty.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=12.84s fps=30 frames=385 size=1920x1080 encoder=libx264
+[capture] frame 0/385  0.2s
+[capture] frame 60/385  6.2s
+[capture] frame 120/385  12.2s
+[capture] frame 180/385  18.5s
+[capture] frame 240/385  24.5s
+[capture] frame 300/385  30.5s
+[capture] frame 360/385  36.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s01-autumn-nineteen-thirty.mp4  (385 frames, 41.3s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s02-it-was-demonstrator.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s02-it-was-demonstrator.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s02-it-was-demonstrator.html (8234 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s02-it-was-demonstrator.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s02-it-was-demonstrator.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=11.8s fps=30 frames=354 size=1920x1080 encoder=libx264
+[capture] frame 0/354  0.1s
+[capture] frame 60/354  6.0s
+[capture] frame 120/354  12.0s
+[capture] frame 180/354  18.4s
+[capture] frame 240/354  24.5s
+[capture] frame 300/354  30.5s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s02-it-was-demonstrator.mp4  (354 frames, 37.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s03-railroads-era-knew.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s03-railroads-era-knew.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s03-railroads-era-knew.html (8236 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s03-railroads-era-knew.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s03-railroads-era-knew.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=11.28s fps=30 frames=338 size=1920x1080 encoder=libx264
+[capture] frame 0/338  0.1s
+[capture] frame 60/338  5.9s
+[capture] frame 120/338  12.1s
+[capture] frame 180/338  18.1s
+[capture] frame 240/338  24.3s
+[capture] frame 300/338  30.6s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s03-railroads-era-knew.mp4  (338 frames, 36.0s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s04-electro-motive-did.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s04-electro-motive-did.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s04-electro-motive-did.html (8232 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s04-electro-motive-did.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s04-electro-motive-did.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.72s fps=30 frames=142 size=1920x1080 encoder=libx264
+[capture] frame 0/142  0.1s
+[capture] frame 60/142  5.8s
+[capture] frame 120/142  11.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s04-electro-motive-did.mp4  (142 frames, 16.3s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s05-chapter-geography-route.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s05-chapter-geography-route.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s05-chapter-geography-route.html (8069 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s05-chapter-geography-route.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s05-chapter-geography-route.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264
+[capture] frame 0/90  0.1s
+[capture] frame 60/90  6.2s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s05-chapter-geography-route.mp4  (90 frames, 12.1s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s06-it-sent-demonstrator.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s06-it-sent-demonstrator.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s06-it-sent-demonstrator.html (8235 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s06-it-sent-demonstrator.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s06-it-sent-demonstrator.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=15.24s fps=30 frames=457 size=1920x1080 encoder=libx264
+[capture] frame 0/457  0.1s
+[capture] frame 60/457  5.8s
+[capture] frame 120/457  11.8s
+[capture] frame 180/457  18.2s
+[capture] frame 240/457  24.2s
+[capture] frame 300/457  30.2s
+[capture] frame 360/457  36.4s
+[capture] frame 420/457  42.7s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s06-it-sent-demonstrator.mp4  (457 frames, 48.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s07-tour-lasted-more.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s07-tour-lasted-more.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s07-tour-lasted-more.html (8234 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s07-tour-lasted-more.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s07-tour-lasted-more.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=16.24s fps=30 frames=487 size=1920x1080 encoder=libx264
+[capture] frame 0/487  0.1s
+[capture] frame 60/487  5.6s
+[capture] frame 120/487  11.5s
+[capture] frame 180/487  17.1s
+[capture] frame 240/487  23.1s
+[capture] frame 300/487  29.0s
+[capture] frame 360/487  35.1s
+[capture] frame 420/487  41.0s
+[capture] frame 480/487  46.7s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s07-tour-lasted-more.mp4  (487 frames, 49.2s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s08-chapter-engineering-mechanical.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s08-chapter-engineering-mechanical.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s08-chapter-engineering-mechanical.html (8071 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s08-chapter-engineering-mechanical.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s08-chapter-engineering-mechanical.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264
+[capture] frame 0/90  0.1s
+[capture] frame 60/90  6.0s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s08-chapter-engineering-mechanical.mp4  (90 frames, 11.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s09-steam-locomotives-were.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s09-steam-locomotives-were.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s09-steam-locomotives-were.html (7870 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s09-steam-locomotives-were.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s09-steam-locomotives-were.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=13.72s fps=30 frames=412 size=1920x1080 encoder=libx264
+[capture] frame 0/412  0.1s
+[capture] frame 60/412  18.6s
+[capture] frame 120/412  39.8s
+[capture] frame 180/412  64.6s
+[capture] frame 240/412  82.2s
+[capture] frame 300/412  103.0s
+[capture] frame 360/412  128.2s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s09-steam-locomotives-were.mp4  (412 frames, 145.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s10-ft-by-contrast.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s10-ft-by-contrast.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s10-ft-by-contrast.html (8233 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s10-ft-by-contrast.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s10-ft-by-contrast.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=13.64s fps=30 frames=409 size=1920x1080 encoder=libx264
+[capture] frame 0/409  0.1s
+[capture] frame 60/409  5.5s
+[capture] frame 120/409  11.5s
+[capture] frame 180/409  17.2s
+[capture] frame 240/409  23.3s
+[capture] frame 300/409  29.3s
+[capture] frame 360/409  35.2s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s10-ft-by-contrast.mp4  (409 frames, 42.1s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs mechanical-cutaway /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s11-railroad-officials-who.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s11-railroad-officials-who.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s11-railroad-officials-who.html (12047 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s11-railroad-officials-who.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s11-railroad-officials-who.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=13.32s fps=30 frames=400 size=1920x1080 encoder=libx264
+[capture] frame 0/400  0.1s
+[capture] frame 60/400  4.8s
+[capture] frame 120/400  9.9s
+[capture] frame 180/400  15.3s
+[capture] frame 240/400  20.5s
+[capture] frame 300/400  25.4s
+[capture] frame 360/400  30.8s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s11-railroad-officials-who.mp4  (400 frames, 37.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s12-mountain-grades-particular.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s12-mountain-grades-particular.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s12-mountain-grades-particular.html (8235 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s12-mountain-grades-particular.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s12-mountain-grades-particular.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=11.44s fps=30 frames=343 size=1920x1080 encoder=libx264
+[capture] frame 0/343  0.1s
+[capture] frame 60/343  5.9s
+[capture] frame 120/343  11.5s
+[capture] frame 180/343  17.2s
+[capture] frame 240/343  23.3s
+[capture] frame 300/343  29.0s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s12-mountain-grades-particular.mp4  (343 frames, 34.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s13-chapter-geography-route.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s13-chapter-geography-route.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s13-chapter-geography-route.html (8069 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s13-chapter-geography-route.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s13-chapter-geography-route.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264
+[capture] frame 0/90  0.1s
+[capture] frame 60/90  6.5s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s13-chapter-geography-route.mp4  (90 frames, 12.2s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s14-santa-fe-was.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s14-santa-fe-was.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s14-santa-fe-was.html (8236 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s14-santa-fe-was.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s14-santa-fe-was.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=19.32s fps=30 frames=580 size=1920x1080 encoder=libx264
+[capture] frame 0/580  0.1s
+[capture] frame 60/580  5.9s
+[capture] frame 120/580  11.8s
+[capture] frame 180/580  17.9s
+[capture] frame 240/580  23.5s
+[capture] frame 300/580  29.6s
+[capture] frame 360/580  35.9s
+[capture] frame 420/580  42.0s
+[capture] frame 480/580  47.3s
+[capture] frame 540/580  53.1s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s14-santa-fe-was.mp4  (580 frames, 58.4s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s15-great-northern-running.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s15-great-northern-running.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s15-great-northern-running.html (7782 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s15-great-northern-running.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s15-great-northern-running.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.84s fps=30 frames=265 size=1920x1080 encoder=libx264
+[capture] frame 0/265  0.1s
+[capture] frame 60/265  8.9s
+[capture] frame 120/265  21.7s
+[capture] frame 180/265  31.7s
+[capture] frame 240/265  44.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s15-great-northern-running.mp4  (265 frames, 53.0s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s16-chapter-people-labor.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s16-chapter-people-labor.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s16-chapter-people-labor.html (8070 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s16-chapter-people-labor.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s16-chapter-people-labor.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264
+[capture] frame 0/90  0.1s
+[capture] frame 60/90  6.7s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s16-chapter-people-labor.mp4  (90 frames, 12.7s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs historical-reconstruction /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s17-other-railroads-watched.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s17-other-railroads-watched.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s17-other-railroads-watched.html (10244 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s17-other-railroads-watched.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s17-other-railroads-watched.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=6.52s fps=30 frames=196 size=1920x1080 encoder=libx264
+[capture] frame 0/196  0.1s
+[capture] frame 60/196  5.3s
+[capture] frame 120/196  10.7s
+[capture] frame 180/196  15.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s17-other-railroads-watched.mp4  (196 frames, 19.8s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs historical-reconstruction /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s18-economics-behind-these.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s18-economics-behind-these.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s18-economics-behind-these.html (10207 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s18-economics-behind-these.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s18-economics-behind-these.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.36s fps=30 frames=131 size=1920x1080 encoder=libx264
+[capture] frame 0/131  0.1s
+[capture] frame 60/131  5.3s
+[capture] frame 120/131  10.6s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s18-economics-behind-these.mp4  (131 frames, 13.8s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs chapter-transition /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s19-chapter-engineering-mechanical.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s19-chapter-engineering-mechanical.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s19-chapter-engineering-mechanical.html (8071 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s19-chapter-engineering-mechanical.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s19-chapter-engineering-mechanical.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264
+[capture] frame 0/90  0.1s
+[capture] frame 60/90  6.5s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s19-chapter-engineering-mechanical.mp4  (90 frames, 11.8s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs engineering-cutaway /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s20-diesel-electric-locomotive.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s20-diesel-electric-locomotive.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s20-diesel-electric-locomotive.html (15371 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s20-diesel-electric-locomotive.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s20-diesel-electric-locomotive.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=13.16s fps=30 frames=395 size=1920x1080 encoder=libx264
+[capture] frame 0/395  0.1s
+[capture] frame 60/395  5.7s
+[capture] frame 120/395  11.4s
+[capture] frame 180/395  17.2s
+[capture] frame 240/395  23.1s
+[capture] frame 300/395  28.8s
+[capture] frame 360/395  33.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s20-diesel-electric-locomotive.mp4  (395 frames, 39.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s21-multiple-unit-control.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s21-multiple-unit-control.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s21-multiple-unit-control.html (8232 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s21-multiple-unit-control.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s21-multiple-unit-control.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=9.92s fps=30 frames=298 size=1920x1080 encoder=libx264
+[capture] frame 0/298  0.1s
+[capture] frame 60/298  5.7s
+[capture] frame 120/298  11.6s
+[capture] frame 180/298  17.8s
+[capture] frame 240/298  23.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s21-multiple-unit-control.mp4  (298 frames, 31.6s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs historical-reconstruction /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s22-fuel-oil-could.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s22-fuel-oil-could.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s22-fuel-oil-could.html (10269 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s22-fuel-oil-could.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s22-fuel-oil-could.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.4s fps=30 frames=252 size=1920x1080 encoder=libx264
+[capture] frame 0/252  0.1s
+[capture] frame 60/252  5.3s
+[capture] frame 120/252  10.7s
+[capture] frame 180/252  15.7s
+[capture] frame 240/252  21.1s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s22-fuel-oil-could.mp4  (252 frames, 24.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs mechanical-cutaway /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s23-none-made-diesel.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s23-none-made-diesel.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s23-none-made-diesel.html (12034 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s23-none-made-diesel.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s23-none-made-diesel.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.16s fps=30 frames=95 size=1920x1080 encoder=libx264
+[capture] frame 0/95  0.1s
+[capture] frame 60/95  5.5s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s23-none-made-diesel.mp4  (95 frames, 11.3s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs fullscreen-footage /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s24-outbreak-second-world.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s24-outbreak-second-world.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s24-outbreak-second-world.html (7870 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s24-outbreak-second-world.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s24-outbreak-second-world.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=14.32s fps=30 frames=430 size=1920x1080 encoder=libx264
+[capture] frame 0/430  0.1s
+[capture] frame 60/430  18.7s
+[capture] frame 120/430  40.1s
+[capture] frame 180/430  64.5s
+[capture] frame 240/430  82.8s
+[capture] frame 300/430  104.1s
+[capture] frame 360/430  128.4s
+[capture] frame 420/430  145.9s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s24-outbreak-second-world.mp4  (430 frames, 152.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s25-but-once-war.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s25-but-once-war.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s25-but-once-war.html (8234 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s25-but-once-war.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s25-but-once-war.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=12.4s fps=30 frames=372 size=1920x1080 encoder=libx264
+[capture] frame 0/372  0.1s
+[capture] frame 60/372  5.7s
+[capture] frame 120/372  11.3s
+[capture] frame 180/372  17.2s
+[capture] frame 240/372  22.9s
+[capture] frame 300/372  28.6s
+[capture] frame 360/372  34.3s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s25-but-once-war.mp4  (372 frames, 37.5s)
+
+$ node /home/user/locostation/engine/scenes/build_page.mjs archival-photo /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s26-through-late-nineteen.params.json /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s26-through-late-nineteen.html
+wrote /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s26-through-late-nineteen.html (8234 bytes)
+
+$ node /home/user/locostation/engine/render/capture.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/pages/s26-through-late-nineteen.html /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s26-through-late-nineteen.mp4 --fps 30 --size 1920x1080
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=19.16s fps=30 frames=575 size=1920x1080 encoder=libx264
+[capture] frame 0/575  0.1s
+[capture] frame 60/575  5.4s
+[capture] frame 120/575  11.2s
+[capture] frame 180/575  16.8s
+[capture] frame 240/575  22.5s
+[capture] frame 300/575  28.2s
+[capture] frame 360/575  33.7s
+[capture] frame 420/575  39.2s
+[capture] frame 480/575  44.8s
+[capture] frame 540/575  50.4s
+[capture] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/segments/s26-through-late-nineteen.mp4  (575 frames, 55.3s)
+
+$ node /home/user/locostation/engine/render/assemble.mjs /home/user/locostation/projects/emd-ft-dieselization-test/render/segments.txt /home/user/locostation/projects/emd-ft-dieselization-test/render/assembled_silent.mp4
+[assemble] probing 26 segment(s)...
+[assemble] all segments match: {"codec":"h264","width":1920,"height":1080,"fps":"30/1","pix_fmt":"yuv420p"}
+[assemble] done: /home/user/locostation/projects/emd-ft-dieselization-test/render/assembled_silent.mp4
+
+Assembled silent cut: /home/user/locostation/projects/emd-ft-dieselization-test/render/assembled_silent.mp4

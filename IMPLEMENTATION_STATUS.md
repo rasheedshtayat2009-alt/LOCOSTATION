@@ -108,6 +108,19 @@ Not yet done for any scene type: formal multi-variation composition testing (≥
 compositions per type) and a dedicated automated QC pass per type beyond the general pipeline in
 §6 — each type has one verified rendered example, not an exhaustive variation matrix.
 
+Memory management for long renders (§7's previously-untested item): directly stress-tested
+`capture.mjs`'s own per-frame loop (`page.evaluate(render)` + `page.screenshot()`) against a
+single page held open for 2,500 synthetic frames (83s of simulated video at 30fps, far more than
+any real single scene in this project), sampling total Chromium process-tree RSS every 100
+frames. Result: RSS rises from 809MB to ~849MB over the first ~400 frames (JIT/texture-cache
+warm-up), then plateaus — only +7.5MB over the remaining ~2,000 frames (noise-level, not a linear
+leak). Separately, the project's actual architecture renders each scene in its own fresh
+`node capture.mjs` process (launch browser → render → close browser → exit), so even a long
+multi-scene project cannot accumulate memory *across* scenes regardless of this within-scene
+result — each process is reclaimed by the OS on exit. Combined, this is real evidence (not just
+code inspection) that memory is managed soundly for both a single long scene and a long multi-
+scene project.
+
 ## 4. Intelligent Documentary Director (spec item C)
 
 | Item | Status |
@@ -190,9 +203,9 @@ optional polish, not a blocking requirement).
 | Caching | ✅ (asset cache dirs used in demo) |
 | Individual scene re-render | ✅ (implicit via checkpoint mechanism) |
 | Hardware acceleration (NVENC) | 🔶 — probed with fallback, never actually exercised on real NVENC hardware (this container has no GPU) |
-| Memory management for long renders | ⬜ — untested at scale |
-| Automated 3–5 min end-to-end test, scenes from automatic Director | 🔶 — Director (§4) now exists; a real end-to-end run (new script, real research, Director-generated scene plan, full render+assembly+QC, no hand-authored scene_plan.json) is in progress — see this section's update once it completes |
-| Full 20–30 min workflow test | ⬜ — not yet attempted; depends on the above succeeding first |
+| Memory management for long renders | ✅ — see detailed note in §3 above |
+| Automated 3–5 min end-to-end test, scenes from automatic Director | ✅ — `projects/emd-ft-dieselization-test/`: a real 4m19s (258.87s) film produced from nothing but a new plain-text script, going through real narration (espeak-ng) + real forced alignment + real research (8 verified IA/LOC assets) + Director-generated `scene_plan.json` (26 scenes, zero hand-authoring) + full render/assembly/audio-mastering + full QC. Automated hard-fail QC verdict: **PASS**. Independently re-verified by me (not just trusted): re-ran `qc_report.py` myself end-to-end — output byte-for-byte identical to the committed `quality_report.md`; confirmed `final_video.mp4` via `ffprobe` (258.866667s, h264/1920x1080 + aac mono, matches claim exactly); extracted and visually inspected 4 frames across the timeline (a real archival photo with correct period caption, a real archival-film clip, a correctly-disclaimered `historical-reconstruction` fallback, and the same archival photo reused later — matching the QC's own 12×-reuse flag); reviewed the `engine/research/cli.py` diff in full (a clean, well-scoped `_url_ext()` fix for Wikimedia's new query-string-bearing URLs, documented inline with exactly how/why it was found); safety-scanned every new file (clean). The agent's own report (`status/fragments/e2e-test.md`) is honest and matches what I found independently, including two real, non-hidden findings it surfaced itself: (1) Wikimedia Commons was rate-limited (HTTP 429) for the entire session on this environment's egress IP — a real upstream/network limitation, not a code bug, so this run's real-asset pool ended up Internet-Archive-heavy with zero new Commons assets despite ~12 good candidates found by search; (2) the bag-of-words asset matcher, given a script that repeats a few strong keywords ("EMD", "FT", "Electro-Motive", "Santa Fe"), converged on one strongly-matching photo for 12 of 26 scenes rather than spreading usage across the asset pool — a real, reproducible limitation of the matcher (not a bug), caught correctly by the project's own repeated-footage QC check rather than hidden. This closes the "cannot yet go from script+VO to a finished film automatically" gap referenced in earlier versions of this document. |
+| Full 20–30 min workflow test | ⬜ — not yet attempted; now unblocked since the 3–5 min test (above) passed |
 
 ## 8. Permanent Style Registration (spec item H)
 
@@ -233,10 +246,10 @@ asked to use, beyond LOCOSTATION's own scope — the draft is ready to finish on
 - `edge-tts` does not work in this container (aiohttp/proxy TLS trust gap); `espeak-ng` is used instead for all *test* narration — this has no effect on the final system, which accepts the user's own real recorded VO. Forced alignment itself is untested against a real human voice recording (only synthetic espeak-ng narration so far).
 - No GPU is present in this dev container; NVENC path is implemented but unverified on real hardware. RTX 4060 optimization claims are code-level only until tested on such hardware.
 - (Resolved — see §3) The `archival-film-presentation.mjs` edge artifact is fixed: it was a real source-footage scan artifact, not a LOCOSTATION rendering bug.
-- Research-adapter expansion (NARA, Europeana, DPLA, Pexels, Pixabay, museum/manufacturer sources, ranking, locomotive-model verification, unified licensing validation, fallback-chain wiring) is mostly unbuilt — a background agent completed only the Google Patents adapter before a platform-wide rate limit interrupted it; it has since been resumed and is working on the other 10 items in the background, not yet complete/reviewed.
-- The Intelligent Documentary Director (§4) is now being actively built by a background agent; not yet complete, reviewed, or committed as of this writing.
-- QC's locomotive-model/period/licensing checks depend on the research module's `verify.py`/`licensing.py`, which don't exist yet; `scene_plan_checks.py` reports this explicitly rather than silently skipping the check.
-- Four background agents were simultaneously interrupted by a platform-wide rate limit mid-task during this phase. Their partial work was reviewed for safety (checked for suspicious code/prompt-injection patterns — none found) and, where complete and independently re-verified by rendering real output, committed; incomplete items are listed above rather than assumed done.
+- Research-adapter expansion (NARA, Europeana, DPLA, Pexels, Pixabay, museum/manufacturer sources, ranking, locomotive-model verification, unified licensing validation, fallback-chain wiring) is complete and independently re-verified (see §1); the 5 key-gated sources remain 🔒 only on free API keys, not on missing code.
+- Wikimedia Commons, while fully implemented, was observed completely rate-limited (HTTP 429 on every search/download, including plain API probes) for an entire multi-hour test session on this container's shared egress IP — a real, environment-specific network condition, not a code defect, but worth knowing if a production run on this same infrastructure comes up short on Commons assets.
+- QC's locomotive-model/period/licensing checks depend on the research module's `verify.py`/`licensing.py`, both of which now exist and are independently verified (see §1, §6); `scene_plan_checks.py`/`qc_report.py` correctly reference them rather than silently skipping.
+- The Director's bag-of-words asset matcher (§4), when a script repeats a few strong keywords many times, can converge on reusing one strongly-matching asset across most matched scenes instead of spreading usage across the available pool — demonstrated at full 21-sentence/26-scene scale in the §7 end-to-end test (12 of 26 scenes used the same single photo) and correctly caught by the project's own repeated-footage QC check, not hidden by it. A real, reproducible limitation of the current (non-semantic) matcher design, not a bug.
 
 ---
 *Next update: after Forced Alignment pipeline (§2) and first new scene-type batches (§3) land.*

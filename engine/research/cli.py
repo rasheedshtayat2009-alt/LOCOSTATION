@@ -21,13 +21,40 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from . import commons, dpla, europeana, google_patents, http, ia, loc, museum_sources, nara, pexels, pixabay
 from . import licensing, ranking
 from .http import SourceBlocked
+
+
+def _url_ext(url: str, default: str) -> str:
+    """File extension for a download, read from the URL's *path* only (query
+    string / fragment stripped first).
+
+    BUG FOUND DURING THE emd-ft-dieselization-test end-to-end run (2026-12-05):
+    Wikimedia Commons' imageinfo API now appends tracking params to its `url`
+    field (e.g. `...Illinois.JPG?utm_source=commons.wikimedia.org&utm_campaign=
+    imageinfo&utm_content=original`). The old `Path(download_url).suffix`
+    call doesn't know about query strings, so it returned the garbage suffix
+    `.org&utm_campaign=imageinfo&utm_content=original` instead of `.JPG` --
+    the downloaded file (real, correct JPEG bytes) was saved with that
+    garbage string as its extension. Not fatal (ffprobe/the scene renderer
+    both read file *content*, not the extension) but a real correctness bug
+    that would confuse any extension-sniffing tool and is not the honest
+    `.jpg`/`.JPG` this project's other examples always used. Fixed by
+    stripping the query/fragment first via `urlsplit`, and only trusting the
+    result if it looks like a real short alnum extension; falls back to
+    `default` otherwise."""
+    path = urlsplit(url).path
+    suffix = Path(path).suffix
+    if suffix and len(suffix) <= 6 and re.fullmatch(r"\.[A-Za-z0-9]+", suffix):
+        return suffix
+    return default
 from .manifest import AssetRecord, append_record, build_manifest, write_credits_md
 
 _MISSING_CREDENTIAL_TYPES = (
@@ -345,7 +372,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         asset_id = f"ia:{rest}"
     elif source == "commons":
         info, rights = _resolve_commons(rest)
-        ext = Path(info["download_url"]).suffix or ".bin"
+        ext = _url_ext(info["download_url"], ".bin")
         dest = out_dir / f"{a.name}{ext}"
         dl = commons.download(rest, dest, max_mb=a.max_mb)
         asset_id = f"commons:{rest}"
@@ -353,7 +380,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         info, rights, call_number = _resolve_loc(rest)
         if not info.get("download_url"):
             sys.exit(f"no downloadable image file found for LOC id {rest}")
-        ext = Path(info["download_url"]).suffix or ".jpg"
+        ext = _url_ext(info["download_url"], ".jpg")
         dest = out_dir / f"{a.name}{ext}"
         dl = loc.download_file(info["download_url"], dest, max_mb=a.max_mb)
         asset_id = f"loc:{rest}"
@@ -375,7 +402,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
             sys.exit(f"NARA blocked (missing credential): {e}")
         if not info.get("download_url"):
             sys.exit(f"no digitalObjects.objectUrl found for NARA naId={rest}")
-        ext = Path(info["download_url"]).suffix or ".bin"
+        ext = _url_ext(info["download_url"], ".bin")
         dest = out_dir / f"{a.name}{ext}"
         dl = nara.download(info["download_url"], dest, max_mb=a.max_mb)
         asset_id = f"nara:{rest}"
@@ -386,7 +413,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
             sys.exit(f"Europeana blocked (missing credential): {e}")
         if not info.get("download_url"):
             sys.exit(f"no edmIsShownBy media URL for Europeana id={rest}")
-        ext = Path(info["download_url"]).suffix or ".bin"
+        ext = _url_ext(info["download_url"], ".bin")
         dest = out_dir / f"{a.name}{ext}"
         dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
         dl["url"] = info["download_url"]
@@ -398,7 +425,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
             sys.exit(f"DPLA blocked (missing credential): {e}")
         if not info.get("download_url"):
             sys.exit(f"no object/thumbnail URL for DPLA id={rest}")
-        ext = Path(info["download_url"]).suffix or ".bin"
+        ext = _url_ext(info["download_url"], ".bin")
         dest = out_dir / f"{a.name}{ext}"
         dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
         dl["url"] = info["download_url"]
@@ -410,7 +437,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
             sys.exit(f"Pexels blocked (missing credential): {e}")
         if not info.get("download_url"):
             sys.exit(f"no downloadable file for Pexels {rest}")
-        ext = ".mp4" if kind == "video" else (Path(info["download_url"]).suffix or ".jpg")
+        ext = ".mp4" if kind == "video" else _url_ext(info["download_url"], ".jpg")
         dest = out_dir / f"{a.name}{ext}"
         dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
         dl["url"] = info["download_url"]
@@ -422,7 +449,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
             sys.exit(f"Pixabay blocked (missing credential): {e}")
         if not info.get("download_url"):
             sys.exit(f"no downloadable file for Pixabay {rest}")
-        ext = ".mp4" if kind == "video" else (Path(info["download_url"]).suffix or ".jpg")
+        ext = ".mp4" if kind == "video" else _url_ext(info["download_url"], ".jpg")
         dest = out_dir / f"{a.name}{ext}"
         dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
         dl["url"] = info["download_url"]

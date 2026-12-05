@@ -1,0 +1,365 @@
+{
+  "title": "The FT That Changed Everything",
+  "topic": "The 1939 EMD FT demonstration tour, how railroads evaluated diesel-electric power against steam, early adopters (Santa Fe, Great Northern), the real operating economics behind dieselization, and the postwar shift away from steam through the 1940s-1950s",
+  "fps": 30,
+  "size": "1920x1080",
+  "scenes": [
+    {
+      "id": "s01-autumn-nineteen-thirty",
+      "type": "archival-photo",
+      "narration_text": "In the autumn of nineteen thirty nine, a single orange and black diesel-electric locomotive left the Electro-Motive plant in La Grange, Illinois, and changed the American railroad industry forever.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 12.84,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "in"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=5, matched terms: ['diesel-electric', 'electro-motive', 'emd']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s02-it-was-demonstrator",
+      "type": "archival-photo",
+      "narration_text": "It was demonstrator unit one-oh-three, four permanently coupled diesel units built as one semi-permanent locomotive, arranged so a single crew could control all four from one cab.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 11.8,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "left"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=3, matched terms: ['diesel', 'one', 'unit']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s03-railroads-era-knew",
+      "type": "archival-photo",
+      "narration_text": "Railroads of the era knew this machine simply as the FT, short for fourteen hundred horsepower per unit, four units coupled together for a combined rating in the thousands of horsepower.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 11.28,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "right"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=8, matched terms: ['electro-motive', 'emd', 'ft', 'hundred', 'unit']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s04-electro-motive-did",
+      "type": "archival-photo",
+      "narration_text": "Electro-Motive did not simply announce the FT and wait for orders.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 4.72,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "up"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=6, matched terms: ['electro-motive', 'emd', 'ft']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s05-chapter-geography-route",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE ROUTE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'engineering/mechanical' to 'geography/route' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s06-it-sent-demonstrator",
+      "type": "archival-photo",
+      "narration_text": "It sent the demonstrator out on a tour of railroads across the country, hauling real freight trains over real operating territory, so that skeptical motive power officials could watch it work with their own eyes rather than read about it in a sales brochure.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 15.24,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "down"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=3, matched terms: ['freight', 'motive', 'power']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s07-tour-lasted-more",
+      "type": "archival-photo",
+      "narration_text": "The tour lasted more than a year and covered a remarkable range of conditions, from the flat plains of the Midwest to the steep mountain grades of the West, because Electro-Motive wanted every railroad to see the FT handle the specific terrain that mattered to them.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 16.24,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "out"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=6, matched terms: ['electro-motive', 'emd', 'ft']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s08-chapter-engineering-mechanical",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE MACHINE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'geography/route' to 'engineering/mechanical' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s09-steam-locomotives-were",
+      "type": "fullscreen-footage",
+      "narration_text": "Steam locomotives were powerful, but a steam engine's output fell off as it worked, needed frequent stops for water and fuel, and required a roundhouse crew to inspect and service it after nearly every run.",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/grand_canyon_steam_doubleheader/acf062ae-25e0-473c-9a5f-56871b2fab921080p.mp4",
+        "duration": 13.72,
+        "caption": "GRAND CANYON RAILWAY STEAM DOUBLEHEADER (LEGACY MINUTE) (GRAND CANYON…",
+        "cameraMove": "slowPushIn"
+      },
+      "assets": [
+        "ia:nps-video-grca-grand-canyon-railway-steam-doubleheader-legacy-minute"
+      ],
+      "verification_status": "auto-selected (fullscreen-footage): matched a real video asset via asset_matcher.py -- default treatment for a plain narrative sentence with real footage; asset-matched ia:nps-video-grca-grand-canyon-railway-steam-doubleheader-legacy-minute (heuristic text-overlap score=2, matched terms: ['service', 'steam']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s10-ft-by-contrast",
+      "type": "archival-photo",
+      "narration_text": "The FT, by contrast, could be coupled to another FT and run as a single unit across divisions that previously required a locomotive change, and it did not need water towers scattered across the desert at all.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 13.64,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "in"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=7, matched terms: ['electro-motive', 'emd', 'ft', 'unit']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s11-railroad-officials-who",
+      "type": "mechanical-cutaway",
+      "narration_text": "Railroad officials who rode the demonstration trains paid close attention to tractive effort on the grades, to fuel consumption compared with coal, and to how little servicing the diesel needed between runs.",
+      "params": {
+        "duration": 13.32,
+        "title": "RAILROAD OFFICIALS WHO RODE THE DEMONSTRATION TRAINS PAID C…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (best candidate scored below MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s12-mountain-grades-particular",
+      "type": "archival-photo",
+      "narration_text": "On mountain grades in particular, the FT's ability to maintain a steady drawbar pull without the labor-intensive fire and water management of a steam locomotive was hard to ignore.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 11.44,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "left"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=6, matched terms: ['electro-motive', 'emd', 'ft']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s13-chapter-geography-route",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE ROUTE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'engineering/mechanical' to 'geography/route' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s14-santa-fe-was",
+      "type": "archival-photo",
+      "narration_text": "The Santa Fe was among the railroads most impressed by what it saw, and it became one of the earliest and largest buyers of FT units once production orders opened up, eventually assigning them to the very desert and mountain divisions where steam servicing had always been most difficult and expensive.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 19.32,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "right"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=13, matched terms: ['atsf', 'electro-motive', 'emd', 'fe', 'ft', 'one', 'santa']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s15-great-northern-running",
+      "type": "fullscreen-footage",
+      "narration_text": "The Great Northern, running trains across the Cascade and Rocky Mountain ranges, reached similar conclusions, drawn by the diesel's steadier performance on sustained grades.",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/emd-ft-dieselization-test/director_cache/clips/ia_CEP515.mp4",
+        "duration": 8.84,
+        "caption": "1936 · STEAM TRAIN PASSES ON HORIZON",
+        "cameraMove": "static"
+      },
+      "assets": [
+        "ia:CEP515"
+      ],
+      "verification_status": "auto-selected (fullscreen-footage): matched a real video asset via asset_matcher.py -- default treatment for a plain narrative sentence with real footage; asset-matched ia:CEP515 (heuristic text-overlap score=2, matched terms: ['great']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s16-chapter-people-labor",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE PEOPLE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'geography/route' to 'people/labor' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s17-other-railroads-watched",
+      "type": "historical-reconstruction",
+      "narration_text": "Other railroads watched these early adopters just as closely as they had watched the demonstrator itself.",
+      "params": {
+        "duration": 6.52,
+        "title": "OTHER RAILROADS WATCHED THESE EARLY ADOPTERS JUST…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Other railroads watched these early adopters just as closely as they had watched the demonstrator itself."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (best candidate scored below MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s18-economics-behind-these",
+      "type": "historical-reconstruction",
+      "narration_text": "The economics behind these decisions were not about raw power alone.",
+      "params": {
+        "duration": 4.36,
+        "title": "THE ECONOMICS BEHIND THESE DECISIONS WERE NOT ABO…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "The economics behind these decisions were not about raw power alone."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (best candidate scored below MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s19-chapter-engineering-mechanical",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE MACHINE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'people/labor' to 'engineering/mechanical' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s20-diesel-electric-locomotive",
+      "type": "engineering-cutaway",
+      "narration_text": "A diesel-electric locomotive could be kept in service far more of each day than a comparable steam locomotive, which spent hours out of traffic for washing out, boiler inspection, and routine maintenance.",
+      "params": {
+        "duration": 13.16,
+        "title": "A DIESEL-ELECTRIC LOCOMOTIVE COULD BE KEPT IN SERVICE FAR M…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (engineering-cutaway): sentence names both steam and diesel explicitly -- mechanism comparison schematic chosen over a single photo or fabricated numeric comparison; no asset match (best candidate scored below MIN_MATCH_SCORE=2, best unmatched score was 3); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s21-multiple-unit-control",
+      "type": "archival-photo",
+      "narration_text": "Multiple-unit control meant one engine crew could run several thousand horsepower worth of locomotives at once, cutting crew costs on heavy trains.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 9.92,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "up"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=2, matched terms: ['locomotives', 'one']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s22-fuel-oil-could",
+      "type": "historical-reconstruction",
+      "narration_text": "Fuel oil could be stored and delivered more simply than coal and water alike, especially across the dry stretches of the Southwest.",
+      "params": {
+        "duration": 8.4,
+        "title": "FUEL OIL COULD BE STORED AND DELIVERED MORE SIMPL…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Fuel oil could be stored and delivered more simply than coal and water alike, especially across the dry stretches of the Southwest."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (best candidate scored below MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s23-none-made-diesel",
+      "type": "mechanical-cutaway",
+      "narration_text": "None of this made diesel adoption instantaneous.",
+      "params": {
+        "duration": 3.16,
+        "title": "NONE OF THIS MADE DIESEL ADOPTION INSTANTANEOUS."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (best candidate scored below MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s24-outbreak-second-world",
+      "type": "fullscreen-footage",
+      "narration_text": "The outbreak of the Second World War froze new locomotive orders as factories turned to wartime production, and many railroads continued buying and running steam power well into the nineteen forties out of simple wartime necessity.",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/grand_canyon_steam_doubleheader/acf062ae-25e0-473c-9a5f-56871b2fab921080p.mp4",
+        "duration": 14.32,
+        "caption": "GRAND CANYON RAILWAY STEAM DOUBLEHEADER (LEGACY MINUTE) (GRAND CANYON…",
+        "cameraMove": "slowPushIn"
+      },
+      "assets": [
+        "ia:nps-video-grca-grand-canyon-railway-steam-doubleheader-legacy-minute"
+      ],
+      "verification_status": "auto-selected (fullscreen-footage): matched a real video asset via asset_matcher.py -- default treatment for a plain narrative sentence with real footage; asset-matched ia:nps-video-grca-grand-canyon-railway-steam-doubleheader-legacy-minute (heuristic text-overlap score=2, matched terms: ['locomotive', 'steam']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s25-but-once-war",
+      "type": "archival-photo",
+      "narration_text": "But once the war ended, the case the FT had already made on those demonstration runs became impossible to postpone, and railroad after railroad began placing large diesel orders of their own.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 12.4,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "down"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=7, matched terms: ['diesel', 'electro-motive', 'emd', 'ft']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s26-through-late-nineteen",
+      "type": "archival-photo",
+      "narration_text": "Through the late nineteen forties and into the nineteen fifties, the shift away from steam accelerated across the industry, roundhouse by roundhouse and division by division, until, within little more than a decade after the war, steam power had all but disappeared from the main lines of the United States.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/emd-ft-dieselization-test/cache/emd_ft_santa_fe_argentine_1943_reused/emd_ft_santa_fe_argentine_1943.jpg",
+        "duration": 19.16,
+        "caption": "1943 MARCH · WASHING ONE OF THE SANTA FE R.R. 54 HUNDRED HORSE POWER…",
+        "panDirection": "out"
+      },
+      "assets": [
+        "loc:fsac.1a34711"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched loc:fsac.1a34711 (heuristic text-overlap score=2, matched terms: ['power', 'roundhouse']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    }
+  ]
+}
