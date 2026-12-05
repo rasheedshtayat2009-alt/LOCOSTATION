@@ -84,14 +84,26 @@ window.render = function render(t) {
     ctx.fillRect(TRACK_L, y, barW, 44);
     ctx.restore();
 
-    // value label, IBM Plex Mono, following the bar's growing tip
+    // value label, IBM Plex Mono, following the bar's growing tip -- unless the bar fills
+    // (or nearly fills) the track, in which case a trailing label 18px past the tip would run
+    // off the right edge of the frame (found via real-world test: a bar at value==maxValue
+    // leaves no room for it); in that case draw the label right-aligned just inside the bar
+    // instead, in the ivory background color so it stays legible against the fill.
     ctx.save();
     ctx.globalAlpha = p;
-    ctx.fillStyle = COLORS.steelBlack;
     ctx.font = '500 26px ' + FONTS.mono;
-    ctx.textAlign = 'left';
     const valText = Math.round((bar.value || 0) * p).toLocaleString() + (bar.unit ? ' ' + bar.unit : '');
-    ctx.fillText(valText, TRACK_L + barW + 18, y + 32);
+    const tipX = TRACK_L + barW;
+    const textW = ctx.measureText(valText).width;
+    if (tipX + 18 + textW <= TRACK_R) {
+      ctx.fillStyle = COLORS.steelBlack;
+      ctx.textAlign = 'left';
+      ctx.fillText(valText, tipX + 18, y + 32);
+    } else {
+      ctx.fillStyle = COLORS.historicalIvory;
+      ctx.textAlign = 'right';
+      ctx.fillText(valText, tipX - 14, y + 32);
+    }
     ctx.restore();
   });
 
@@ -103,7 +115,10 @@ window.TEXTS = function TEXTS(t) {
   BARS.forEach((bar, i) => {
     const y = ROWS_TOP + i * ROW_H;
     const t0 = GROW_T0 + i * GROW_GAP;
-    if (t >= t0 + GROW_D) out.push({ id: 'bar' + i, text: bar.label + ': ' + bar.value + (bar.unit ? ' ' + bar.unit : ''), x0: MARGIN_L - 400, y0: y, x1: W - MARGIN_R, y1: y + 44 });
+    // x1 covers the full possible extent of the trailing value label, whether it lands past
+    // the bar's tip or (when the bar fills the track) right-aligned just inside the frame edge --
+    // matches render()'s own two label-placement branches so the overflow probe can catch either.
+    if (t >= t0 + GROW_D) out.push({ id: 'bar' + i, text: bar.label + ': ' + bar.value + (bar.unit ? ' ' + bar.unit : ''), x0: MARGIN_L - 400, y0: y, x1: W - 16, y1: y + 44 });
   });
   return out;
 };

@@ -104,9 +104,40 @@ removing scanner artifacts rather than real picture content — added as a local
 inspected a full-resolution frame plus raw per-pixel scans of all four frame edges — band gone,
 clean gradient into real image content on every edge.
 
-Not yet done for any scene type: formal multi-variation composition testing (≥2 distinct
-compositions per type) and a dedicated automated QC pass per type beyond the general pipeline in
-§6 — each type has one verified rendered example, not an exhaustive variation matrix.
+Multi-variation composition testing (previously "not yet done" for any type): built, rendered,
+and visually inspected a second, structurally distinct composition for 10 representative types
+spanning the maps/data/engineering/comparison families — `route-map` (multi-point route with
+intermediate stops), `historical-timeline` (5 out-of-order events spanning 35 years, confirming
+internal sort-by-year), `locomotive-comparison` (the no-photo fallback-panel code path, not
+exercised by the original single example), `animated-statistical-comparison` (5 categories, the
+`sourced=true` caption branch), `engineering-blueprint-animation` (4 simultaneous annotations,
+leader lines radiating in different directions), `railway-network-schematic` (8 stations with a
+genuine branching topology, not a single line), `locomotive-spec-card` (8 specs, near the card's
+real display capacity), `document-text-highlighting` (3 simultaneous highlight regions over a
+real photo), `force-energy-visualization` (the `sourced=true` branch — see the real bug found
+below), and `infrastructure-explanation` (`diagramMode=true`, the generated-schematic path never
+exercised by the original photo-based example). 9 of 10 rendered correctly on the first attempt;
+one surfaced my own test-params mistake (`route-map`'s `bounds` object needs `{latMin, latMax,
+lonMin, lonMax}` — I first tried `{north, south, east, west}`, which silently produced an empty
+map since nothing threw; corrected and re-verified, not a module bug).
+
+**Real bug found and fixed**: `force-energy-visualization.mjs` — when a bar's `value` equals its
+`maxValue` (i.e. it fills 100% of the track, as the real "EMD FT: 90,000 lbf" bar did in this
+test, since that was the group's own scale ceiling), the trailing value label was drawn
+unconditionally 18px past the bar's tip; with no track space left past a full bar, that put the
+label's left edge past the track's right edge, running the text off the canvas entirely — visually
+confirmed via a rendered frame. The automated text-overflow QC probe would not have caught this
+either: `window.TEXTS()`'s self-reported bounding box for that row was hardcoded to end at a fixed
+`W - MARGIN_R`, regardless of where the label actually landed, so it under-reported the real
+extent. Fixed both: `render()` now measures the label's real width and, when it wouldn't fit past
+the bar's tip, draws it right-aligned just inside the bar (in the ivory background color, legible
+against the fill) instead of past it; `TEXTS()` now reports the full possible extent (`W - 16`) so
+a future regression of this exact failure mode would be caught by the probe. Rebuilt, re-rendered,
+and visually confirmed: the "90,000 lbf" label now sits cleanly inside the bar.
+
+Not yet done: a dedicated automated QC pass per type beyond the general pipeline in §6, and
+variation testing for the remaining 15 scene types not covered above — each of those still has
+only its one original verified rendered example.
 
 Memory management for long renders (§7's previously-untested item): directly stress-tested
 `capture.mjs`'s own per-frame loop (`page.evaluate(render)` + `page.screenshot()`) against a
