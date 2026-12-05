@@ -47,6 +47,20 @@ const DEFAULT_LABELS = [
 ];
 const LABELS = LABELS_N.length ? LABELS_N : DEFAULT_LABELS;
 
+// Call-out labels are text-align 'center' on the anchor point by default, which runs a long
+// label off the frame edge when its anchor sits near x=0 or x=W (found via real testing: a label
+// anchored at x=0.95 ran its tail off the right edge of the frame with no clamping of any kind).
+// Flips to left/right alignment, clamped to a margin, when centering would overflow either edge.
+const LABEL_FONT = '500 22px ' + FONTS.body;
+function labelPlacement(lab, ax) {
+  ctx.font = LABEL_FONT;
+  const textW = ctx.measureText(lab.label).width;
+  const MARGIN = 16;
+  if (ax - textW / 2 < MARGIN) return { align: 'left', x: MARGIN };
+  if (ax + textW / 2 > W - MARGIN) return { align: 'right', x: W - MARGIN };
+  return { align: 'center', x: ax };
+}
+
 function drawWheel(theta) {
   ctx.save();
   ctx.lineWidth = 8;
@@ -116,7 +130,7 @@ window.render = function render(t) {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.steelBlack;
-  ctx.font = '600 44px ' + FONTS.title;
+  fitFontSize(ctx, TITLE, W - 200, 44, FONTS.title, '600');
   ctx.fillText(TITLE, W / 2, 110);
   ctx.fillStyle = COLORS.industrialGray;
   ctx.font = '500 22px ' + FONTS.mono;
@@ -147,9 +161,10 @@ window.render = function render(t) {
     ctx.fillStyle = COLORS.rustAccent;
     ctx.beginPath(); ctx.arc(ax, ay, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = COLORS.steelBlack;
-    ctx.font = '500 22px ' + FONTS.body;
-    ctx.textAlign = 'center';
-    ctx.fillText(lab.label, ax, ly - 10);
+    ctx.font = LABEL_FONT;
+    const placement = labelPlacement(lab, ax);
+    ctx.textAlign = placement.align;
+    ctx.fillText(lab.label, placement.x, ly - 10);
     ctx.restore();
   });
 
@@ -163,7 +178,11 @@ window.TEXTS = function TEXTS(t) {
     if (t >= t0 + LABEL_D) {
       const ax = lab.x * W, ay = lab.y * H;
       const labelY = ay - 80 - (i % 2) * 36;
-      out.push({ id: 'lab' + i, text: lab.label, x0: ax - 160, y0: labelY - 30, x1: ax + 160, y1: labelY + 10 });
+      ctx.font = LABEL_FONT;
+      const textW = ctx.measureText(lab.label).width;
+      const placement = labelPlacement(lab, ax);
+      const x0 = placement.align === 'left' ? placement.x : placement.align === 'right' ? placement.x - textW : placement.x - textW / 2;
+      out.push({ id: 'lab' + i, text: lab.label, x0, y0: labelY - 30, x1: x0 + textW, y1: labelY + 10 });
     }
   });
   return out;

@@ -199,7 +199,7 @@ window.render = function render(t) {
   // header
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.steelBlack;
-  ctx.font = '600 44px ' + FONTS.title;
+  fitFontSize(ctx, TITLE, W - 200, 44, FONTS.title, '600');
   ctx.fillText(TITLE, W / 2, 110);
   ctx.fillStyle = COLORS.industrialGray;
   ctx.font = '500 22px ' + FONTS.mono;
@@ -219,15 +219,27 @@ window.render = function render(t) {
   drawDieselPanel(t);
   ctx.restore();
 
-  // bottom captions, wrapped, Inter (informational copy, not a technical label)
+  // bottom captions, wrapped, Inter (informational copy, not a technical label). Shrinks font
+  // size (down to a floor) when either label wraps to more lines than fit between the caption
+  // top and the frame's bottom edge -- found via real testing: a caption long enough to wrap to
+  // 4+ lines ran its later lines off the bottom of the frame entirely, and this block's fixed
+  // 24px/32px-line-height sizing had no check against the actual available vertical space.
   ctx.textAlign = 'left';
   ctx.fillStyle = COLORS.steelBlack;
-  const bodyFont = '500 24px ' + FONTS.body;
-  const leftLines = wrapText(LEFT_LABEL, W / 2 - 160, bodyFont);
-  const rightLines = wrapText(RIGHT_LABEL, W / 2 - 160, bodyFont);
-  ctx.font = bodyFont;
-  leftLines.forEach((ln, i) => ctx.fillText(ln, 80, 1000 + i * 32));
-  rightLines.forEach((ln, i) => ctx.fillText(ln, W / 2 + 80, 1000 + i * 32));
+  const CAPTION_TOP = 1000, CAPTION_BOTTOM = H - 24;
+  let bodySize = 24, lineH = 32, leftLines, rightLines;
+  while (true) {
+    const bodyFont = '500 ' + bodySize + 'px ' + FONTS.body;
+    leftLines = wrapText(LEFT_LABEL, W / 2 - 160, bodyFont);
+    rightLines = wrapText(RIGHT_LABEL, W / 2 - 160, bodyFont);
+    const maxLines = Math.max(leftLines.length, rightLines.length);
+    if (CAPTION_TOP + (maxLines - 1) * lineH <= CAPTION_BOTTOM || bodySize <= 15) break;
+    bodySize -= 1;
+    lineH = Math.round(bodySize * 1.333);
+  }
+  ctx.font = '500 ' + bodySize + 'px ' + FONTS.body;
+  leftLines.forEach((ln, i) => ctx.fillText(ln, 80, CAPTION_TOP + i * lineH));
+  rightLines.forEach((ln, i) => ctx.fillText(ln, W / 2 + 80, CAPTION_TOP + i * lineH));
 
   drawGrain(ctx, t, 0.03);
 };
@@ -235,8 +247,8 @@ window.render = function render(t) {
 window.TEXTS = function TEXTS(t) {
   return [
     { id: 'title', text: TITLE, x0: 0, y0: 80, x1: W, y1: 160 },
-    { id: 'left', text: LEFT_LABEL, x0: 80, y0: 990, x1: W / 2 - 80, y1: 1070 },
-    { id: 'right', text: RIGHT_LABEL, x0: W / 2 + 80, y0: 990, x1: W - 80, y1: 1070 },
+    { id: 'left', text: LEFT_LABEL, x0: 80, y0: 990, x1: W / 2 - 80, y1: H - 10 },
+    { id: 'right', text: RIGHT_LABEL, x0: W / 2 + 80, y0: 990, x1: W - 80, y1: H - 10 },
   ];
 };
 

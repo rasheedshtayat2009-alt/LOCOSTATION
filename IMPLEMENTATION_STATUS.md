@@ -170,11 +170,68 @@ Minor cosmetic observation, not fixed (same severity class as the already-logged
 "Piston" label's baseline sits right at the top edge of its circle shape with a sliver of visual
 overlap — legible, not cut off, not worth a structural fix given the scope of this round.
 
-Not yet done: a dedicated automated QC pass per type beyond the general pipeline in §6, and
-variation testing for the remaining 7 scene types not covered above (`3d-terrain-visualization`,
-`archival-film-presentation`, `archival-photo`, `engineering-cutaway`, `fullscreen-footage`,
-`historical-reconstruction`, `mechanical-cutaway`) — each of those still has only its one original
-verified rendered example.
+**Multi-variation composition testing batch 3** (final 7 scene types, completing full 25/25
+coverage): tested `3d-terrain-visualization`, `archival-photo`, `archival-film-presentation`,
+`fullscreen-footage`, `historical-reconstruction`, `engineering-cutaway`, and `mechanical-cutaway`
+with structurally distinct compositions (real local assets — an actual archival photo and an
+actual archival film clip from the demo project's own cache, not synthetic stand-ins — a
+deliberately long elevation-profile title, a long reconstruction description, long engineering
+captions, and an edge-anchored component call-out), each built, rendered, and the resulting frames
+visually inspected. Found and fixed three real bugs:
+- `_shared.mjs`'s `drawLowerThirdCaption()` helper (shared by 7 scene types: `3d-terrain-
+  visualization`, `archival-film-presentation`, `archival-photo`, `document-reveal`, `fullscreen-
+  footage`, `locomotive-introduction`, `photograph-parallax`) had no width check or wrapping at
+  all — a caption long enough to describe its source in full (measured at 2504px against an
+  1848px available width) ran silently off the right edge of the canvas with no error of any
+  kind, nothing wrapped, nothing truncated, just invisible past x=1920. Fixed by shrinking the
+  font down to a 16px floor to try to fit one line, then truncating with an ellipsis as a last
+  resort if it still doesn't fit even at the floor size. Verified via rebuild+re-render: the same
+  test caption that previously overflowed by 656px now renders complete on one line with margin
+  to spare.
+- `engineering-cutaway.mjs` had two independent real bugs from the same fixed-size/no-fit pattern
+  already seen and fixed in batch 2: (1) its header title used a fixed 44px font with zero width
+  checking, and a 119-character test title was cut off at *both* the left and right edges
+  simultaneously — fixed with `fitFontSize()`. (2) its two bottom explanatory captions (steam vs.
+  diesel-electric) wrap correctly by width via an existing `wrapText()` call, but the block had no
+  check against available *vertical* space — long captions wrapped to enough lines that the later
+  lines ran off the bottom of the frame entirely (confirmed in two different frames of the same
+  render, not a one-off). Fixed by adding a loop that shrinks the caption font (and proportional
+  line height) down to a 15px floor until the taller of the two wrapped columns fits between its
+  start position and the frame's bottom edge; also widened the `TEXTS()` self-report for both
+  columns to the full available area so the automated overflow probe can't miss a regression of
+  this exact failure mode (the previous hardcoded `y1: 1070` had the same self-report-too-small
+  gap already found and fixed in `force-energy-visualization.mjs` in batch 1). Verified via
+  rebuild+re-render: title now fits fully on one line, both caption columns shrink to a smaller
+  legible size and fit completely within the frame.
+- `mechanical-cutaway.mjs`'s sequential component call-out labels are drawn `textAlign: 'center'`
+  anchored on the call-out's own point with no boundary awareness; a label anchored near the
+  frame's right edge (`x: 0.95`) ran its back half off-canvas and invisible. Fixed by adding a
+  `labelPlacement()` helper that measures the label's width and flips to left- or right-aligned
+  text clamped to a 16px margin whenever centering on the anchor would overflow either edge,
+  applied consistently in both `render()` and the `TEXTS()` self-report (so the overflow probe's
+  own box matches the actually-drawn position). Verified via rebuild+re-render: the previously
+  truncated "CRANK PIN (OFFSET FROM AXLE CENTERLINE)" label now renders complete, right-aligned
+  flush against the margin.
+
+Also proactively applied `fitFontSize()` to the two other scene types in this family that share
+the identical unguarded fixed-title-font pattern (`mechanical-cutaway.mjs`, `historical-
+reconstruction.mjs`) even though neither one's test title actually overflowed — the pattern had
+just caused two real, confirmed overflows elsewhere in the same family of diagram scenes in this
+same testing round, and `_shared.mjs`'s own `fitFontSize()` doc comment already states this is
+meant to make that failure mode "structurally impossible for any caller that uses it." Verified
+via rebuild+re-render that this is a true no-op for both (pixel-for-pixel identical to their
+pre-change output) since the text already fit.
+
+Not fixed, re-confirmed as fine on this pass: `3d-terrain-visualization`'s header title (fixed
+44px, no width check) held up against a 95-character test title with margin to spare on both
+sides — close but not overflowing, left as-is rather than fixed speculatively.
+`historical-reconstruction`'s body description wraps correctly by width already (`wrapText()`,
+unaffected by either bug class above). `archival-film-presentation`'s `'plain'` frameStyle variant
+and `fullscreen-footage`'s `'static'` cameraMove variant both rendered correctly with no issues.
+
+All 25 of 25 scene types have now had at least one structurally-distinct variation tested beyond
+their original demo/build-time example, across three testing rounds (batches 1, 2, and 3). Not yet
+done: a dedicated automated QC pass per type beyond the general pipeline in §6.
 
 Memory management for long renders (§7's previously-untested item): directly stress-tested
 `capture.mjs`'s own per-frame loop (`page.evaluate(render)` + `page.screenshot()`) against a

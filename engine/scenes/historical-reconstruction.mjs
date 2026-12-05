@@ -115,7 +115,7 @@ window.render = function render(t) {
   ctx.textAlign = 'center';
   if (TITLE) {
     ctx.fillStyle = COLORS.historicalIvory;
-    ctx.font = '600 52px ' + FONTS.title;
+    fitFontSize(ctx, TITLE, W - 200, 52, FONTS.title, '600');
     ctx.fillText(TITLE, W / 2, midY - 60);
   }
   if (RECON_LABEL) {

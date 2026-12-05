@@ -145,17 +145,36 @@ function fitFontSize(ctx, text, maxWidth, baseSize, family, weight = '600', minS
   return size;
 }
 
-// a thin Steel-Black-at-60%-opacity bar, IBM Plex Mono caption text, Historical Ivory
+// a thin Steel-Black-at-60%-opacity bar, IBM Plex Mono caption text, Historical Ivory. Shrinks
+// the font down to a floor to keep a long caption on one line; if it still doesn't fit even at
+// the floor size, truncates with an ellipsis rather than silently running text off-canvas (found
+// via real testing: a caption long enough to describe a source in full overflowed the frame's
+// right edge with no wrapping, shrinking or truncation at all -- the tail of the string was simply
+// drawn past x=1920 and invisible, with no error of any kind).
 function drawLowerThirdCaption(ctx, text, opts = {}) {
   if (!text) return;
-  const size = opts.size || 26, padX = 36, barH = 64, y = H - (opts.bottom ?? 90);
+  const baseSize = opts.size || 26, minSize = 16, padX = 36, barH = 64, y = H - (opts.bottom ?? 90);
+  const maxWidth = W - padX * 2;
+  let size = baseSize;
+  ctx.font = '500 ' + size + 'px ' + FONTS.mono;
+  while (size > minSize && ctx.measureText(text).width > maxWidth) {
+    size -= 1;
+    ctx.font = '500 ' + size + 'px ' + FONTS.mono;
+  }
+  let drawText = text;
+  if (ctx.measureText(drawText).width > maxWidth) {
+    while (drawText.length > 1 && ctx.measureText(drawText + '…').width > maxWidth) {
+      drawText = drawText.slice(0, -1);
+    }
+    drawText += '…';
+  }
   ctx.save();
   ctx.fillStyle = 'rgba(16,24,32,0.6)';
   ctx.fillRect(0, y, W, barH);
   ctx.fillStyle = COLORS.historicalIvory;
   ctx.font = '500 ' + size + 'px ' + FONTS.mono;
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, padX, y + barH / 2 + 1);
+  ctx.fillText(drawText, padX, y + barH / 2 + 1);
   ctx.restore();
 }
 
