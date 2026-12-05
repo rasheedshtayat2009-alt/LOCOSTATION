@@ -191,24 +191,45 @@ optional polish, not a blocking requirement).
 | Individual scene re-render | ✅ (implicit via checkpoint mechanism) |
 | Hardware acceleration (NVENC) | 🔶 — probed with fallback, never actually exercised on real NVENC hardware (this container has no GPU) |
 | Memory management for long renders | ⬜ — untested at scale |
-| Automated 3–5 min end-to-end test, scenes from automatic Director | ⬜ — blocked on Director (§4) existing |
-| Full 20–30 min workflow test | ⬜ — blocked on above |
+| Automated 3–5 min end-to-end test, scenes from automatic Director | 🔶 — Director (§4) now exists; a real end-to-end run (new script, real research, Director-generated scene plan, full render+assembly+QC, no hand-authored scene_plan.json) is in progress — see this section's update once it completes |
+| Full 20–30 min workflow test | ⬜ — not yet attempted; depends on the above succeeding first |
 
 ## 8. Permanent Style Registration (spec item H)
 
-⬜ Not yet done. Per the authorization: registration happens once the broader system has real, tested capability to show — not a placeholder registration. Demo-stage style frame/identity exists and could be registered now as a first version; full registration with production capability claims will follow once §4/§7 end-to-end tests succeed.
+🔶 Partially investigated, intentionally not pushed to completion yet — and for a different reason
+than before. This spec item turns out to refer to a completely separate, unrelated Claude
+plugin/skill installed alongside this project (`/home/user/vendor/lemo-opuscar`, "Lemo-Opuscar": a
+generic short-film-style library with its own rendering engine, `core/`, entirely independent of
+LOCOSTATION's own `engine/`), which supports saving a custom visual "style" permanently to
+`~/lemo-my-styles/<slug>/` so it can be invoked later as `"Make a film in my <name> style about…"`.
+A draft already exists at `styles-draft/locostation-railway/` (`STYLE.md` — 109 lines, `style.json`,
+a rendered `styleframe.jpg`, from earlier work in this project), covering roughly the first half of
+that system's own documented registration procedure (`MY-STYLES.md` §1–§4: plan the style, write
+`STYLE.md`/`style.json`, render and approve a style frame).
+
+What's genuinely left (`MY-STYLES.md` §5–§6) is NOT a case of "don't ask which feature to build
+next": it is building a 15–30s demo film using that *other* system's own code (`core/`, a different
+stack from this repo's `engine/`), then an explicit, built-in human-approval gate before anything
+is written to `~/lemo-my-styles/`: *"Show the user the demo film... then ask: Keep it as my style /
+One more round / Not now."* That confirmation step exists by that system's own design, the same
+category as this project's own "needs the user" exceptions (a decision only a person can make, not
+a technical blocker to push through). I have not silently skipped past that approval gate, and have
+not spent further effort building a full demo film in a separate codebase that the user hasn't
+asked to use, beyond LOCOSTATION's own scope — the draft is ready to finish once asked.
 
 ## 9. External dependencies / credentials that will be needed later
 
-- DPLA API key (free self-service) — for item A's DPLA adapter
-- Pexels API key (free) — for item A's Pexels adapter
-- Pixabay API key (free) — for item A's Pixabay adapter
-- None of the above are blocking current work; they'll be requested via `request_credential` at the point each specific adapter is being live-tested, not speculatively now.
+- `NARA_API_KEY` (free, email `Catalog_API@nara.gov`) — for the NARA adapter; implementation confirmed complete and live-reachable, blocked only on this key
+- `EUROPEANA_API_KEY` (free, https://pro.europeana.eu/get-api) — same, for Europeana
+- `DPLA_API_KEY` (free, `POST https://api.dp.la/v2/api_key/<email>`) — same, for DPLA
+- `PEXELS_API_KEY` (free, https://www.pexels.com/api/) — same, for Pexels (non-archival stock fallback)
+- `PIXABAY_API_KEY` (free, https://pixabay.com/api/docs/) — same, for Pixabay (non-archival stock fallback)
+- None of the above are currently blocking end-to-end production: the Director and render pipeline work fully on the key-free sources (IA/LOC/Commons/Google Patents) plus the honest code-drawn fallbacks; these 5 simply widen real-asset coverage once available. They'll be requested via `request_credential` if/when the user wants that wider coverage, not speculatively now.
 - No paid assets, no payment authorization needed so far.
 
 ## 10. Known limitations to report honestly (do not overclaim)
 
-- The system cannot yet go from "script + VO" to a finished film automatically — the Director (§4) is the one major unbuilt piece left standing between the existing components (research, alignment, 25 scene types, render/audio/QC) and that end goal. The 92s demo was scene-by-scene hand-assembled; so is every scene plan so far, including every new scene type's test render in this phase.
+- The Director (§4) is a rule-based v1 covering 7 of 25 scene types with regex/keyword entity extraction and bag-of-words asset matching (not NLP, not semantic search) — real, working, and independently verified, but a narrower slice of "intelligence" than the name suggests. See §4 for the honestly-documented weak-match case found during review.
 - `edge-tts` does not work in this container (aiohttp/proxy TLS trust gap); `espeak-ng` is used instead for all *test* narration — this has no effect on the final system, which accepts the user's own real recorded VO. Forced alignment itself is untested against a real human voice recording (only synthetic espeak-ng narration so far).
 - No GPU is present in this dev container; NVENC path is implemented but unverified on real hardware. RTX 4060 optimization claims are code-level only until tested on such hardware.
 - (Resolved — see §3) The `archival-film-presentation.mjs` edge artifact is fixed: it was a real source-footage scan artifact, not a LOCOSTATION rendering bug.
