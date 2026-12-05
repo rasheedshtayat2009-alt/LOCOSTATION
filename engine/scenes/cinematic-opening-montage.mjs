@@ -128,7 +128,7 @@ window.render = async function render(t) {
     ctx.globalAlpha = p;
     ctx.textAlign = 'center';
     ctx.fillStyle = COLORS.historicalIvory;
-    ctx.font = '600 118px ' + FONTS.title;
+    fitFontSize(ctx, TITLE, W - 240, 118, FONTS.title);
     ctx.fillText(TITLE, W / 2, H / 2 + (1 - p) * 20);
     if (SUBTITLE) {
       ctx.font = '500 32px ' + FONTS.mono;

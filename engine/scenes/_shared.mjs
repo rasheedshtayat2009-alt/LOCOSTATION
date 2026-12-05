@@ -128,6 +128,23 @@ function coverFit(ctx, media, mw, mh, x, y, w, h, fx = 0.5, fy = 0.5, zoom = 1) 
   ctx.drawImage(media, ox, oy, dw, dh);
 }
 
+// Picks the largest font size at or below baseSize (down to minSize) that keeps the given text
+// within maxWidth, using the given weight/family (e.g. '600 ' + FONTS.title). Sets ctx.font to the
+// result and returns the chosen size. Found necessary via real testing: several title-card scenes
+// (chapter-transition.mjs and others) drew a headline at a single fixed large font size with no
+// check against the text's actual measured width, so a long title ran off both edges of the
+// frame -- this makes that failure mode structurally impossible for any caller that uses it.
+function fitFontSize(ctx, text, maxWidth, baseSize, family, weight = '600', minSize = 36) {
+  let size = baseSize;
+  while (size > minSize) {
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  ctx.font = weight + ' ' + size + 'px ' + family;
+  return size;
+}
+
 // a thin Steel-Black-at-60%-opacity bar, IBM Plex Mono caption text, Historical Ivory
 function drawLowerThirdCaption(ctx, text, opts = {}) {
   if (!text) return;

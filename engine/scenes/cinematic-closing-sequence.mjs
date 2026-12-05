@@ -43,7 +43,7 @@ window.render = function render(t) {
   ctx.save();
   ctx.globalAlpha = p;
   ctx.fillStyle = COLORS.historicalIvory;
-  ctx.font = '600 100px ' + FONTS.title;
+  fitFontSize(ctx, TITLE, W - 240, 100, FONTS.title);
   ctx.textAlign = 'center';
   ctx.fillText(TITLE, W / 2, titleY + dy);
   ctx.restore();

@@ -135,9 +135,46 @@ against the fill) instead of past it; `TEXTS()` now reports the full possible ex
 a future regression of this exact failure mode would be caught by the probe. Rebuilt, re-rendered,
 and visually confirmed: the "90,000 lbf" label now sits cleanly inside the bar.
 
+**Batch 2** (8 more types): `chapter-transition` (a deliberately long 52-character title, to
+stress-test it), `cinematic-opening-montage` (3 real clips + title/subtitle over a real photo),
+`cinematic-closing-sequence` (title/subtitle + 3 credits lines), `document-reveal` (a focus-region
+zoom to a specific part of a real photo), `exploded-mechanical-assembly` (5 parts across all 3
+supported shapes: rect/circle/cylinder), `mechanical-operating-cycle` (6 steps instead of the
+original's fewer), `locomotive-introduction` (full metadata set over a real photo), and
+`photograph-parallax` (`depthHint: "vertical"`, the branch the original example didn't exercise).
+
+**Real bug found and fixed, found the hard way (I introduced a second bug while fixing the
+first, then caught and fixed that too — both are recorded here in full rather than quietly
+folded together)**: `chapter-transition.mjs`'s long test title rendered at a single fixed 110px
+font with no check against its measured width, running off both the left and right edges of the
+frame simultaneously. Investigating further, `cinematic-closing-sequence.mjs` and
+`cinematic-opening-montage.mjs` share the identical fixed-font-no-fit pattern for their own title
+text (100px and 118px respectively) — not yet triggered by either one's original shorter test
+title, but the same risk. Added a shared `fitFontSize()` helper to `_shared.mjs` (shrinks the
+font down to a floor of 36px until the text's real measured width fits a safe margin) and applied
+it to the title in all three files. First attempt at applying it introduced a *second*, unrelated
+real bug of my own: the generated canvas font string put the font-weight token after the size
+(`"100px 600 Barlow Condensed"` instead of the CSS-shorthand-required `"600 100px Barlow
+Condensed"`), which is invalid syntax that Chrome's canvas silently rejects — the assignment was
+a no-op, so the title fell back to whatever font the canvas context happened to have left over
+from a previous save/restore block (effectively the browser's ~10px default), while the subtitle
+(unaffected, already valid) looked comparatively huge next to it. Caught immediately by re-
+rendering and visually inspecting the actual output rather than assuming the fix worked; fixed by
+changing `fitFontSize()`'s signature to take weight and family as separate arguments and build
+the string in the correct order. Rebuilt, re-rendered, and visually re-confirmed all three scenes
+render their titles correctly (the long title now shrinks to fit legibly; the two shorter titles
+are pixel-for-pixel back to their original correct appearance).
+
+Minor cosmetic observation, not fixed (same severity class as the already-logged
+`mechanical-cutaway` wheel-spoke label overlap): in the `exploded-mechanical-assembly` test, the
+"Piston" label's baseline sits right at the top edge of its circle shape with a sliver of visual
+overlap — legible, not cut off, not worth a structural fix given the scope of this round.
+
 Not yet done: a dedicated automated QC pass per type beyond the general pipeline in §6, and
-variation testing for the remaining 15 scene types not covered above — each of those still has
-only its one original verified rendered example.
+variation testing for the remaining 7 scene types not covered above (`3d-terrain-visualization`,
+`archival-film-presentation`, `archival-photo`, `engineering-cutaway`, `fullscreen-footage`,
+`historical-reconstruction`, `mechanical-cutaway`) — each of those still has only its one original
+verified rendered example.
 
 Memory management for long renders (§7's previously-untested item): directly stress-tested
 `capture.mjs`'s own per-frame loop (`page.evaluate(render)` + `page.screenshot()`) against a
