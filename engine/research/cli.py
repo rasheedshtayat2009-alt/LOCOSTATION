@@ -55,7 +55,7 @@ def _url_ext(url: str, default: str) -> str:
     if suffix and len(suffix) <= 6 and re.fullmatch(r"\.[A-Za-z0-9]+", suffix):
         return suffix
     return default
-from .manifest import AssetRecord, append_record, build_manifest, write_credits_md
+from .manifest import AssetRecord, append_record, build_manifest, load_records, write_credits_md
 
 _MISSING_CREDENTIAL_TYPES = (
     nara.MissingCredential, europeana.MissingCredential, dpla.MissingCredential,
@@ -588,6 +588,73 @@ def cmd_report(a: argparse.Namespace) -> None:
     print(f"wrote {paths['credits']}")
 
 
+# ---------- visual verification workflow ----------
+#
+# WHY THIS EXISTS: `fetch`'s --visual-verification-result/--visual-verification-reasoning flags
+# (added earlier this phase) can only record a result at fetch time, in one shot, for an asset
+# already known to be a good candidate. In practice the orchestrating agent needs to look at a
+# candidate's ACTUAL image/frame content -- not just its filename/title/caption -- to decide that
+# in the first place (see manifest.py's AssetRecord docstring on reconstruction_status /
+# visual_verification: "not_performed" is the honest default and must never be silently upgraded).
+# These two subcommands close that gap for an asset already fetched into SOURCES.jsonl:
+#   extract-frame             pulls one real frame out of a cached video asset to a plain image
+#                              file, so the agent's own multimodal Read can actually look at it
+#                              (a photo asset needs no extraction -- its local_cache_path is
+#                              already a viewable image).
+#   set-visual-verification   records the result of that inspection against the existing record,
+#                              in place, without re-fetching or re-downloading anything.
+# Neither of these performs any computer-vision/image-understanding itself -- see
+# engine/research/web.py's module docstring for why (no vision-model API credential in this
+# environment) and the same honesty note applies here.
+
+def cmd_extract_frame(a: argparse.Namespace) -> None:
+    paths = _project_paths(a.project)
+    records = load_records(paths["sources"])
+    match = next((r for r in records if r.get("asset_id") == a.asset_id), None)
+    if match is None:
+        sys.exit(f"no SOURCES.jsonl record found for asset_id {a.asset_id!r} in {paths['sources']}")
+    src = match.get("local_cache_path")
+    if not src or not Path(src).exists():
+        sys.exit(f"record {a.asset_id!r} has no existing local_cache_path to extract a frame from "
+                  f"(local_cache_path={src!r})")
+    out_path = Path(a.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", str(a.time), "-i", str(src), "-frames:v", "1", "-q:v", "2", str(out_path)],
+            capture_output=True, text=True, timeout=60, check=True,
+        )
+    except FileNotFoundError:
+        sys.exit("ffmpeg is not available in this environment -- cannot extract a frame")
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"ffmpeg failed extracting a frame at t={a.time}s from {src}: {e.stderr.strip()[-500:]}")
+    if not out_path.exists() or out_path.stat().st_size == 0:
+        sys.exit(f"ffmpeg reported success but produced no usable frame at {out_path} -- either "
+                  f"{src} isn't a video (a photo asset needs no extraction; read its "
+                  f"local_cache_path directly) or t={a.time}s is past the end of the video")
+    print(f"extracted frame at t={a.time}s -> {out_path} ({out_path.stat().st_size} bytes); "
+          f"read this file directly to actually look at it before recording a verification result")
+
+
+def cmd_set_visual_verification(a: argparse.Namespace) -> None:
+    paths = _project_paths(a.project)
+    records = load_records(paths["sources"])
+    idx = next((i for i, r in enumerate(records) if r.get("asset_id") == a.asset_id), None)
+    if idx is None:
+        sys.exit(f"no SOURCES.jsonl record found for asset_id {a.asset_id!r} in {paths['sources']}")
+    record_dict = records[idx]
+    record = AssetRecord(**{k: v for k, v in record_dict.items() if k in AssetRecord.__dataclass_fields__})
+    record.visual_verification = {"performed": True, "result": a.result, "reasoning": a.reasoning}
+    append_record(paths["sources"], record)
+    print(f"recorded visual_verification={record.visual_verification} for {a.asset_id} in {paths['sources']}")
+    if a.result == "rejected":
+        print(f"NOTE: {a.asset_id} is marked visually REJECTED -- it stays in SOURCES.jsonl for audit "
+              f"but should not be selected for this subject; it will still pass licensing.validate_license() "
+              f"if its license is otherwise valid, since that check and visual verification are independent "
+              f"gates (see railway_entities.py / ranking.py's identification gate for the selection-time check).",
+              file=sys.stderr)
+
+
 # ---------- fallback chain ----------
 
 # Order matters: archival sources first (most to least reliable/reachable from this
@@ -844,12 +911,32 @@ def main() -> None:
     fc.add_argument("--min-results", type=int, default=1, dest="min_results",
                      help="stop once this many apparently-high-confidence candidates are found")
 
+    ef = sp.add_parser("extract-frame", help="pull one real frame out of an already-fetched video "
+                        "asset for the orchestrating agent to actually look at before recording a "
+                        "visual-verification result (a photo asset needs no extraction)")
+    ef.add_argument("--project", required=True)
+    ef.add_argument("--asset-id", required=True, dest="asset_id",
+                     help="an asset_id already present in this project's SOURCES.jsonl, e.g. 'ia:CEP515'")
+    ef.add_argument("--time", type=float, default=1.0, help="timestamp in seconds to extract (default 1.0)")
+    ef.add_argument("--out", required=True, help="output image path, e.g. a .jpg under a scratch dir")
+
+    sv = sp.add_parser("set-visual-verification", help="record (or update) the visual_verification "
+                        "field of an already-fetched SOURCES.jsonl record in place, after the "
+                        "orchestrating agent has actually looked at the asset's image/frame content")
+    sv.add_argument("--project", required=True)
+    sv.add_argument("--asset-id", required=True, dest="asset_id")
+    sv.add_argument("--result", required=True, choices=["verified", "uncertain", "rejected"])
+    sv.add_argument("--reasoning", required=True, help="what was actually seen in the image/frame")
+
     a = ap.parse_args()
     if a.cmd == "fallback-chain":
         result = cmd_fallback_chain(a)
         print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
         return
-    {"search": cmd_search, "fetch": cmd_fetch, "report": cmd_report}[a.cmd](a)
+    {
+        "search": cmd_search, "fetch": cmd_fetch, "report": cmd_report,
+        "extract-frame": cmd_extract_frame, "set-visual-verification": cmd_set_visual_verification,
+    }[a.cmd](a)
 
 
 if __name__ == "__main__":
