@@ -307,9 +307,9 @@ optional polish, not a blocking requirement).
 | File sanity / resolution / fps / aspect | ✅ |
 | Exact/near-duplicate asset detection | ✅ `engine/qc/dedup.py` — sha1 exact + dHash near-duplicate, tested against real demo assets |
 | Repeated-footage detection (reuse across scenes) | ✅ `engine/qc/scene_plan_checks.py` — flags (not hard-fails) asset reuse at a 3+-scene threshold |
-| Locomotive model verification | ⬜ — belongs to engine/research (verify.py not built yet); `scene_plan_checks.py` reports its absence explicitly rather than skipping silently |
-| Historical period verification | ⬜ — same as above |
-| Asset licensing verification (structured) | ⬜ — same as above (licensing.py not built yet) |
+| Locomotive model verification | ✅ `engine/research/verify.py` — see detailed note below (this table previously said "verify.py not built yet", which was stale: the file already existed with a real, well-designed `verify_locomotive_claim()`, but was never actually called from anywhere in the pipeline; now wired into `research.cli fetch` via `--claimed-model` and covered by a real self-test) |
+| Historical period verification | ✅ `engine/research/verify.py`'s new `verify_historical_period()` — see note below (this genuinely did not exist before; the previous ⬜ was accurate for this one) |
+| Asset licensing verification (structured) | ✅ `engine/research/licensing.py` — this table previously said "not built yet", which was stale and wrong: `licensing.py` already existed, already fully wired into `research.cli`'s `fetch` and `report` commands (`validate_license()` gates every asset actually accepted into `asset_manifest.json`/`CREDITS.md`, confirmed by reading the real wiring in `cli.py`), and is exercised on every real project's manifest, including the two existing end-to-end test projects. No code change was needed here, only the documentation correction. |
 | Text overflow detection | ✅ `engine/qc/scene_plan_checks.py` + `_text_overflow_driver.mjs` — a real Playwright probe of each scene's `window.TEXTS(t)`, not a stub; confirmed working against 13+ real scene modules |
 | Missing-asset detection | ✅ `engine/qc/scene_plan_checks.py` |
 | Aspect-ratio sanity | ✅ `engine/qc/scene_plan_checks.py` |
@@ -318,6 +318,50 @@ optional polish, not a blocking requirement).
 | Audio quality checks beyond loudness | ✅ `engine/qc/audio_quality.py` — sample clipping, dropout detection, pause-pattern flag; tested against the real demo final_video.mp4 |
 | Visual consistency checks | ✅ `engine/qc/visual_consistency.py` — scene-cut brightness/color-balance jump flagging (flag-only by design); tested against the real demo, correctly flagged the 3 cuts a human would expect |
 | Automated vs. manual-review labeling | ✅ `engine/qc/qc_report.py` — master aggregator with three explicit sections: automated pass/fail, automated-but-flagged, and a fixed list of what is not automatable at all |
+
+**Locomotive-model / historical-period / licensing verification audit (this round):** while
+auditing this table's three ⬜ rows against the actual codebase (rather than trusting the stale
+table text), found that `engine/research/licensing.py` and `engine/research/verify.py` **both
+already existed** — the table's claims that they were "not built yet" were simply stale
+documentation, a real instance of the standing rule that documentation must be checked against
+code, not assumed correct. Reading further, though, surfaced three real, substantive problems that
+needed actual fixing, not just a table correction:
+1. `verify.py` contained a complete, carefully-designed `verify_locomotive_claim()` function
+   (word-boundary matching against a source's own caption/notes text, explicit variant list,
+   never inferring from general knowledge) — but it was never called from anywhere in the
+   pipeline. A correct function nobody invokes is not meaningfully implemented, so wired it into
+   `research.cli fetch` via a new `--claimed-model` argument: when given, the claim is checked
+   against the fetched asset's own title/notes text and the result (verified/unverifiable,
+   confidence, full reasoning) is appended to the asset's `notes` field — informational only,
+   never excludes the asset (an unverified model claim could still be a real, correctly-
+   illustrated asset whose caption just doesn't happen to name the model).
+2. "Historical period verification" had no implementation at all (the one ⬜ that actually was
+   accurate). Added `verify_historical_period()` to `verify.py`, same discipline: checks a
+   claimed year/decade against the asset's own structured `date` field first (most reliable),
+   then its caption/notes text verbatim, then (medium confidence only) a specific year mentioned
+   in the text that falls inside a claimed decade's range. Wired into `research.cli fetch` via a
+   new `--claimed-period` argument, same notes-field/non-excluding behavior as above.
+3. Writing a real self-test (`engine/research/verify_selftest.py`, same plain-assertions style as
+   the existing `ranking_selftest.py`) against **real data** (the actual caption/date fields from
+   `projects/emd-ft-dieselization-test/asset_manifest.json`'s `loc:fsac.1a34807` entry, not a
+   synthetic stand-in) surfaced a genuine pre-existing bug: the "EMD FT" variant list included
+   bare `"ft"` as a recognized abbreviation, which word-boundary-matches an ordinary distance-in-
+   feet mention (tested: `"the locomotive came to a stop about 300 ft from the depot crossing"`
+   reported `verified: True` for an "EMD FT" claim) — exactly the false-positive failure mode this
+   module's own docstring says is "far worse than an honest can't verify". Fixed by removing the
+   bare `"ft"` variant, keeping only the unambiguous hyphenated/spaced forms (`"emd-ft"`,
+   `"e-m-d ft"`). Also fixed a real grammar bug in the unverified-path reasoning string (was
+   missing the word "NOT", so it read as though a match *was* found when it wasn't — a genuine
+   risk of misleading a human reviewing `CREDITS.md`), and a real display bug where the `"H
+   class"` wheel-arrangement context entry stored a full explanatory sentence instead of a short
+   name like every other entry, producing garbled nested quoting when wrapped by
+   `_wheel_arrangement_context()` (caught by actually reading the real notes text this change
+   produces, not just the pass/fail of an assertion). All 13 self-test assertions pass, including
+   the real-data case and the false-positive regression case. Also ran a real, live end-to-end
+   fetch (`research.cli fetch loc:fsac.1a34807 --claimed-model "H class" --claimed-period 1943`
+   against a scratch project) to confirm the full CLI wiring, not just the underlying functions,
+   actually works — the resulting `SOURCES.jsonl` entry's `notes` field correctly carries both
+   verification results with clean, readable reasoning text.
 
 ## 7. Long-Form Production (spec item G)
 

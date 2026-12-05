@@ -28,7 +28,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import commons, dpla, europeana, google_patents, http, ia, loc, museum_sources, nara, pexels, pixabay
-from . import licensing, ranking
+from . import licensing, ranking, verify
 from .http import SourceBlocked
 
 
@@ -477,17 +477,40 @@ def cmd_fetch(a: argparse.Namespace) -> None:
     }[source]
     is_archival = source not in ("pexels", "pixabay")
 
+    notes = (a.note or "") + ((" | " if a.note else "") + rights.get("notes", "") if rights.get("notes") else "")
+    record_date = str(info.get("date")) if info.get("date") else None
+    caption_text = str(info.get("title") or "")
+
+    # Optional, explicit model/period VERIFICATION: never derived from general knowledge, only
+    # from whether the claimed string actually appears (or is matched by structured date) in
+    # this specific source's own text/metadata -- see engine/research/verify.py's module
+    # docstring for why a false "verified" would be worse than an honest "can't verify" here.
+    if a.claimed_model:
+        check = verify.verify_locomotive_claim(a.claimed_model, caption_text, a.note or "")
+        notes += (" | " if notes else "") + f"MODEL CLAIM ({a.claimed_model!r}): {check['reasoning']}"
+        if not check["verified"]:
+            print(f"WARNING: locomotive-model claim {a.claimed_model!r} is unverified against this source's "
+                  f"own caption/notes text for {asset_id} -- recorded as unverifiable, not excluded.",
+                  file=sys.stderr)
+    if a.claimed_period:
+        check = verify.verify_historical_period(a.claimed_period, caption_text, a.note or "", record_date)
+        notes += (" | " if notes else "") + f"PERIOD CLAIM ({a.claimed_period!r}): {check['reasoning']}"
+        if not check["verified"]:
+            print(f"WARNING: historical-period claim {a.claimed_period!r} is unverified against this source's "
+                  f"own date field/caption/notes text for {asset_id} -- recorded as unverifiable, not excluded.",
+                  file=sys.stderr)
+
     record = AssetRecord(
         asset_id=asset_id, type=a.type, source=source_name,
         source_page=str(info.get("source_page") or ""),
         download_url=dl.get("url"), title=info.get("title"), author=info.get("author"),
-        date=str(info.get("date")) if info.get("date") else None,
+        date=record_date,
         license=rights.get("license"), license_url=rights.get("license_url"),
         commercial_use=rights.get("commercial_use"), attribution_required=rights.get("attribution_required"),
         attribution_text=info.get("author") if rights.get("attribution_required") else None,
         resolution=info.get("resolution"), duration_seconds=info.get("duration_seconds"),
         subject=a.subject, confidence=rights.get("confidence", "low"), is_archival=is_archival,
-        notes=(a.note or "") + ((" | " if a.note else "") + rights.get("notes", "") if rights.get("notes") else ""),
+        notes=notes,
         local_cache_path=str(dest),
     )
     append_record(paths["sources"], record)
@@ -714,6 +737,14 @@ def main() -> None:
     f.add_argument("--name", required=True)
     f.add_argument("--type", required=True, choices=["video", "photo", "document", "audio", "other"])
     f.add_argument("--subject", default=None, help="exact subject as stated by the source (class/manufacturer/date/location)")
+    f.add_argument("--claimed-model", default=None,
+                   help="locomotive model/class this asset is being used to illustrate (e.g. 'EMD FT'); "
+                        "checked against the source's own caption/notes text via verify.py and recorded "
+                        "in notes as verified/unverifiable -- never excludes the asset either way")
+    f.add_argument("--claimed-period", default=None,
+                   help="historical period this asset is being used to illustrate (e.g. '1943' or '1930s'); "
+                        "checked against the source's own date field/caption/notes via verify.py and "
+                        "recorded in notes as verified/unverifiable -- never excludes the asset either way")
     f.add_argument("--max-mb", type=float, default=800)
     f.add_argument("--note", default=None)
     f.add_argument("--license", default=None, help="only used if the source's own metadata gave none")

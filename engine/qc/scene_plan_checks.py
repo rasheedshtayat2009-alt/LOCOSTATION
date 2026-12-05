@@ -209,11 +209,13 @@ def check_verification_availability():
     has_verify = os.path.exists(os.path.join(research_dir, "verify.py"))
     has_licensing = os.path.exists(os.path.join(research_dir, "licensing.py"))
     if has_verify:
-        lines.append("INFO: engine/research/verify.py is present -- locomotive-model verification runs at "
-                      "asset-acquisition time (see research_report.md for this project), not duplicated here")
+        lines.append("INFO: engine/research/verify.py is present -- locomotive-model and historical-period "
+                      "verification (via --claimed-model/--claimed-period at `research.cli fetch` time) run "
+                      "at asset-acquisition time, not duplicated here; see each asset's notes field in "
+                      "asset_manifest.json for the actual verified/unverifiable result per claim checked")
     else:
         lines.append("NOT AVAILABLE: engine/research/verify.py not present in this build yet -- "
-                      "locomotive-model verification cannot run")
+                      "locomotive-model/historical-period verification cannot run")
     if has_licensing:
         lines.append("INFO: engine/research/licensing.py is present -- licensing validation runs at "
                       "asset-acquisition time, not duplicated here")
