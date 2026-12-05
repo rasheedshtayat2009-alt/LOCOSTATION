@@ -13,6 +13,19 @@ source's own metadata states a clear public-domain or open license. If
 `license` is None/"unknown", the record stays in SOURCES.jsonl (so the
 search is auditable) but is excluded from the verified manifest and must
 not be used in a render.
+
+Reconstruction-status / visual-verification policy (added for the strict-identification
+improvement round): `reconstruction_status` defaults to "authentic" and must only stay that
+value when the asset genuinely is real archival/period material actually showing its claimed
+subject -- an asset accepted as an "illustrative substitute" (a verified-related but not
+exact-match asset) or a code-drawn/AI-generated stand-in must carry the matching non-"authentic"
+value, so no downstream consumer (a render, a QC check, a human reviewing CREDITS.md) can
+mistake one for the other. `visual_verification` records whether anyone actually looked at the
+image/frame content and confirmed it shows what it claims, as opposed to the identification
+resting on filename/title/caption text alone (this project has no vision-model API credential,
+so in practice "anyone" means the orchestrating agent itself, reading the actual image/frame via
+its own multimodal capability) -- `"result": "not_performed"` is the honest default and must
+never be silently upgraded to "verified" without someone actually having looked.
 """
 from __future__ import annotations
 
@@ -51,6 +64,32 @@ class AssetRecord:
     notes: str = ""
     local_cache_path: str | None = None
     fetched_at: str = field(default_factory=lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+    # --- Traceability/verification fields (added for general-internet research + strict
+    # identification support). All optional/default-None so every existing committed
+    # asset_manifest.json / SOURCES.jsonl (which predate these fields) still loads unchanged --
+    # see load_records()/build_manifest()'s "only known dataclass fields" filtering.
+    search_provider: str | None = None   # e.g. "internet_archive", "loc", or for general web
+                                          # research: "web:agent-websearch" / "web:agent-webfetch"
+                                          # (this orchestrating agent's own search/fetch tools --
+                                          # see engine/research/web.py's module docstring for why
+                                          # there is no Bing/Google/SerpAPI credential here)
+    search_query: str | None = None      # the actual query string that surfaced this candidate
+    video_start_seconds: float | None = None  # for a video asset: the in-point actually used,
+    video_end_seconds: float | None = None    # if only part of a longer source file is relevant
+    reconstruction_status: str = "authentic"  # "authentic" | "illustrative_substitute" |
+                                               # "schematic" | "ai_reconstruction" -- never
+                                               # "authentic" unless the asset genuinely is what it
+                                               # claims to show; see docstring below for the policy
+    reason_for_selection: str | None = None   # one line: why THIS asset over other candidates
+    visual_verification: dict | None = None   # {"performed": bool, "method": str,
+                                               #  "result": "verified"|"uncertain"|"rejected"|
+                                               #            "not_performed",
+                                               #  "reasoning": str} -- see docstring below
+    entity_verification: dict | None = None   # {"<claim_type>": {"verified": bool,
+                                               #  "confidence": str, "reasoning": str}, ...} --
+                                               # one entry per structured claim actually checked
+                                               # (model/period/etc, via engine/research/verify.py)
 
     def is_verified(self) -> bool:
         """True only if licensing is actually established, not assumed."""

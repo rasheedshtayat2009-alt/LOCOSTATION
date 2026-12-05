@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import commons, dpla, europeana, google_patents, http, ia, loc, museum_sources, nara, pexels, pixabay
+from . import commons, dpla, europeana, google_patents, http, ia, loc, museum_sources, nara, pexels, pixabay, web
 from . import licensing, ranking, verify
 from .http import SourceBlocked
 
@@ -454,15 +454,41 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
         dl["url"] = info["download_url"]
         asset_id = f"pixabay:{rest}"
+    elif source == "web":
+        # General-internet-discovery adapter: `rest` is a direct, already-discovered media URL
+        # (see engine/research/web.py's module docstring for why this is "already discovered by
+        # the orchestrating agent", not a programmatic search). Nothing here is derived from an
+        # API -- every metadata field must come from the caller via --title/--source-page/
+        # --date/--license/--commercial-use/--attribution, since there is no adapter response to
+        # read it from.
+        if not a.source_page:
+            sys.exit("web: --source-page is required (the human-browsable page this media was "
+                      "found on, for attribution/audit -- a bare media URL alone isn't enough)")
+        if not a.title:
+            sys.exit("web: --title is required (no adapter metadata exists for a web-discovered asset)")
+        ext = web.guess_extension(rest, None, ".jpg" if a.type == "photo" else ".bin")
+        dest = out_dir / f"{a.name}{ext}"
+        dl = web.fetch_web_asset(rest, dest, max_mb=a.max_mb)
+        info = {"source_page": a.source_page, "title": a.title, "date": a.date}
+        rights = {}
+        asset_id = f"web:{a.name}"
     else:
         sys.exit(f"unknown source prefix {source!r} (expected ia:/commons:/loc:/google_patents:/nara:/"
-                  f"europeana:/dpla:/pexels:/pixabay:)")
+                  f"europeana:/dpla:/pexels:/pixabay:/web:)")
 
     if not rights.get("license") and a.license:
         rights["license"] = a.license
         rights["commercial_use"] = a.commercial_use
+    if not rights.get("license_url") and a.license_url:
+        rights["license_url"] = a.license_url
     if a.attribution:
         info["author"] = a.attribution
+    if not info.get("source_page") and a.source_page:
+        info["source_page"] = a.source_page
+    if not info.get("title") and a.title:
+        info["title"] = a.title
+    if not info.get("date") and a.date:
+        info["date"] = a.date
 
     probed = _probe(dest)
     if probed.get("resolution"):
@@ -473,9 +499,9 @@ def cmd_fetch(a: argparse.Namespace) -> None:
     source_name = {
         "ia": "internet_archive", "commons": "wikimedia_commons", "loc": "loc",
         "google_patents": "google_patents", "nara": "nara", "europeana": "europeana",
-        "dpla": "dpla", "pexels": "pexels", "pixabay": "pixabay",
+        "dpla": "dpla", "pexels": "pexels", "pixabay": "pixabay", "web": "web",
     }[source]
-    is_archival = source not in ("pexels", "pixabay")
+    is_archival = source not in ("pexels", "pixabay") and not (source == "web" and a.not_archival)
 
     notes = (a.note or "") + ((" | " if a.note else "") + rights.get("notes", "") if rights.get("notes") else "")
     record_date = str(info.get("date")) if info.get("date") else None
@@ -485,20 +511,33 @@ def cmd_fetch(a: argparse.Namespace) -> None:
     # from whether the claimed string actually appears (or is matched by structured date) in
     # this specific source's own text/metadata -- see engine/research/verify.py's module
     # docstring for why a false "verified" would be worse than an honest "can't verify" here.
+    entity_verification = None
     if a.claimed_model:
+        entity_verification = entity_verification or {}
         check = verify.verify_locomotive_claim(a.claimed_model, caption_text, a.note or "")
+        entity_verification["model"] = check
         notes += (" | " if notes else "") + f"MODEL CLAIM ({a.claimed_model!r}): {check['reasoning']}"
         if not check["verified"]:
             print(f"WARNING: locomotive-model claim {a.claimed_model!r} is unverified against this source's "
                   f"own caption/notes text for {asset_id} -- recorded as unverifiable, not excluded.",
                   file=sys.stderr)
     if a.claimed_period:
+        entity_verification = entity_verification or {}
         check = verify.verify_historical_period(a.claimed_period, caption_text, a.note or "", record_date)
+        entity_verification["period"] = check
         notes += (" | " if notes else "") + f"PERIOD CLAIM ({a.claimed_period!r}): {check['reasoning']}"
         if not check["verified"]:
             print(f"WARNING: historical-period claim {a.claimed_period!r} is unverified against this source's "
                   f"own date field/caption/notes text for {asset_id} -- recorded as unverifiable, not excluded.",
                   file=sys.stderr)
+
+    visual_verification = None
+    if a.vv_result:
+        if not a.vv_reasoning:
+            sys.exit("--visual-verification-reasoning is required whenever --visual-verification-result is given "
+                      "-- a bare result with no stated reasoning is exactly the kind of unverifiable claim this "
+                      "project's standing rules forbid.")
+        visual_verification = {"performed": True, "result": a.vv_result, "reasoning": a.vv_reasoning}
 
     record = AssetRecord(
         asset_id=asset_id, type=a.type, source=source_name,
@@ -512,6 +551,10 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         subject=a.subject, confidence=rights.get("confidence", "low"), is_archival=is_archival,
         notes=notes,
         local_cache_path=str(dest),
+        search_provider=a.search_provider, search_query=a.search_query,
+        video_start_seconds=a.video_start, video_end_seconds=a.video_end,
+        reconstruction_status=a.reconstruction_status, reason_for_selection=a.reason,
+        visual_verification=visual_verification, entity_verification=entity_verification,
     )
     append_record(paths["sources"], record)
     print(f"fetched -> {dest} ({dl.get('size', 0) / 1e6:.2f} MB)")
@@ -732,7 +775,9 @@ def main() -> None:
     f = sp.add_parser("fetch")
     f.add_argument("src", help="ia:<identifier>[/<file>] | commons:\"File:...\" | loc:<resource-or-item-id> | "
                                 "google_patents:<publication_number> | nara:<naId> | europeana:<id> | "
-                                "dpla:<id> | pexels:photo:<id>|video:<id> | pixabay:image:<id>|video:<id>")
+                                "dpla:<id> | pexels:photo:<id>|video:<id> | pixabay:image:<id>|video:<id> | "
+                                "web:<direct-media-url> (a specific URL already found and read by the "
+                                "orchestrating agent -- see engine/research/web.py)")
     f.add_argument("--project", required=True, help="project folder (cache/ and research/ live under it)")
     f.add_argument("--name", required=True)
     f.add_argument("--type", required=True, choices=["video", "photo", "document", "audio", "other"])
@@ -750,6 +795,41 @@ def main() -> None:
     f.add_argument("--license", default=None, help="only used if the source's own metadata gave none")
     f.add_argument("--commercial-use", type=lambda s: s.lower() in ("1", "true", "yes"), default=None)
     f.add_argument("--attribution", default=None)
+    f.add_argument("--license-url", default=None, help="only used if the source's own metadata gave none")
+    f.add_argument("--source-page", default=None,
+                   help="required for web: (no adapter metadata exists); for other sources, only "
+                        "used if the adapter's own response gave none")
+    f.add_argument("--title", default=None,
+                   help="required for web: (no adapter metadata exists); for other sources, only "
+                        "used if the adapter's own response gave none")
+    f.add_argument("--date", default=None,
+                   help="as stated by the source, not normalized; required for web: if a date claim "
+                        "will be checked via --claimed-period (otherwise there's nothing to check "
+                        "the claim against besides caption/notes text)")
+    f.add_argument("--not-archival", action="store_true",
+                   help="mark a web: asset as NOT genuine archival/period material (e.g. a modern "
+                        "stock-like photo found on the open web) -- default is archival=True for "
+                        "web:, since many web sources (museum sites, digitized newspapers, "
+                        "manufacturer archives) ARE genuinely archival, unlike Pexels/Pixabay")
+    f.add_argument("--search-provider", default=None,
+                   help="e.g. 'internet_archive', 'web:agent-websearch' -- recorded for traceability")
+    f.add_argument("--search-query", default=None, help="the actual query that surfaced this candidate")
+    f.add_argument("--video-start", type=float, default=None, dest="video_start",
+                   help="in-point actually used, in seconds, if only part of a longer source is relevant")
+    f.add_argument("--video-end", type=float, default=None, dest="video_end", help="out-point, in seconds")
+    f.add_argument("--reconstruction-status", default="authentic",
+                   choices=["authentic", "illustrative_substitute", "schematic", "ai_reconstruction"],
+                   help="'authentic' (default) only if this genuinely is real material actually "
+                        "showing its claimed subject -- see manifest.py's AssetRecord docstring")
+    f.add_argument("--reason", default=None, help="one line: why THIS asset over other candidates")
+    f.add_argument("--visual-verification-result", default=None,
+                   choices=["verified", "uncertain", "rejected"], dest="vv_result",
+                   help="set only after someone (this project has no vision-API credential, so in "
+                        "practice: the orchestrating agent itself) actually looked at the image/frame "
+                        "and judged whether it shows the claimed subject -- never set from filename/"
+                        "title/caption alone")
+    f.add_argument("--visual-verification-reasoning", default=None, dest="vv_reasoning",
+                   help="required together with --visual-verification-result: what was actually seen")
 
     r = sp.add_parser("report")
     r.add_argument("--project", required=True)
