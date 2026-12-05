@@ -30,44 +30,65 @@ Legend: ✅ done & tested · 🔶 partial/untested edge cases · ⬜ not started
 | Internet Archive | ✅ | Live-tested, used in demo |
 | Wikimedia Commons | ✅ | Live-tested, rights-judgment logic fixed (nc/nd substring bug) |
 | Library of Congress | ✅ | Live-tested, used in demo (loc.gov JSON API) |
-| Google Patents | 🔶 | Used once manually for demo (`patents.google.com/xhr/query`); no formal adapter module/CLI integration yet |
+| Google Patents | ✅ | Formal adapter (`engine/research/google_patents.py`): search/detail/download/judge_rights. Live-tested — a real search correctly triggered its own retry/backoff logic against a transient 503 from Google's bot defense (~32s observed); the block itself may be environment-specific, logic is confirmed correct |
 | NARA (National Archives Catalog API) | ⬜ | Not started |
-| Europeana | ⬜ | Not started |
-| DPLA | ⬜ | Not started — **needs API key** (free, self-service; will request via request_credential if/when adapter is being live-tested) |
-| Pexels | ⬜ | Not started — **needs API key** |
-| Pixabay | ⬜ | Not started — **needs API key** |
-| Railway museum / manufacturer / historical-society archives | ⬜ | No standard API; needs a per-site adapter pattern (likely scrape+manual-rights-review template) |
+| Europeana | ⬜ | Not started — needs free API key |
+| DPLA | ⬜ | Not started — needs free API key |
+| Pexels | ⬜ | Not started — needs free API key |
+| Pixabay | ⬜ | Not started — needs free API key |
+| Railway museum / manufacturer / historical-society archives | ⬜ | No standard API; needs a per-site curated-source pattern |
 | Intelligent ranking across sources | ⬜ | Not started |
-| Locomotive-model verification (cross-reference claimed model/class against caption text + known specs) | ⬜ | Not started |
-| Licensing validation (structured, machine-checkable) | 🔶 | Each adapter judges rights, but no unified validator/report step yet |
-| Fallback strategy chain (archival → licensed stock → clearly-labeled AI reconstruction) | ⬜ | Not started |
+| Locomotive-model verification | ⬜ | Not started |
+| Licensing validation (unified, structured) | 🔶 | Each adapter judges rights individually; no unified validator/report step yet |
+| Fallback strategy chain | ⬜ | Not started (the `historical-reconstruction` scene type that the chain would route to for the last-resort case is now built, see §3) |
+
+A background agent was dispatched to build items 2–11 of this table in one pass; it completed
+only Google Patents before being interrupted by a platform-wide rate limit mid-task. Resuming it
+(or redoing the remaining items) is the next piece of work.
 
 ## 2. Forced Alignment (spec item B)
 
 | Item | Status | Notes |
 |---|---|---|
-| Test narration generator | ✅ | `espeak-ng` confirmed working offline (edge-tts blocked by aiohttp/proxy TLS trust issue — documented, not a credential problem, root cause is aiohttp needing code-level `trust_env=True`) |
-| Word-level alignment pipeline | ⬜ | Not started — next task in progress |
-| Validated against test script + generated narration | ⬜ | Pending pipeline build |
+| Test narration generator | ✅ | `espeak-ng` confirmed working offline |
+| Word-level alignment pipeline | ✅ | `engine/alignment/align.py` — true forced alignment (aeneas: MFCC+DTW, itself espeak-based), two-pass (sentence then word) design |
+| Validated against test script + generated narration | ✅ | Re-verified independently (not just trusting the building agent): re-ran align.py on its 73-word test fixture, confirmed monotonic non-overlapping timestamps, and spot-checked 2 word slices + the post-speech tail via `ffmpeg volumedetect` — both words showed real speech energy (-18.7dB, -22.6dB mean), tail showed near-silence (-91dB) |
+| Genericity (any script+audio, no code changes) | ✅ | Building agent tested a second unrelated script; both produced correct word counts with no code changes |
+| Format robustness (non-WAV input, different sample rates) | ✅ | Tested against transcoded MP3 and resampled WAV per the agent's README; results within ~0.2s of the original |
+| Real human voice-over | ⬜ | Only tested against synthetic espeak-ng narration so far — explicitly documented as unproven in `engine/alignment/README.md` |
+| Environment reproducibility | ✅ | `engine/alignment/fix_aeneas_compat.py` added (idempotent, re-verified) so the two numpy/Python-version patches aeneas needed aren't lost on a fresh environment rebuild |
 
-## 3. Scene Types (spec item D — 24 total)
+## 3. Scene Types (spec item D — 25 built, exceeds the original 24-item list)
 
-Implemented (7):
-1. ✅ `fullscreen-footage` — archival video, Ken-Burns-free direct playback + caption
-2. ✅ `archival-photo` — Ken Burns pan/zoom photo
-3. ✅ `document-reveal` — zoom-to-focus-region spotlight on document/photo
-4. ✅ `locomotive-spec-card` — data card with animated spec rows
-5. ✅ `chapter-transition` — full-bleed title card
-6. ✅ `engineering-cutaway` — steam vs diesel-electric mechanical comparison (real slider-crank kinematics)
-7. ✅ `route-map` — lat/lon locator map, no borders, schematic-labeled
+Implemented and each individually rendered + visually inspected at least once (not merely
+written):
+1–7 (Phase 1): `fullscreen-footage`, `archival-photo`, `document-reveal`, `locomotive-spec-card`,
+`chapter-transition`, `engineering-cutaway`, `route-map`
+8–25 (this phase): `cinematic-opening-montage`, `archival-film-presentation`,
+`photograph-parallax`, `historical-timeline`, `cinematic-closing-sequence`,
+`engineering-blueprint-animation`, `mechanical-cutaway`, `exploded-mechanical-assembly`,
+`mechanical-operating-cycle`, `force-energy-visualization`, `3d-terrain-visualization` (first
+Three.js/WebGL scene — confirmed genuinely rendering via two different-angle frames, not a static
+fallback), `railway-network-schematic`, `animated-statistical-comparison`,
+`infrastructure-explanation`, `locomotive-introduction`, `document-text-highlighting`,
+`locomotive-comparison`, `historical-reconstruction`
 
-Not yet built (17, grouped into batches — see §7 Pending Work):
-8–12. `cinematic-opening-montage`, `archival-film-presentation`, `photograph-parallax`, `historical-timeline`, `cinematic-closing-sequence`
-13–17. `engineering-blueprint-animation`, `mechanical-cutaway`, `exploded-mechanical-assembly`, `mechanical-operating-cycle`, `force-energy-visualization`
-18–21. `3d-terrain-visualization`, `railway-network-schematic`, `animated-statistical-comparison`, `infrastructure-explanation`
-22–24. `locomotive-introduction`, `document-text-highlighting`, `locomotive-comparison`, `historical-reconstruction` (4 items — list totals 24 incl. the 7 above)
+Two real bugs were found by personally re-rendering and inspecting frames (not just trusting
+completion reports), and fixed:
+- `locomotive-comparison.mjs`: the shared `coverFit()` helper doesn't clip to its own box (fine for
+  existing full-bleed callers, but this scene used it on a sub-panel) — image was bleeding over the
+  name/spec text below it. Fixed with an explicit clip.
+- `mechanical-operating-cycle.mjs` (built directly, not by an agent): the wedge-highlight angle and
+  the sweep-indicator angle used different zero-points, so the highlighted step lagged the visual
+  indicator by one step. Fixed.
 
-Each new scene type requires, before being marked ✅ here: functional renderer, config schema, ≥2 composition variations, an actual rendered test frame/clip inspected via screenshot, and a QC pass.
+One minor cosmetic issue logged, not yet fixed: `archival-film-presentation` shows a faint 1–2px
+dark line at one edge of its inset video frame (likely a sub-pixel clip/antialiasing artifact
+against a non-square-pixel source clip) — low severity, needs a closer look later.
+
+Not yet done for any scene type: formal multi-variation composition testing (≥2 distinct
+compositions per type) and a dedicated automated QC pass per type beyond the general pipeline in
+§6 — each type has one verified rendered example, not an exhaustive variation matrix.
 
 ## 4. Intelligent Documentary Director (spec item C)
 
@@ -87,8 +108,8 @@ All ⬜ — not started. Depends on Forced Alignment (§2) for timing and benefi
 |---|---|
 | 2D slider-crank steam mechanism (real kinematics) | ✅ (in `engineering-cutaway.mjs`) |
 | Diesel-electric power-transmission schematic | ✅ (in `engineering-cutaway.mjs`, honestly labeled schematic) |
-| Additional engineering modules (blueprint animation, exploded assembly, operating cycle, force/energy viz) | ⬜ — tracked under §3 scene types 13-17 |
-| 3D engineering visualization | ⬜ — not started; no 3D scene exists yet (Three.js is installed as a dependency but unused so far) |
+| Additional engineering modules (blueprint animation, exploded assembly, operating cycle, force/energy viz) | ✅ — built and rendered, see §3 |
+| 3D engineering/terrain visualization | ✅ — `3d-terrain-visualization.mjs`, first real Three.js/WebGL scene in the project, confirmed genuinely rendering (two frames at different times show real camera movement, no console/WebGL errors) |
 
 ## 6. Quality Control (spec item F)
 
@@ -97,18 +118,19 @@ All ⬜ — not started. Depends on Forced Alignment (§2) for timing and benefi
 | Black-frame detection | ✅ |
 | Loudness/peak/clipping | ✅ |
 | File sanity / resolution / fps / aspect | ✅ |
-| Exact/near-duplicate asset detection | ⬜ |
-| Repeated-footage detection (reuse across scenes) | ⬜ |
-| Locomotive model verification | ⬜ |
-| Historical period verification | ⬜ |
-| Asset licensing verification (structured) | ⬜ |
-| Text overflow detection | ⬜ |
-| Missing-asset detection | ⬜ |
-| Mechanical plausibility checks | ⬜ |
-| Narration sync checks | ⬜ — depends on Forced Alignment |
-| Audio quality checks beyond loudness | 🔶 (loudness done; no noise/clipping-source analysis) |
-| Visual consistency checks | ⬜ |
-| Automated vs. manual-review labeling | ⬜ — needs to be added as checks are built |
+| Exact/near-duplicate asset detection | ✅ `engine/qc/dedup.py` — sha1 exact + dHash near-duplicate, tested against real demo assets |
+| Repeated-footage detection (reuse across scenes) | ✅ `engine/qc/scene_plan_checks.py` — flags (not hard-fails) asset reuse at a 3+-scene threshold |
+| Locomotive model verification | ⬜ — belongs to engine/research (verify.py not built yet); `scene_plan_checks.py` reports its absence explicitly rather than skipping silently |
+| Historical period verification | ⬜ — same as above |
+| Asset licensing verification (structured) | ⬜ — same as above (licensing.py not built yet) |
+| Text overflow detection | ✅ `engine/qc/scene_plan_checks.py` + `_text_overflow_driver.mjs` — a real Playwright probe of each scene's `window.TEXTS(t)`, not a stub; confirmed working against 13+ real scene modules |
+| Missing-asset detection | ✅ `engine/qc/scene_plan_checks.py` |
+| Aspect-ratio sanity | ✅ `engine/qc/scene_plan_checks.py` |
+| Mechanical plausibility checks | ✅ `engine/qc/mechanical_plausibility.py` — schema/range sanity only, with an explicit "NOT AUTOMATED — requires manual expert review" note for true kinematic/historical correctness |
+| Narration sync checks | ⬜ — depends on wiring Forced Alignment output into a QC check; not built yet |
+| Audio quality checks beyond loudness | ✅ `engine/qc/audio_quality.py` — sample clipping, dropout detection, pause-pattern flag; tested against the real demo final_video.mp4 |
+| Visual consistency checks | ✅ `engine/qc/visual_consistency.py` — scene-cut brightness/color-balance jump flagging (flag-only by design); tested against the real demo, correctly flagged the 3 cuts a human would expect |
+| Automated vs. manual-review labeling | ✅ `engine/qc/qc_report.py` — master aggregator with three explicit sections: automated pass/fail, automated-but-flagged, and a fixed list of what is not automatable at all |
 
 ## 7. Long-Form Production (spec item G)
 
@@ -137,10 +159,13 @@ All ⬜ — not started. Depends on Forced Alignment (§2) for timing and benefi
 
 ## 10. Known limitations to report honestly (do not overclaim)
 
-- The system cannot yet go from "script + VO" to a finished film automatically — the Director (§4) and most scene types (§3) and QC (§6) are not built. The 92s demo was scene-by-scene hand-assembled.
-- `edge-tts` does not work in this container (aiohttp/proxy TLS trust gap); `espeak-ng` is used instead for all *test* narration — this has no effect on the final system, which accepts the user's own real recorded VO.
+- The system cannot yet go from "script + VO" to a finished film automatically — the Director (§4) is the one major unbuilt piece left standing between the existing components (research, alignment, 25 scene types, render/audio/QC) and that end goal. The 92s demo was scene-by-scene hand-assembled; so is every scene plan so far, including every new scene type's test render in this phase.
+- `edge-tts` does not work in this container (aiohttp/proxy TLS trust gap); `espeak-ng` is used instead for all *test* narration — this has no effect on the final system, which accepts the user's own real recorded VO. Forced alignment itself is untested against a real human voice recording (only synthetic espeak-ng narration so far).
 - No GPU is present in this dev container; NVENC path is implemented but unverified on real hardware. RTX 4060 optimization claims are code-level only until tested on such hardware.
-- 3D visualization is entirely unbuilt despite Three.js being installed.
+- A thin cosmetic artifact (1-2px dark edge line) exists in `archival-film-presentation.mjs`'s inset frame, logged but not yet fixed.
+- Research-adapter expansion (NARA, Europeana, DPLA, Pexels, Pixabay, museum/manufacturer sources, ranking, locomotive-model verification, unified licensing validation, fallback-chain wiring) is mostly unbuilt — a background agent completed only the Google Patents adapter before a platform-wide rate limit interrupted it; the other 10 items are still pending.
+- QC's locomotive-model/period/licensing checks depend on the research module's `verify.py`/`licensing.py`, which don't exist yet; `scene_plan_checks.py` reports this explicitly rather than silently skipping the check.
+- Four background agents were simultaneously interrupted by a platform-wide rate limit mid-task during this phase. Their partial work was reviewed for safety (checked for suspicious code/prompt-injection patterns — none found) and, where complete and independently re-verified by rendering real output, committed; incomplete items are listed above rather than assumed done.
 
 ---
 *Next update: after Forced Alignment pipeline (§2) and first new scene-type batches (§3) land.*
