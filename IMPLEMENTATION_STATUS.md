@@ -82,9 +82,18 @@ completion reports), and fixed:
   the sweep-indicator angle used different zero-points, so the highlighted step lagged the visual
   indicator by one step. Fixed.
 
-One minor cosmetic issue logged, not yet fixed: `archival-film-presentation` shows a faint 1–2px
-dark line at one edge of its inset video frame (likely a sub-pixel clip/antialiasing artifact
-against a non-square-pixel source clip) — low severity, needs a closer look later.
+Previously logged as an unresolved cosmetic issue, now diagnosed and fixed: `archival-film-presentation`
+showed a solid ~8px dark band at one edge of its inset video frame. Direct pixel inspection of the
+raw source file (`steam_horizon_1936.mp4`, decoded outside any LOCOSTATION code) proved this was
+baked into the source itself — a real telecine/scanner gate edge artifact present at every row —
+not a bug in our render/clip code (the earlier theory of a sub-pixel clip/antialiasing gap against
+a non-square-pixel source was investigated and disproved: the band was identical across all rows,
+which a float-rounding gap would not be). Fixed with a small (1.5%) symmetric edge-trim applied to
+the source before the cover-fit crop — the same practice as a broadcast "clean aperture" crop,
+removing scanner artifacts rather than real picture content — added as a local helper in
+`archival-film-presentation.mjs` only (`_shared.mjs` untouched). Verified: rebuilt, re-rendered, and
+inspected a full-resolution frame plus raw per-pixel scans of all four frame edges — band gone,
+clean gradient into real image content on every edge.
 
 Not yet done for any scene type: formal multi-variation composition testing (≥2 distinct
 compositions per type) and a dedicated automated QC pass per type beyond the general pipeline in
@@ -162,8 +171,9 @@ All ⬜ — not started. Depends on Forced Alignment (§2) for timing and benefi
 - The system cannot yet go from "script + VO" to a finished film automatically — the Director (§4) is the one major unbuilt piece left standing between the existing components (research, alignment, 25 scene types, render/audio/QC) and that end goal. The 92s demo was scene-by-scene hand-assembled; so is every scene plan so far, including every new scene type's test render in this phase.
 - `edge-tts` does not work in this container (aiohttp/proxy TLS trust gap); `espeak-ng` is used instead for all *test* narration — this has no effect on the final system, which accepts the user's own real recorded VO. Forced alignment itself is untested against a real human voice recording (only synthetic espeak-ng narration so far).
 - No GPU is present in this dev container; NVENC path is implemented but unverified on real hardware. RTX 4060 optimization claims are code-level only until tested on such hardware.
-- A thin cosmetic artifact (1-2px dark edge line) exists in `archival-film-presentation.mjs`'s inset frame, logged but not yet fixed.
-- Research-adapter expansion (NARA, Europeana, DPLA, Pexels, Pixabay, museum/manufacturer sources, ranking, locomotive-model verification, unified licensing validation, fallback-chain wiring) is mostly unbuilt — a background agent completed only the Google Patents adapter before a platform-wide rate limit interrupted it; the other 10 items are still pending.
+- (Resolved — see §3) The `archival-film-presentation.mjs` edge artifact is fixed: it was a real source-footage scan artifact, not a LOCOSTATION rendering bug.
+- Research-adapter expansion (NARA, Europeana, DPLA, Pexels, Pixabay, museum/manufacturer sources, ranking, locomotive-model verification, unified licensing validation, fallback-chain wiring) is mostly unbuilt — a background agent completed only the Google Patents adapter before a platform-wide rate limit interrupted it; it has since been resumed and is working on the other 10 items in the background, not yet complete/reviewed.
+- The Intelligent Documentary Director (§4) is now being actively built by a background agent; not yet complete, reviewed, or committed as of this writing.
 - QC's locomotive-model/period/licensing checks depend on the research module's `verify.py`/`licensing.py`, which don't exist yet; `scene_plan_checks.py` reports this explicitly rather than silently skipping the check.
 - Four background agents were simultaneously interrupted by a platform-wide rate limit mid-task during this phase. Their partial work was reviewed for safety (checked for suspicious code/prompt-injection patterns — none found) and, where complete and independently re-verified by rendering real output, committed; incomplete items are listed above rather than assumed done.
 
