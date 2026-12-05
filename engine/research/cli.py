@@ -25,9 +25,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import commons, ia, loc
+from . import commons, dpla, europeana, google_patents, http, ia, loc, museum_sources, nara, pexels, pixabay
+from . import licensing, ranking
 from .http import SourceBlocked
 from .manifest import AssetRecord, append_record, build_manifest, write_credits_md
+
+_MISSING_CREDENTIAL_TYPES = (
+    nara.MissingCredential, europeana.MissingCredential, dpla.MissingCredential,
+    pexels.MissingCredential, pixabay.MissingCredential,
+)
 
 
 def _probe(path: Path) -> dict:
@@ -83,6 +89,66 @@ def cmd_search(a: argparse.Namespace) -> None:
                   "find an item id another way (a citation, a Commons mirror) and use "
                   "`fetch loc:<resource-or-item-id>` directly.", file=sys.stderr)
             sys.exit(2)
+    elif a.source == "google_patents":
+        try:
+            country = "US"  # the brief's reasoning (granted-US-patent PD inference) only applies to US patents.
+            for p in google_patents.search(a.query, country=country):
+                print(f"google_patents:{p.get('publication_number')}\t{p.get('grant_date', '')}\t"
+                      f"{(p.get('title') or '').strip()[:80]}\t{p.get('assignee', '')}")
+        except SourceBlocked as e:
+            print(f"BLOCKED: {e}", file=sys.stderr)
+            print("Google Patents' xhr/query endpoint applies bot-defense throttling from this "
+                  "network (observed live while building google_patents.py); retry later or with "
+                  "a longer backoff.", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "nara":
+        try:
+            for r in nara.search(a.query, rows=a.rows):
+                print(f"nara:{r.get('naId')}\t{r.get('title', '')[:80]}")
+        except nara.MissingCredential as e:
+            print(f"BLOCKED (missing credential): {e}", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "europeana":
+        try:
+            for it in europeana.search(a.query, rows=a.rows, media_type=a.type if a.type != "any" else None):
+                title = (it.get("title") or [""])[0] if isinstance(it.get("title"), list) else it.get("title", "")
+                print(f"europeana:{it.get('id')}\t{title[:80]}\t{it.get('rights', [''])}")
+        except europeana.MissingCredential as e:
+            print(f"BLOCKED (missing credential): {e}", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "dpla":
+        try:
+            for d in dpla.search(a.query, rows=a.rows, media_type=a.type if a.type != "any" else None):
+                sr = d.get("sourceResource", {})
+                print(f"dpla:{d.get('id')}\t{str(sr.get('title', ''))[:80]}\t{sr.get('rights', '')}")
+        except dpla.MissingCredential as e:
+            print(f"BLOCKED (missing credential): {e}", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "pexels":
+        try:
+            if a.type == "video":
+                for v in pexels.search_videos(a.query, rows=a.rows):
+                    print(f"pexels:video:{v.get('id')}\t{v.get('width')}x{v.get('height')}\t{v.get('duration')}s")
+            else:
+                for p in pexels.search_photos(a.query, rows=a.rows):
+                    print(f"pexels:photo:{p.get('id')}\t{p.get('width')}x{p.get('height')}\t{p.get('photographer', '')}")
+        except pexels.MissingCredential as e:
+            print(f"BLOCKED (missing credential): {e}", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "pixabay":
+        try:
+            if a.type == "video":
+                for v in pixabay.search_videos(a.query, rows=a.rows):
+                    print(f"pixabay:video:{v.get('id')}\t{v.get('duration')}s\t{v.get('user', '')}")
+            else:
+                for p in pixabay.search_images(a.query, rows=a.rows):
+                    print(f"pixabay:image:{p.get('id')}\t{p.get('imageWidth')}x{p.get('imageHeight')}\t{p.get('user', '')}")
+        except pixabay.MissingCredential as e:
+            print(f"BLOCKED (missing credential): {e}", file=sys.stderr)
+            sys.exit(2)
+    elif a.source == "curated_lead":
+        for lead in museum_sources.make_leads(a.query):
+            print(f"curated_lead:{lead['institution']}\t{lead['search_url'] or lead['base_url']}")
 
 
 # ---------- fetch ----------
@@ -147,6 +213,125 @@ def _resolve_loc(loc_id: str) -> tuple[dict, dict, str | None]:
     return info, rights, (it.get("call_number") if isinstance(it.get("call_number"), str) else None)
 
 
+def _resolve_google_patents(pub_number: str) -> tuple[dict, dict]:
+    patent = google_patents.patent_detail(pub_number)
+    if not patent:
+        sys.exit(f"not found on Google Patents: {pub_number}")
+    rights = google_patents.judge_rights(patent)
+    inventor = patent.get("inventor")
+    assignee = patent.get("assignee")
+    author = ", ".join(x for x in (inventor, f"assignor to {assignee}" if assignee else None) if x)
+    info = {
+        "source_page": google_patents.patent_page_url(patent), "title": (patent.get("title") or "").strip(),
+        "author": author or None, "date": patent.get("grant_date") or patent.get("publication_date"),
+        "download_url": google_patents.pdf_url(patent),
+    }
+    return info, rights
+
+
+def _resolve_nara(na_id: str) -> tuple[dict, dict]:
+    record = nara.record_by_naid(na_id)
+    if not record:
+        sys.exit(f"not found on NARA catalog: naId={na_id}")
+    rights = nara.judge_rights(record)
+    obj = nara.best_digital_object(record)
+    creators = record.get("creators") or []
+    author = ", ".join(str(c) for c in creators) if creators else None
+    info = {
+        "source_page": nara.catalog_page_url(na_id), "title": record.get("title"),
+        "author": author, "date": None,
+        "download_url": obj.get("objectUrl") if obj else None,
+    }
+    return info, rights
+
+
+def _resolve_europeana(europeana_id: str) -> tuple[dict, dict]:
+    item = europeana.record(europeana_id)
+    if not item:
+        sys.exit(f"not found on Europeana: {europeana_id}")
+    rights = europeana.judge_rights(item)
+    title = item.get("title")
+    title = title[0] if isinstance(title, list) else title
+    provider = item.get("dataProvider")
+    provider = provider[0] if isinstance(provider, list) else provider
+    year = item.get("year")
+    year = year[0] if isinstance(year, list) else year
+    info = {
+        "source_page": europeana.landing_page_url(item), "title": title,
+        "author": provider, "date": year,
+        "download_url": europeana.best_media_url(item),
+    }
+    return info, rights
+
+
+def _resolve_dpla(dpla_id: str) -> tuple[dict, dict]:
+    doc = dpla.record_by_id(dpla_id)
+    if not doc:
+        sys.exit(f"not found on DPLA: {dpla_id}")
+    rights = dpla.judge_rights(doc)
+    sr = doc.get("sourceResource", {})
+    title = sr.get("title")
+    title = title[0] if isinstance(title, list) else title
+    info = {
+        "source_page": dpla.landing_page_url(doc), "title": title,
+        "author": doc.get("dataProvider"), "date": (sr.get("date") or {}).get("displayDate") if isinstance(sr.get("date"), dict) else sr.get("date"),
+        "download_url": dpla.thumbnail_url(doc),
+    }
+    return info, rights
+
+
+def _resolve_pexels(kind_and_id: str) -> tuple[dict, dict, str]:
+    kind, _, pid = kind_and_id.partition(":")
+    rights = pexels.judge_rights()
+    if kind == "video":
+        v = pexels.get_video(pid)
+        f = pexels.best_video_file(v)
+        info = {
+            "source_page": v.get("url"), "title": "Pexels stock video",
+            "author": (v.get("user") or {}).get("name"), "date": None,
+            "download_url": f.get("link") if f else None,
+            "resolution": f"{f.get('width')}x{f.get('height')}" if f else None,
+            "duration_seconds": v.get("duration"),
+        }
+    else:
+        p = pexels.get_photo(pid)
+        info = {
+            "source_page": p.get("url"), "title": p.get("alt") or "Pexels stock photo",
+            "author": p.get("photographer"), "date": None,
+            "download_url": pexels.best_photo_file(p),
+            "resolution": f"{p.get('width')}x{p.get('height')}" if p.get("width") else None,
+        }
+    return info, rights, kind
+
+
+def _resolve_pixabay(kind_and_id: str) -> tuple[dict, dict, str]:
+    kind, _, pid = kind_and_id.partition(":")
+    rights = pixabay.judge_rights()
+    if kind == "video":
+        v = pixabay.get_video(pid)
+        if not v:
+            sys.exit(f"not found on Pixabay: video {pid}")
+        f = pixabay.best_video_file(v)
+        info = {
+            "source_page": v.get("pageURL"), "title": v.get("tags") or "Pixabay stock video",
+            "author": v.get("user"), "date": None,
+            "download_url": f.get("url") if f else None,
+            "resolution": f"{f.get('width')}x{f.get('height')}" if f else None,
+            "duration_seconds": v.get("duration"),
+        }
+    else:
+        p = pixabay.get_image(pid)
+        if not p:
+            sys.exit(f"not found on Pixabay: image {pid}")
+        info = {
+            "source_page": p.get("pageURL"), "title": p.get("tags") or "Pixabay stock image",
+            "author": p.get("user"), "date": None,
+            "download_url": pixabay.best_image_file(p),
+            "resolution": f"{p.get('imageWidth')}x{p.get('imageHeight')}" if p.get("imageWidth") else None,
+        }
+    return info, rights, kind
+
+
 def cmd_fetch(a: argparse.Namespace) -> None:
     paths = _project_paths(a.project)
     source, _, rest = a.src.partition(":")
@@ -172,8 +357,79 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         dest = out_dir / f"{a.name}{ext}"
         dl = loc.download_file(info["download_url"], dest, max_mb=a.max_mb)
         asset_id = f"loc:{rest}"
+    elif source == "google_patents":
+        try:
+            info, rights = _resolve_google_patents(rest)
+        except SourceBlocked as e:
+            sys.exit(f"Google Patents blocked: {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no PDF file found for Google Patents publication {rest}")
+        dest = out_dir / f"{a.name}.pdf"
+        dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
+        dl["url"] = info["download_url"]
+        asset_id = f"google_patents:{rest}"
+    elif source == "nara":
+        try:
+            info, rights = _resolve_nara(rest)
+        except nara.MissingCredential as e:
+            sys.exit(f"NARA blocked (missing credential): {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no digitalObjects.objectUrl found for NARA naId={rest}")
+        ext = Path(info["download_url"]).suffix or ".bin"
+        dest = out_dir / f"{a.name}{ext}"
+        dl = nara.download(info["download_url"], dest, max_mb=a.max_mb)
+        asset_id = f"nara:{rest}"
+    elif source == "europeana":
+        try:
+            info, rights = _resolve_europeana(rest)
+        except europeana.MissingCredential as e:
+            sys.exit(f"Europeana blocked (missing credential): {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no edmIsShownBy media URL for Europeana id={rest}")
+        ext = Path(info["download_url"]).suffix or ".bin"
+        dest = out_dir / f"{a.name}{ext}"
+        dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
+        dl["url"] = info["download_url"]
+        asset_id = f"europeana:{rest}"
+    elif source == "dpla":
+        try:
+            info, rights = _resolve_dpla(rest)
+        except dpla.MissingCredential as e:
+            sys.exit(f"DPLA blocked (missing credential): {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no object/thumbnail URL for DPLA id={rest}")
+        ext = Path(info["download_url"]).suffix or ".bin"
+        dest = out_dir / f"{a.name}{ext}"
+        dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
+        dl["url"] = info["download_url"]
+        asset_id = f"dpla:{rest}"
+    elif source == "pexels":
+        try:
+            info, rights, kind = _resolve_pexels(rest)
+        except pexels.MissingCredential as e:
+            sys.exit(f"Pexels blocked (missing credential): {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no downloadable file for Pexels {rest}")
+        ext = ".mp4" if kind == "video" else (Path(info["download_url"]).suffix or ".jpg")
+        dest = out_dir / f"{a.name}{ext}"
+        dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
+        dl["url"] = info["download_url"]
+        asset_id = f"pexels:{rest}"
+    elif source == "pixabay":
+        try:
+            info, rights, kind = _resolve_pixabay(rest)
+        except pixabay.MissingCredential as e:
+            sys.exit(f"Pixabay blocked (missing credential): {e}")
+        if not info.get("download_url"):
+            sys.exit(f"no downloadable file for Pixabay {rest}")
+        ext = ".mp4" if kind == "video" else (Path(info["download_url"]).suffix or ".jpg")
+        dest = out_dir / f"{a.name}{ext}"
+        dl = http.download(info["download_url"], dest, max_mb=a.max_mb)
+        dl["url"] = info["download_url"]
+        asset_id = f"pixabay:{rest}"
     else:
-        sys.exit(f"unknown source prefix {source!r} (expected ia:/commons:/loc:)")
+        sys.exit(f"unknown source prefix {source!r} (expected ia:/commons:/loc:/google_patents:/nara:/"
+                  f"europeana:/dpla:/pexels:/pixabay:)")
 
     if not rights.get("license") and a.license:
         rights["license"] = a.license
@@ -187,9 +443,15 @@ def cmd_fetch(a: argparse.Namespace) -> None:
     if probed.get("duration_seconds"):
         info["duration_seconds"] = probed["duration_seconds"]
 
+    source_name = {
+        "ia": "internet_archive", "commons": "wikimedia_commons", "loc": "loc",
+        "google_patents": "google_patents", "nara": "nara", "europeana": "europeana",
+        "dpla": "dpla", "pexels": "pexels", "pixabay": "pixabay",
+    }[source]
+    is_archival = source not in ("pexels", "pixabay")
+
     record = AssetRecord(
-        asset_id=asset_id, type=a.type,
-        source={"ia": "internet_archive", "commons": "wikimedia_commons", "loc": "loc"}[source],
+        asset_id=asset_id, type=a.type, source=source_name,
         source_page=str(info.get("source_page") or ""),
         download_url=dl.get("url"), title=info.get("title"), author=info.get("author"),
         date=str(info.get("date")) if info.get("date") else None,
@@ -197,7 +459,7 @@ def cmd_fetch(a: argparse.Namespace) -> None:
         commercial_use=rights.get("commercial_use"), attribution_required=rights.get("attribution_required"),
         attribution_text=info.get("author") if rights.get("attribution_required") else None,
         resolution=info.get("resolution"), duration_seconds=info.get("duration_seconds"),
-        subject=a.subject, confidence=rights.get("confidence", "low"),
+        subject=a.subject, confidence=rights.get("confidence", "low"), is_archival=is_archival,
         notes=(a.note or "") + ((" | " if a.note else "") + rights.get("notes", "") if rights.get("notes") else ""),
         local_cache_path=str(dest),
     )
@@ -206,17 +468,204 @@ def cmd_fetch(a: argparse.Namespace) -> None:
     if not record.is_verified():
         print(f"WARNING: license unknown/unverified for {asset_id} -- excluded from asset_manifest.json "
               f"until a real license is confirmed. notes: {rights.get('notes')}", file=sys.stderr)
+    else:
+        check = licensing.validate_license(record)
+        if not check["valid_for_commercial_documentary_use"]:
+            print(f"WARNING: {asset_id} passed basic is_verified() but FAILS licensing.validate_license(): "
+                  f"{check['notes']} -- will be excluded from asset_manifest.json/CREDITS.md by `report`.",
+                  file=sys.stderr)
 
 
 # ---------- report ----------
 
 def cmd_report(a: argparse.Namespace) -> None:
     paths = _project_paths(a.project)
-    verified = build_manifest(paths["sources"], paths["manifest"])
-    write_credits_md(paths["sources"], paths["credits"], title=a.title or "Credits")
+
+    def _passes_full_validation(record_dict: dict) -> bool:
+        ar = AssetRecord(**{k: v for k, v in record_dict.items() if k in AssetRecord.__dataclass_fields__})
+        check = licensing.validate_license(ar)
+        if not check["valid_for_commercial_documentary_use"]:
+            print(f"EXCLUDED by licensing.validate_license: {check['notes']}", file=sys.stderr)
+        return check["valid_for_commercial_documentary_use"]
+
+    verified = build_manifest(paths["sources"], paths["manifest"], extra_filter=_passes_full_validation)
+    write_credits_md(paths["sources"], paths["credits"], title=a.title or "Credits", extra_filter=_passes_full_validation)
     all_records = len(verified)
-    print(f"wrote {paths['manifest']} ({all_records} verified assets)")
+    print(f"wrote {paths['manifest']} ({all_records} verified assets, all passing licensing.validate_license)")
     print(f"wrote {paths['credits']}")
+
+
+# ---------- fallback chain ----------
+
+# Order matters: archival sources first (most to least reliable/reachable from this
+# environment), then non-archival stock as a documented fallback, then the manual-
+# review curated_lead tier as the last resort before recommending an AI-reconstruction
+# disclosure. This mirrors ranking.py's _SOURCE_TIER ordering.
+FALLBACK_CHAIN = ["ia", "loc", "commons", "nara", "europeana", "dpla", "google_patents", "pexels", "pixabay"]
+
+
+def _search_source_for_fallback(source: str, query: str, media_type: str | None, rows: int) -> list[dict]:
+    """Returns a list of dicts shaped like {"source": str, "ref": str, "raw": <native result>}
+    -- `ref` is what you'd pass to `fetch <source>:<ref>`."""
+    try:
+        if source == "ia":
+            return [{"source": "ia", "ref": d["identifier"], "raw": d}
+                    for d in ia.search(query, rows=rows, media_type=media_type)]
+        if source == "loc":
+            return [{"source": "loc", "ref": r.get("id", ""), "raw": r} for r in loc.search(query, rows=rows)]
+        if source == "commons":
+            return [{"source": "commons", "ref": r["title"], "raw": r}
+                    for r in commons.search(query, limit=rows, file_type=media_type)]
+        if source == "nara":
+            return [{"source": "nara", "ref": str(r.get("naId")), "raw": r} for r in nara.search(query, rows=rows)]
+        if source == "europeana":
+            return [{"source": "europeana", "ref": it.get("id"), "raw": it}
+                    for it in europeana.search(query, rows=rows, media_type=media_type)]
+        if source == "dpla":
+            return [{"source": "dpla", "ref": d.get("id"), "raw": d}
+                    for d in dpla.search(query, rows=rows, media_type=media_type)]
+        if source == "google_patents":
+            if media_type not in (None, "document"):
+                return []
+            return [{"source": "google_patents", "ref": p.get("publication_number"), "raw": p}
+                    for p in google_patents.search(query, country="US")
+                    if p.get("publication_number", "").startswith("US") and p.get("grant_date")]
+        if source == "pexels":
+            if media_type == "video":
+                return [{"source": "pexels", "ref": f"video:{v['id']}", "raw": v} for v in pexels.search_videos(query, rows=rows)]
+            return [{"source": "pexels", "ref": f"photo:{p['id']}", "raw": p} for p in pexels.search_photos(query, rows=rows)]
+        if source == "pixabay":
+            if media_type == "video":
+                return [{"source": "pixabay", "ref": f"video:{v['id']}", "raw": v} for v in pixabay.search_videos(query, rows=rows)]
+            return [{"source": "pixabay", "ref": f"image:{p['id']}", "raw": p} for p in pixabay.search_images(query, rows=rows)]
+    except (SourceBlocked,) + _MISSING_CREDENTIAL_TYPES as e:
+        print(f"  [fallback-chain] {source}: skipped ({e.__class__.__name__}: {e})", file=sys.stderr)
+        return []
+    return []
+
+
+def cmd_fallback_chain(a: argparse.Namespace) -> dict:
+    """Try sources in FALLBACK_CHAIN priority order; stop once `--min-results`
+    high-confidence candidates are found. Returns a structured result dict
+    (also printed as JSON) -- if nothing is found even at the lowest
+    (curated_lead) tier, `recommend_ai_reconstruction_disclosure` is set
+    True so the caller falls back to a clearly-labeled historical-
+    reconstruction scene, per this project's house rule. This function
+    never generates or calls out to any AI-image tool itself -- it only
+    raises the flag.
+    """
+    media_type = a.type if a.type != "any" else None
+    collected: list[dict] = []
+    tried: list[str] = []
+
+    for source in FALLBACK_CHAIN:
+        tried.append(source)
+        hits = _search_source_for_fallback(source, a.query, media_type, a.rows)
+        print(f"[fallback-chain] {source}: {len(hits)} raw hits", file=sys.stderr)
+        for h in hits:
+            h["is_archival"] = source not in ("pexels", "pixabay")
+            collected.append(h)
+        # Rough high-confidence pass: for sources whose raw search result already carries an
+        # explicit license-ish signal we can read without a second fetch (IA licenseurl, Commons
+        # license_short, Europeana/DPLA rights), count those; everything else just adds to the
+        # pool for a human/ranking.py pass, since judging rights properly needs the per-item
+        # metadata fetch most of these only do in `fetch`.
+        high_conf_so_far = sum(1 for h in collected if _looks_high_confidence(h))
+        if high_conf_so_far >= a.min_results:
+            print(f"[fallback-chain] reached {high_conf_so_far} apparently high-confidence "
+                  f"candidate(s) at tier {source!r}; stopping.", file=sys.stderr)
+            return {
+                "query": a.query, "stopped_at_tier": source, "tried_tiers": tried,
+                "candidates": _rank_fallback_candidates(collected, a.query, a.subject),
+                "recommend_ai_reconstruction_disclosure": False,
+            }
+
+    if collected:
+        return {
+            "query": a.query, "stopped_at_tier": None, "tried_tiers": tried,
+            "candidates": _rank_fallback_candidates(collected, a.query, a.subject),
+            "recommend_ai_reconstruction_disclosure": False,
+            "notes": (f"No tier reached --min-results={a.min_results} apparently-high-confidence hits, "
+                      f"but {len(collected)} lower-confidence candidate(s) were found across all tiers. "
+                      f"A human should review these with ranking.py before falling back further."),
+        }
+
+    # Nothing at all, even the automated tiers -- offer the curated_lead manual-review tier,
+    # and flag the AI-reconstruction-disclosure fallback per this project's house rule.
+    leads = museum_sources.make_leads(a.query, subject=a.subject)
+    return {
+        "query": a.query, "stopped_at_tier": None, "tried_tiers": tried + ["curated_lead"],
+        "candidates": [], "curated_leads": leads,
+        "recommend_ai_reconstruction_disclosure": True,
+        "notes": ("No automated source (archival or stock) returned anything for this query. "
+                  "curated_leads lists real institutions for a human to check manually. If this "
+                  "footage/image is still needed, the caller should fall back to a clearly-labeled "
+                  "historical-reconstruction (AI-generated) scene, per this project's house rule that "
+                  "AI-reconstructed imagery is only ever a last resort and must always be labeled "
+                  "on screen -- this function does not generate or request any such image itself."),
+    }
+
+
+def _hit_title(hit: dict) -> str:
+    raw, source = hit["raw"], hit["source"]
+    if source in ("ia", "loc"):
+        return raw.get("title", "") or ""
+    if source == "commons":
+        return raw.get("title", "") or ""
+    if source == "nara":
+        return raw.get("title", "") or ""
+    if source == "europeana":
+        t = raw.get("title")
+        return (t[0] if isinstance(t, list) and t else t) or ""
+    if source == "dpla":
+        t = (raw.get("sourceResource") or {}).get("title")
+        return (t[0] if isinstance(t, list) and t else t) or ""
+    if source == "google_patents":
+        return (raw.get("title") or "").strip()
+    if source in ("pexels", "pixabay"):
+        return raw.get("alt") or raw.get("tags") or ""
+    return ""
+
+
+def _rank_fallback_candidates(hits: list[dict], query: str, subject: str | None) -> list[dict]:
+    """Best-effort pre-fetch ranking of raw search hits (title overlap +
+    source tier + the coarse `_looks_high_confidence` read as a confidence
+    stand-in) -- full licensing.validate_license()-grade judgment only
+    happens once a specific item goes through `fetch`, so this always runs
+    non-strict (nothing is dropped here, only ordered) via ranking.py."""
+    rankable = []
+    for h in hits:
+        conf = "high" if _looks_high_confidence(h) else "low"
+        rankable.append({
+            "title": _hit_title(h), "subject": subject or "", "notes": "",
+            "license": "pending-fetch" if conf == "high" else None,
+            "commercial_use": True if conf == "high" else None,
+            "confidence": conf, "source": h["source"], "_hit": h,
+        })
+    ordered = ranking.rank_candidates(rankable, {"query": query, "subject": subject}, strict=False)
+    return [r["_hit"] for r in ordered]
+
+
+def _looks_high_confidence(hit: dict) -> bool:
+    source, raw = hit["source"], hit["raw"]
+    if source == "ia":
+        return bool(raw.get("licenseurl"))
+    if source == "commons":
+        lic = (raw.get("license_short") or "").lower()
+        return bool(lic) and not any(p in lic for p in ("-nc", " nc", "-nd", " nd", "noncommercial"))
+    if source == "europeana":
+        rights = raw.get("rights") or []
+        rights0 = (rights[0] if rights else "").lower()
+        return "publicdomain" in rights0 or "/by/" in rights0
+    if source == "dpla":
+        rights = (raw.get("sourceResource") or {}).get("rights", "")
+        return isinstance(rights, str) and "public domain" in rights.lower()
+    if source == "google_patents":
+        return bool(raw.get("grant_date")) and (raw.get("publication_number") or "").startswith("US")
+    if source in ("pexels", "pixabay"):
+        return True  # platform-wide explicit license -- see pexels.py/pixabay.py judge_rights().
+    return False  # loc/nara: raw search hit alone never carries enough to call high-confidence;
+                   # needs the per-item judge_rights() fetch `fetch` does.
 
 
 def main() -> None:
@@ -224,13 +673,16 @@ def main() -> None:
     sp = ap.add_subparsers(dest="cmd", required=True)
 
     s = sp.add_parser("search")
-    s.add_argument("source", choices=["ia", "commons", "loc"])
+    s.add_argument("source", choices=["ia", "commons", "loc", "google_patents", "nara", "europeana",
+                                       "dpla", "pexels", "pixabay", "curated_lead"])
     s.add_argument("query")
     s.add_argument("-n", "--rows", type=int, default=15)
     s.add_argument("--type", default="any", choices=["any", "video", "image", "document"])
 
     f = sp.add_parser("fetch")
-    f.add_argument("src", help="ia:<identifier>[/<file>] | commons:\"File:...\" | loc:<resource-or-item-id>")
+    f.add_argument("src", help="ia:<identifier>[/<file>] | commons:\"File:...\" | loc:<resource-or-item-id> | "
+                                "google_patents:<publication_number> | nara:<naId> | europeana:<id> | "
+                                "dpla:<id> | pexels:photo:<id>|video:<id> | pixabay:image:<id>|video:<id>")
     f.add_argument("--project", required=True, help="project folder (cache/ and research/ live under it)")
     f.add_argument("--name", required=True)
     f.add_argument("--type", required=True, choices=["video", "photo", "document", "audio", "other"])
@@ -245,7 +697,20 @@ def main() -> None:
     r.add_argument("--project", required=True)
     r.add_argument("--title", default=None)
 
+    fc = sp.add_parser("fallback-chain", help="try sources in priority order (archival -> stock -> "
+                        "curated_lead) and stop once enough high-confidence candidates are found")
+    fc.add_argument("query")
+    fc.add_argument("--subject", default=None, help="exact subject, used for relevance ranking / curated_lead notes")
+    fc.add_argument("--type", default="any", choices=["any", "video", "image", "document"])
+    fc.add_argument("-n", "--rows", type=int, default=15, help="rows requested per source")
+    fc.add_argument("--min-results", type=int, default=1, dest="min_results",
+                     help="stop once this many apparently-high-confidence candidates are found")
+
     a = ap.parse_args()
+    if a.cmd == "fallback-chain":
+        result = cmd_fallback_chain(a)
+        print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+        return
     {"search": cmd_search, "fetch": cmd_fetch, "report": cmd_report}[a.cmd](a)
 
 

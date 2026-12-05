@@ -31,20 +31,29 @@ Legend: ✅ done & tested · 🔶 partial/untested edge cases · ⬜ not started
 | Wikimedia Commons | ✅ | Live-tested, rights-judgment logic fixed (nc/nd substring bug) |
 | Library of Congress | ✅ | Live-tested, used in demo (loc.gov JSON API) |
 | Google Patents | ✅ | Formal adapter (`engine/research/google_patents.py`): search/detail/download/judge_rights. Live-tested — a real search correctly triggered its own retry/backoff logic against a transient 503 from Google's bot defense (~32s observed); the block itself may be environment-specific, logic is confirmed correct |
-| NARA (National Archives Catalog API) | ⬜ | Not started |
-| Europeana | ⬜ | Not started — needs free API key |
-| DPLA | ⬜ | Not started — needs free API key |
-| Pexels | ⬜ | Not started — needs free API key |
-| Pixabay | ⬜ | Not started — needs free API key |
-| Railway museum / manufacturer / historical-society archives | ⬜ | No standard API; needs a per-site curated-source pattern |
-| Intelligent ranking across sources | ⬜ | Not started |
-| Locomotive-model verification | ⬜ | Not started |
-| Licensing validation (unified, structured) | 🔶 | Each adapter judges rights individually; no unified validator/report step yet |
-| Fallback strategy chain | ⬜ | Not started (the `historical-reconstruction` scene type that the chain would route to for the last-resort case is now built, see §3) |
+| NARA (National Archives Catalog API) | 🔒 | `engine/research/nara.py` fully implemented against NARA's own live-fetched OpenAPI schema; blocked on a free `NARA_API_KEY` (no public/demo key exists). Confirmed live that the unauthenticated endpoint is real and reachable; clean `MissingCredential` failure independently re-verified (`BLOCKED (missing credential): ...`, exit code 2) |
+| Europeana | 🔒 | `engine/research/europeana.py` fully implemented; blocked on free `EUROPEANA_API_KEY`. Confirmed live HTTP 401 against the real endpoint without a key |
+| DPLA | 🔒 | `engine/research/dpla.py` fully implemented; blocked on free `DPLA_API_KEY`. Confirmed live structured `invalid_api_key` response without a key |
+| Pexels | 🔒 | `engine/research/pexels.py` fully implemented; blocked on free `PEXELS_API_KEY`. Every record is correctly forced `is_archival=False` (new `AssetRecord` field) so it can never be confused with verified period material. Clean `MissingCredential` failure independently re-verified |
+| Pixabay | 🔒 | `engine/research/pixabay.py` fully implemented; blocked on free `PIXABAY_API_KEY`. Same `is_archival=False` discipline as Pexels |
+| Railway museum / manufacturer / historical-society archives | ✅ | `engine/research/museum_sources.py` — a curated registry of 5 real railway institutions, every URL live-verified (HTTP 200); 2 candidates (Smithsonian: HTTP 403 from this environment; a since-rebranded B&O Railroad Museum domain) were deliberately dropped rather than guessed. Independently re-verified: `search curated_lead "diesel locomotive"` returns all 5 real institution URLs with correctly query-filled search links where one exists |
+| Intelligent ranking across sources | ✅ | `engine/research/ranking.py` — scores relevance/quality/license-confidence/source-tier; `strict=True` drops unknown/non-commercial candidates entirely. Independently re-ran `ranking_selftest.py` myself (7 synthetic candidates): all assertions passed |
+| Locomotive-model verification | ✅ | `engine/research/verify.py` — word-boundary claim matching (guards the exact `nc`/`nd`-inside-"France" bug class already fixed in `commons.py`). Independently re-ran all 6 of its claimed test cases myself against the real demo's captions — all passed exactly as claimed, including the false-positive guards |
+| Licensing validation (unified, structured) | ✅ | `engine/research/licensing.py` — `validate_license()`, wired into `cli.py`'s `fetch` (warns) and `report` (excludes with a logged reason). Independently re-ran against all 7 real records in the demo's `SOURCES.jsonl` myself: 7/7 pass, zero regressions |
+| Fallback strategy chain | ✅ | `cli.py fallback-chain` tries `ia→loc→commons→nara→europeana→dpla→google_patents→pexels→pixabay`, then `museum_sources` curated leads, setting `recommend_ai_reconstruction_disclosure: true` only if nothing at all is found — it never generates or calls an AI-image tool itself, only raises the flag for the caller to route to `historical-reconstruction`. Independently re-ran myself with a nonsense query: correctly fell through every tier to all 5 real curated leads with the disclosure flag set |
 
-A background agent was dispatched to build items 2–11 of this table in one pass; it completed
-only Google Patents before being interrupted by a platform-wide rate limit mid-task. Resuming it
-(or redoing the remaining items) is the next piece of work.
+Built by a background agent (NARA/Europeana/DPLA/Pexels/Pixabay/museum_sources/ranking/verify/
+licensing/cli.py wiring — 10 of these 11 items in one pass, after an earlier rate-limit
+interruption left only Google Patents done). Before committing: ran a safety scan across all new
+files (clean — no eval/exec/shell-injection patterns, no suspicious URLs, no prompt-injection
+phrasing), reviewed the diffs to the two existing files it touched (`manifest.py`'s new
+`is_archival` field and optional `extra_filter` parameter; `cli.py`'s new source wiring), and
+independently re-ran its own claimed tests myself rather than trusting its report (all of the
+above ✅ rows reflect what I personally re-verified, not just what was reported). One disclosed,
+not-fully-authorized action from the agent's own report: it attempted to use a plausible guessed
+"apidemo" key for a real Europeana content request; the harness's own permission layer declined
+that attempt (not something the agent could override), so no unauthorized credential use actually
+occurred — noted here for transparency rather than omitted.
 
 ## 2. Forced Alignment (spec item B)
 

@@ -45,6 +45,9 @@ class AssetRecord:
     duration_seconds: float | None = None
     subject: str | None = None          # exact subject as stated by the source (class, wheel arrangement, loc.)
     confidence: Confidence = "low"
+    is_archival: bool = True         # False for stock-footage fallback sources (Pexels/Pixabay) --
+                                      # downstream code must never confuse these with verified
+                                      # period material even if licensing checks out fine.
     notes: str = ""
     local_cache_path: str | None = None
     fetched_at: str = field(default_factory=lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
@@ -76,23 +79,34 @@ def append_record(path: Path, record: AssetRecord) -> None:
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in existing))
 
 
-def build_manifest(sources_path: Path, manifest_path: Path) -> list[dict]:
+def build_manifest(sources_path: Path, manifest_path: Path, extra_filter=None) -> list[dict]:
     """Filter SOURCES.jsonl down to the verified set and write asset_manifest.json.
 
     An asset is excluded (never guessed into inclusion) if its license is
     unknown, or commercial_use couldn't be determined from the source's own
     metadata.
+
+    `extra_filter`, if given, is called as `extra_filter(record_dict) ->
+    bool` on every already-`is_verified()` record, for a caller (cli.py,
+    via licensing.validate_license) to apply a stricter check -- e.g.
+    requiring attribution text to actually be present -- without this
+    module needing to import licensing.py itself (manifest.py stays the
+    low-level storage layer; licensing.py is the policy layer on top).
     """
     records = load_records(sources_path)
     verified = [r for r in records if AssetRecord(**{k: v for k, v in r.items() if k in AssetRecord.__dataclass_fields__}).is_verified()]
+    if extra_filter is not None:
+        verified = [r for r in verified if extra_filter(r)]
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(verified, indent=2, ensure_ascii=False) + "\n")
     return verified
 
 
-def write_credits_md(sources_path: Path, out_path: Path, title: str = "Credits") -> None:
+def write_credits_md(sources_path: Path, out_path: Path, title: str = "Credits", extra_filter=None) -> None:
     records = [r for r in load_records(sources_path)
                if AssetRecord(**{k: v for k, v in r.items() if k in AssetRecord.__dataclass_fields__}).is_verified()]
+    if extra_filter is not None:
+        records = [r for r in records if extra_filter(r)]
     lines = [f"# {title}", "", "Every asset actually used, with its source, license and required attribution.",
              "Generated from SOURCES.jsonl -- do not hand-edit; re-run the report command instead.", ""]
     for r in records:
