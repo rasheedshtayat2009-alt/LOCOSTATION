@@ -117,7 +117,65 @@ def main() -> None:
         "a highly-relevant usable asset should outrank a barely-relevant usable asset"
     print("PASS.")
 
-    print("\nALL SELF-TESTS PASSED.")
+    print("\n=== identification tier: hard eligibility gate (mirrors licensing's treatment, per the "
+          "user's own 'never just a scoring bonus' directive), not merely a score adjustment ===")
+    # loc:fsac.1a34711 is otherwise the clear #1 (see strict-mode ranking above) -- here it's
+    # deliberately marked identification-unacceptable, standing in for e.g. a sentence claiming a
+    # specific locomotive_class this asset's own metadata doesn't actually support.
+    identification = {
+        "loc:fsac.1a34711": {"tier": "uncertain", "acceptable": False,
+                              "reasoning": "test: claim not supported by this asset's own text"},
+        "patent:US2304895A": {"tier": "verified", "acceptable": True, "reasoning": "test: known variant match"},
+    }
+    gated = rank_with_scores(cands, QUERY_CONTEXT, strict=True, identification=identification)
+    gated_scores = {(c.get("asset_id") if isinstance(c, dict) else c.asset_id): s for s, c in gated}
+    gated_ids = list(gated_scores)
+    assert "loc:fsac.1a34711" not in gated_ids, \
+        "a candidate marked identification-unacceptable must be HARD-GATED OUT under strict=True, " \
+        "exactly like unknown licensing -- not merely ranked lower"
+    baseline_scores = {(c.get("asset_id") if isinstance(c, dict) else c.asset_id): s for s, c in strict_ranked}
+    assert gated_scores["patent:US2304895A"] > baseline_scores["patent:US2304895A"], \
+        "a 'verified'-tier identification result must raise this candidate's score above its " \
+        "no-identification baseline"
+    assert gated_ids.index("patent:US2304895A") < gated_ids.index("ia:CEP180"), \
+        "the identification-boosted 'verified' candidate must now outrank the no-identification " \
+        "candidate it previously trailed"
+    print("PASS: identification-unacceptable candidate is dropped entirely under strict=True (not "
+          "just scored down -- same hard-gate treatment as licensing), and a 'verified' tier "
+          "measurably raises a candidate's rank.\n")
+
+    print("=== identification tier score ordering: exact > verified > illustrative > uncertain, all "
+          "else being equal ===")
+    same_everything = [
+        AssetRecord(asset_id="x:exact", type="photo", source="loc", source_page="p",
+                    title="t", subject="s", license="PD", commercial_use=True, confidence="high"),
+        AssetRecord(asset_id="x:verified", type="photo", source="loc", source_page="p",
+                    title="t", subject="s", license="PD", commercial_use=True, confidence="high"),
+        AssetRecord(asset_id="x:illustrative", type="photo", source="loc", source_page="p",
+                    title="t", subject="s", license="PD", commercial_use=True, confidence="high"),
+        AssetRecord(asset_id="x:uncertain", type="photo", source="loc", source_page="p",
+                    title="t", subject="s", license="PD", commercial_use=True, confidence="high"),
+    ]
+    tier_id = {
+        "x:exact": {"tier": "exact", "acceptable": True},
+        "x:verified": {"tier": "verified", "acceptable": True},
+        "x:illustrative": {"tier": "illustrative", "acceptable": True},
+        "x:uncertain": {"tier": "uncertain", "acceptable": True},  # acceptable (e.g. non-strict
+                                                                    # category) but still scored low
+    }
+    ordered = rank_candidates(same_everything, {"query": "", "subject": ""}, strict=True, identification=tier_id)
+    ordered_ids = [c.asset_id for c in ordered]
+    assert ordered_ids == ["x:exact", "x:verified", "x:illustrative", "x:uncertain"], \
+        f"expected exact > verified > illustrative > uncertain, got {ordered_ids}"
+    print(f"PASS: ordering is exactly {ordered_ids}.\n")
+
+    print("=== backward compatibility: omitting `identification` entirely changes nothing ===")
+    no_ident = rank_with_scores(cands, QUERY_CONTEXT, strict=True)
+    no_ident_ids = [c.get('asset_id') if isinstance(c, dict) else c.asset_id for _, c in no_ident]
+    assert no_ident_ids == ids_strict, "omitting identification must reproduce the exact same ordering as before"
+    print("PASS: identical ordering with no `identification` argument at all.\n")
+
+    print("ALL SELF-TESTS PASSED.")
 
 
 if __name__ == "__main__":
