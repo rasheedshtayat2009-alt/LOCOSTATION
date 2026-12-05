@@ -103,13 +103,44 @@ compositions per type) and a dedicated automated QC pass per type beyond the gen
 
 | Item | Status |
 |---|---|
-| Script entity/subject extraction | ⬜ |
-| Scene-type selection logic | ⬜ |
-| Asset-to-scene assignment | ⬜ |
-| Automatic `scene_plan.json` generation from script+alignment | ⬜ |
-| Shot timing / camera-move / transition decisions | ⬜ |
+| Script entity/subject extraction | 🔶 `engine/director/entity_extractor.py` — deterministic regex/keyword heuristic (years/decades, proper-noun-like phrases, 1-of-6 subject tag), explicitly NOT NLP/NER; optional LLM-assisted enhancement in `llm_assist.py` (Anthropic API, `--use-llm`, never a hard dependency) |
+| Scene-type selection logic | 🔶 `engine/director/scene_selector.py` — fixed, commented rule list covering 7 of the 25 real scene types; the other 18 are explicitly listed as unwired and why (mostly: need fabricated structured data this heuristic won't invent) |
+| Asset-to-scene assignment | 🔶 `engine/director/asset_matcher.py` — bag-of-words text-overlap scoring against `asset_manifest.json`, with a hard score floor below which it returns no match rather than force a weak/wrong asset |
+| Automatic `scene_plan.json` generation from script+alignment | ✅ `engine/director/composer.py` — real CLI, produces the exact hand-written scene_plan.json format every prior example used |
+| Shot timing / camera-move / transition decisions | 🔶 real timing from forced alignment; pan/camera-move varied round-robin; chapter-transitions auto-inserted on subject-tag change — all simple fixed heuristics, not learned editing judgment |
 
-All ⬜ — not started. Depends on Forced Alignment (§2) for timing and benefits from more scene types (§3) existing first, but entity-extraction/scene-selection logic itself can be built in parallel.
+Built by a background agent, independently re-verified (not just trusted) by rebuilding/re-running
+its real end-to-end test myself: generated narration + alignment for
+`engine/alignment/test_fixtures/test_script.txt`, ran `composer.py` against the real
+`projects/steam-to-diesel-demo/asset_manifest.json`, got the same 7-scene plan, ran
+`engine/qc/scene_plan_checks.py` against it (PASS, all 4 automated checks), and personally
+built+rendered+visually inspected 4 of the resulting scenes:
+- `engineering-cutaway` (steam-vs-diesel schematic) — correct, clean, labeled "SCHEMATIC — not a
+  measured drawing" as designed.
+- `historical-reconstruction` (no asset cleared the match threshold) — correct honest fallback,
+  disclaimer bars render exactly as designed, narration text shown as body copy.
+- `archival-photo` (EMD FT demonstrator photo, match score 7) — a strong, genuinely correct match;
+  caption built only from the asset's own real date/title metadata.
+- `fullscreen-footage` (generic 1936 steam clip, match score 2 — right at the floor) — this is a
+  **real, honestly-documented weakness**: the matched footage is topically related (steam,
+  locomotive) but not unit-specific to the sentence ("the locomotive, numbered 103..."); the
+  agent's own report flagged this exact case before I found it independently. This is the
+  bag-of-words matcher's documented limitation (no semantic/image understanding), not a bug, and
+  not hidden — the scene's own caption still only states real metadata, so nothing false is
+  asserted on screen, but the visual choice is loose.
+
+Also found and fixed one real bug during the agent's own testing (not by me): `historical-timeline`
+with a single extracted year collapsed its axis range to one point, pushing the label off-canvas —
+fixed in `composer.py`'s param-building (widen range ±5y for a lone event), re-rendered and
+confirmed.
+
+Honest limitations (from both the code's own docstrings and independent review): 7/25 scene types
+wired, regex-based (not NLP) entity extraction, a 9-city hardcoded gazetteer for route-map, a
+literal "steam AND diesel" keyword rule (not a general comparison detector), and asset matching
+that can honestly land on a generic-but-real asset rather than a unit-specific one. The optional
+`--use-llm` path was tested for both failure modes (no key; invalid key, real 401 from the real
+Anthropic API) falling back cleanly, but not yet with a working key (not requested — this path is
+optional polish, not a blocking requirement).
 
 ## 5. Engineering Accuracy (spec item E)
 
