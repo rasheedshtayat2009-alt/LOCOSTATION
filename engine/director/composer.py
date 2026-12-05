@@ -54,7 +54,7 @@ sys.path.insert(0, str(HERE))
 from script_parser import parse_script, ParsedSentence  # noqa: E402
 from entity_extractor import extract, ExtractedSentence  # noqa: E402
 import entity_extractor as _ee  # noqa: E402
-from asset_matcher import load_manifest, match_asset, MIN_MATCH_SCORE  # noqa: E402
+from asset_matcher import load_manifest, match_asset, match_asset_strict, MIN_MATCH_SCORE  # noqa: E402
 from scene_selector import select_scene_type, GAZETTEER, find_gazetteer_hits  # noqa: E402
 import llm_assist  # noqa: E402
 
@@ -410,7 +410,14 @@ def generate_scene_plan(
         duration = max(0.5, timing["end"] - timing["start"])
         extracted, provenance = maybe_llm_extract(s.text, s.order, use_llm)
 
-        matched = match_asset(s.text, extracted.entities, manifest)
+        matched = match_asset_strict(s.text, extracted.entities, manifest)
+        # Bag-of-words-only candidate, for an honest status string even when match_asset_strict()
+        # rejects it: lets the caller tell "nothing scored above MIN_MATCH_SCORE at all" apart from
+        # "something scored well but failed the strict railway-entity identification gate" (see
+        # railway_entities.py / asset_matcher.match_asset_strict's own docstring for why that gate
+        # exists -- it's the fix for the user directive's "EMD SD40-2 must not silently become an
+        # unrelated diesel" class of failure).
+        raw_matched = matched if matched is not None else match_asset(s.text, extracted.entities, manifest)
         matched_type = None
         if matched is not None and matched.asset.get("type") in ("photo", "video"):
             matched_type = matched.asset["type"]
@@ -433,17 +440,28 @@ def generate_scene_plan(
         )
 
         if assets:
+            ident = ""
+            if matched.identification:
+                tiers = ", ".join(f"{i['entity']!r}={i['tier']}" for i in matched.identification)
+                ident = f"; strict identification: {tiers}"
             status = (
                 f"auto-selected ({choice.scene_type}): {choice.reason}; "
                 f"asset-matched {assets[0]} (heuristic text-overlap score={matched.score}, "
-                f"matched terms: {matched.matched_terms}); entities via {provenance}"
+                f"matched terms: {matched.matched_terms}){ident}; entities via {provenance}"
             )
         else:
+            if raw_matched is None:
+                reason = f"no candidate scored at/above MIN_MATCH_SCORE={MIN_MATCH_SCORE}"
+            else:
+                reason = (f"best-scoring candidate {raw_matched.asset.get('asset_id')} "
+                           f"(score={raw_matched.score}) failed the strict railway-entity "
+                           f"identification gate -- a specific manufacturer/locomotive_class/"
+                           f"component claim in this sentence is not supported by that asset's own "
+                           f"metadata at tier exact/verified/disclosed-illustrative; see "
+                           f"railway_entities.py")
             status = (
                 f"auto-selected ({choice.scene_type}): {choice.reason}; "
-                f"no asset match (best candidate scored below MIN_MATCH_SCORE={MIN_MATCH_SCORE}" +
-                ("" if matched is None else f", best unmatched score was {matched.score}") +
-                f"); code-drawn fallback; entities via {provenance}"
+                f"no asset match ({reason}); code-drawn fallback; entities via {provenance}"
             )
         if low_confidence:
             status += "; NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"

@@ -74,6 +74,7 @@ class AssetMatch:
     asset: dict
     score: int
     matched_terms: list
+    identification: list = None  # populated only by match_asset_strict(); see its docstring
 
 
 def score_asset(sentence_text: str, entities: list[str], asset: dict) -> AssetMatch:
@@ -107,6 +108,51 @@ def match_asset(sentence_text: str, entities: list[str], manifest: list[dict]) -
     if best is not None and best.score >= MIN_MATCH_SCORE:
         return best
     return None
+
+
+def match_asset_strict(sentence_text: str, entities: list[str], manifest: list[dict]) -> "AssetMatch | None":
+    """Same bag-of-words candidate selection as match_asset(), plus a strict
+    identification gate (engine/director/railway_entities.py) on top: if the
+    sentence names a SPECIFIC manufacturer/locomotive_class/component claim
+    (e.g. "EMD SD40-2", "the 567 engine", "air brake"), the chosen asset's
+    own metadata must actually support that specific claim at tier
+    exact/verified, or be an explicitly disclosed illustrative substitute --
+    never just "something diesel/steam-shaped that scored highest on token
+    overlap." This is exactly the gap the user's own directive named by
+    example ("EMD SD40-2 must not be silently replaced with an unrelated
+    diesel", "UP Big Boy must not become generic steam", etc.) -- bag-of-
+    words overlap alone cannot catch these, since the wrong asset often
+    shares plenty of generic vocabulary with the sentence.
+
+    If the chosen asset fails the gate for ANY strict claim in the
+    sentence, this returns None (same "never force a weak/irrelevant
+    match" contract as match_asset()) -- the caller falls back to a
+    non-asset scene type rather than show a specific claim next to
+    unrelated footage. The returned AssetMatch (on success) carries an
+    extra `identification` list recording every structured entity actually
+    checked and its tier, for an honest verification_status string
+    downstream (composer.py) -- nothing here is a silent pass/fail.
+    """
+    import railway_entities  # local import: keeps match_asset()'s existing callers/tests
+                              # (e.g. any script invoking asset_matcher.py standalone) working
+                              # even if railway_entities.py's verify.py dependency is unavailable
+
+    best = match_asset(sentence_text, entities, manifest)
+    if best is None:
+        return best
+
+    structured = railway_entities.extract_structured_entities(sentence_text)
+    identification = []
+    for ent in structured:
+        if ent.category not in railway_entities.STRICT_CATEGORIES:
+            continue
+        result = railway_entities.is_acceptable_for_strict_entity(ent.text, ent.category, best.asset)
+        identification.append({"entity": ent.text, "category": ent.category, **result})
+        if not result["acceptable"]:
+            return None
+
+    best.identification = identification
+    return best
 
 
 def load_manifest(path: str) -> list[dict]:
