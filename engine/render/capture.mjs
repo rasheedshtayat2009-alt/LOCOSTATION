@@ -2,16 +2,35 @@
 // capture.mjs — render one scene page to a silent MP4.
 //
 // Usage:
-//   node capture.mjs <htmlFile> <outMp4> [--fps 30] [--size 1920x1080] [--encoder libx264|h264_nvenc]
+//   node capture.mjs <htmlFile> <outMp4> [--fps 30] [--size 1920x1080] [--encoder libx264|h264_nvenc] [--chunk-seconds 10]
 //
 // Contract expected of <htmlFile>: once loaded, it sets `window.DUR` (seconds, a
 // positive number) and `window.render(t)` — a pure function that draws the frame
 // for time t (seconds) onto a canvas/page. We step t = i/fps for i = 0..DUR*fps-1,
 // call window.render(t), screenshot the page, and pipe the JPEG sequence into ffmpeg.
 //
-// Checkpoint/resume: after a successful render we write `<outMp4>.done` containing a
-// hash of the input HTML file's mtime+size. A second run with an unchanged input and
-// an existing matching marker skips rendering entirely.
+// Checkpoint/resume (Task #35), two layers:
+//  1. Whole-scene: after a successful render we write `<outMp4>.done` with a hash of the
+//     input HTML's mtime+size PLUS fps/size/encoder (a prior version hashed only the HTML
+//     file, so re-running the same unchanged scene with a different --fps/--size/--encoder
+//     would have incorrectly reused a stale output; fixed here). A rerun with unchanged
+//     input and settings, and an existing matching marker, skips rendering entirely.
+//  2. Within one scene: frames are rendered and encoded in fixed-length chunks
+//     (`--chunk-seconds`, default 10s). Each chunk is written to its own
+//     `<outMp4>.chunk<i>of<n>.mp4` with its own `.done` marker. If the process is
+//     interrupted partway through a long scene (crash, OOM, a timeout, a user Ctrl-C),
+//     re-running skips every chunk whose marker already matches and only re-renders what's
+//     left, instead of restarting the whole scene from frame 0. This matters because a
+//     single scene's duration is not bounded to a few seconds (see the long-single-segment
+//     testing in Task #22) — without this, interrupting one long scene near its end would
+//     have thrown away the entire scene's render, not just the missing tail. Finished
+//     chunks are losslessly concatenated into the final output (the same ffmpeg concat
+//     demuxer + `-c copy` technique render/assemble.mjs already uses to join whole scenes)
+//     and the chunk files are deleted once that concat succeeds. Chunking requires no
+//     special handling across chunk boundaries because the render contract above already
+//     guarantees window.render(t) is a pure function of t — each frame is independent, so
+//     chunk N+1 can be rendered (now, or in an entirely later process) with no knowledge of
+//     what chunk N drew.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -23,35 +42,46 @@ const CHROMIUM_PATH = '/opt/pw-browsers/chromium';
 function parseArgs(argv) {
   const args = argv.slice(2);
   const positional = [];
-  const opts = { fps: 30, size: '1920x1080', encoder: 'libx264' };
+  const opts = { fps: 30, size: '1920x1080', encoder: 'libx264', chunkSeconds: 10 };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--fps') opts.fps = Number(args[++i]);
     else if (a === '--size') opts.size = args[++i];
     else if (a === '--encoder') opts.encoder = args[++i];
+    else if (a === '--chunk-seconds') opts.chunkSeconds = Number(args[++i]);
     else positional.push(a);
   }
   if (positional.length < 2) {
-    console.error('usage: node capture.mjs <htmlFile> <outMp4> [--fps 30] [--size 1920x1080] [--encoder libx264|h264_nvenc]');
+    console.error('usage: node capture.mjs <htmlFile> <outMp4> [--fps 30] [--size 1920x1080] [--encoder libx264|h264_nvenc] [--chunk-seconds 10]');
     process.exit(2);
   }
   const [htmlFile, outMp4] = positional;
   return { htmlFile, outMp4, ...opts };
 }
 
-function hashInput(htmlFile) {
-  const st = fs.statSync(htmlFile);
-  return crypto.createHash('sha1').update(`${st.mtimeMs}:${st.size}`).digest('hex');
+function hashInput(htmlFile, fps, width, height, encoder) {
+  // Hash the HTML file's actual bytes, not its mtime+size: an orchestrator that
+  // regenerates scene HTML on every resume attempt (e.g. via build_page.mjs, which
+  // always writes a fresh mtime even for byte-identical content) must not force a
+  // full re-render just because the file was rewritten with unchanged content --
+  // only a real content change should invalidate the checkpoint.
+  const content = fs.readFileSync(htmlFile);
+  const hash = crypto.createHash('sha1').update(content);
+  hash.update(`:${fps}:${width}x${height}:${encoder}`);
+  return hash.digest('hex');
 }
 
-function doneMarkerValid(outMp4, htmlFile) {
-  const marker = `${outMp4}.done`;
-  if (!fs.existsSync(marker) || !fs.existsSync(outMp4)) return false;
+function hashChunk(baseHash, chunkSeconds, index, startFrame, endFrame) {
+  return crypto.createHash('sha1')
+    .update(`${baseHash}:${chunkSeconds}:${index}:${startFrame}:${endFrame}`)
+    .digest('hex');
+}
+
+function readMarker(markerPath) {
   try {
-    const stored = fs.readFileSync(marker, 'utf8').trim();
-    return stored === hashInput(htmlFile);
+    return fs.readFileSync(markerPath, 'utf8').trim();
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -70,8 +100,92 @@ function nvencAvailable() {
   });
 }
 
+function x264Args(encoderToUse) {
+  if (encoderToUse === 'libx264') {
+    return ['-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p'];
+  }
+  // nvenc path (only reached on a host where the probe above succeeded)
+  return ['-preset', 'p5', '-cq', '14', '-pix_fmt', 'yuv420p'];
+}
+
+// Render frames [startFrame, endFrame) of `page` into a single chunk mp4 at chunkPath,
+// writing chunkPath + a matching ".done" marker only once ffmpeg has exited cleanly.
+async function renderChunk({ page, chunkPath, chunkHash, fps, encoderToUse, startFrame, endFrame, chunkLabel, totalFrames, t0 }) {
+  const tmpChunk = `${chunkPath}.part.mp4`;
+  const ffArgs = [
+    '-y', '-loglevel', 'error',
+    '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', encoderToUse,
+    ...x264Args(encoderToUse),
+    '-r', String(fps), tmpChunk,
+  ];
+  const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
+  let ffDead = null;
+  const ffClosed = new Promise((resolve) => ff.on('close', resolve));
+  ff.on('error', (e) => { ffDead = e.code === 'ENOENT' ? 'ffmpeg is not installed/on PATH' : e.message; });
+  ff.stdin.on('error', () => { ffDead ??= 'ffmpeg closed stdin early'; });
+
+  try {
+    for (let i = startFrame; i < endFrame && !ffDead; i++) {
+      const t = i / fps;
+      await page.evaluate((t) => window.render(t), t);
+      const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+      if (ffDead) break;
+      if (!ff.stdin.write(buf)) {
+        await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), ffClosed]);
+      }
+      if (i % 60 === 0) {
+        console.log(`[capture] ${chunkLabel} frame ${i}/${totalFrames}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+      }
+    }
+  } catch (e) {
+    ff.kill('SIGKILL');
+    try { fs.rmSync(tmpChunk, { force: true }); } catch {}
+    throw new Error(`render failed: ${e.message || e}`);
+  }
+  ff.stdin.end();
+  const code = await ffClosed;
+
+  if (ffDead || code !== 0) {
+    try { fs.rmSync(tmpChunk, { force: true }); } catch {}
+    throw new Error(`ffmpeg failed: ${ffDead || 'exit code ' + code}`);
+  }
+
+  fs.renameSync(tmpChunk, chunkPath);
+  fs.writeFileSync(`${chunkPath}.done`, chunkHash);
+}
+
+// Losslessly join already-rendered chunk files into outMp4 (ffmpeg concat demuxer,
+// "-c copy" — no re-encode, no quality loss, same technique render/assemble.mjs uses).
+async function concatChunks(chunkPaths, outMp4) {
+  if (chunkPaths.length === 1) {
+    // Common case (most scenes fit in one chunk): skip the extra ffmpeg process entirely.
+    fs.copyFileSync(chunkPaths[0], outMp4);
+    return;
+  }
+  const concatListPath = `${outMp4}.concat_list.txt`;
+  const concatBody = chunkPaths
+    .map((p) => `file '${path.resolve(p).replace(/'/g, "'\\''")}'`)
+    .join('\n');
+  fs.writeFileSync(concatListPath, concatBody);
+
+  const tmpOut = `${outMp4}.part.mp4`;
+  const ff = spawn('ffmpeg', [
+    '-y', '-loglevel', 'error',
+    '-f', 'concat', '-safe', '0', '-i', concatListPath,
+    '-c', 'copy', tmpOut,
+  ], { stdio: ['ignore', 'inherit', 'inherit'] });
+  const code = await new Promise((resolve) => ff.on('close', resolve));
+  fs.rmSync(concatListPath, { force: true });
+  if (code !== 0) {
+    try { fs.rmSync(tmpOut, { force: true }); } catch {}
+    throw new Error(`ffmpeg concat of ${chunkPaths.length} chunks failed with exit code ${code}`);
+  }
+  fs.renameSync(tmpOut, outMp4);
+}
+
 async function main() {
-  const { htmlFile, outMp4, fps, size, encoder } = parseArgs(process.argv);
+  const { htmlFile, outMp4, fps, size, encoder, chunkSeconds } = parseArgs(process.argv);
   if (!fs.existsSync(htmlFile)) {
     console.error(`input HTML not found: ${htmlFile}`);
     process.exit(1);
@@ -85,14 +199,13 @@ async function main() {
     console.error(`bad --size "${size}", expected WxH`);
     process.exit(2);
   }
+  if (!(chunkSeconds > 0)) {
+    console.error(`bad --chunk-seconds: ${chunkSeconds}`);
+    process.exit(2);
+  }
   const width = Number(m[1]), height = Number(m[2]);
 
   fs.mkdirSync(path.dirname(path.resolve(outMp4)), { recursive: true });
-
-  if (doneMarkerValid(outMp4, htmlFile)) {
-    console.log(`[capture] skipping ${outMp4}: .done marker matches current input (checkpoint/resume)`);
-    return;
-  }
 
   let encoderToUse = encoder;
   if (encoder === 'h264_nvenc') {
@@ -101,6 +214,13 @@ async function main() {
       console.warn('[capture] warning: h264_nvenc requested but not usable in this environment (no GPU encoder); falling back to libx264');
       encoderToUse = 'libx264';
     }
+  }
+
+  const baseHash = hashInput(htmlFile, fps, width, height, encoderToUse);
+  const doneMarker = `${outMp4}.done`;
+  if (fs.existsSync(outMp4) && readMarker(doneMarker) === baseHash) {
+    console.log(`[capture] skipping ${outMp4}: whole-scene .done marker matches current input/settings (checkpoint/resume)`);
+    return;
   }
 
   const absHtml = path.resolve(htmlFile);
@@ -130,65 +250,53 @@ async function main() {
   }
 
   const totalFrames = Math.round(DUR * fps);
-  console.log(`[capture] DUR=${DUR}s fps=${fps} frames=${totalFrames} size=${width}x${height} encoder=${encoderToUse}`);
-
-  const tmpOut = `${outMp4}.part.mp4`;
-  const ffArgs = [
-    '-y', '-loglevel', 'error',
-    '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', encoderToUse,
-  ];
-  if (encoderToUse === 'libx264') {
-    ffArgs.push('-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p');
-  } else {
-    // nvenc path (only reached on a host where the probe above succeeded)
-    ffArgs.push('-preset', 'p5', '-cq', '14', '-pix_fmt', 'yuv420p');
-  }
-  ffArgs.push('-r', String(fps), tmpOut);
-
-  const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
-  let ffDead = null;
-  const ffClosed = new Promise((resolve) => ff.on('close', resolve));
-  ff.on('error', (e) => { ffDead = e.code === 'ENOENT' ? 'ffmpeg is not installed/on PATH' : e.message; });
-  ff.stdin.on('error', () => { ffDead ??= 'ffmpeg closed stdin early'; });
+  const chunkFrames = Math.max(1, Math.round(chunkSeconds * fps));
+  const numChunks = Math.max(1, Math.ceil(totalFrames / chunkFrames));
+  console.log(`[capture] DUR=${DUR}s fps=${fps} frames=${totalFrames} size=${width}x${height} encoder=${encoderToUse} chunks=${numChunks} (${chunkSeconds}s/chunk)`);
 
   const t0 = Date.now();
+  const chunkPaths = [];
   try {
-    for (let i = 0; i < totalFrames && !ffDead; i++) {
-      const t = i / fps;
-      await page.evaluate((t) => window.render(t), t);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
-      if (ffDead) break;
-      if (!ff.stdin.write(buf)) {
-        await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), ffClosed]);
+    for (let c = 0; c < numChunks; c++) {
+      const startFrame = c * chunkFrames;
+      const endFrame = Math.min(totalFrames, startFrame + chunkFrames);
+      const chunkPath = `${outMp4}.chunk${c}of${numChunks}.mp4`;
+      chunkPaths.push(chunkPath);
+      const chunkHash = hashChunk(baseHash, chunkSeconds, c, startFrame, endFrame);
+      const chunkLabel = `chunk ${c + 1}/${numChunks}`;
+
+      if (fs.existsSync(chunkPath) && readMarker(`${chunkPath}.done`) === chunkHash) {
+        console.log(`[capture] ${chunkLabel} already rendered (resumed, skipping frames ${startFrame}-${endFrame - 1})`);
+        continue;
       }
-      if (i % 60 === 0) {
-        console.log(`[capture] frame ${i}/${totalFrames}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-      }
+
+      console.log(`[capture] rendering ${chunkLabel}: frames ${startFrame}-${endFrame - 1}`);
+      await renderChunk({ page, chunkPath, chunkHash, fps, encoderToUse, startFrame, endFrame, chunkLabel, totalFrames, t0 });
     }
   } catch (e) {
-    ff.kill('SIGKILL');
     await browser.close();
-    console.error(`render failed: ${e.message || e}`);
-    try { fs.rmSync(tmpOut, { force: true }); } catch {}
+    console.error(e.message || String(e));
     process.exit(1);
   }
-  ff.stdin.end();
-  const code = await ffClosed;
   await browser.close();
 
   if (consoleErrors.length) {
     console.warn(`[capture] note: page logged ${consoleErrors.length} console error(s), e.g.: ${consoleErrors[0]}`);
   }
 
-  if (ffDead || code !== 0) {
-    try { fs.rmSync(tmpOut, { force: true }); } catch {}
-    console.error(`ffmpeg failed: ${ffDead || 'exit code ' + code}`);
+  try {
+    await concatChunks(chunkPaths, outMp4);
+  } catch (e) {
+    console.error(e.message || String(e));
     process.exit(1);
   }
 
-  fs.renameSync(tmpOut, outMp4);
-  fs.writeFileSync(`${outMp4}.done`, hashInput(htmlFile));
+  fs.writeFileSync(doneMarker, baseHash);
+  for (const chunkPath of chunkPaths) {
+    try { fs.rmSync(chunkPath, { force: true }); } catch {}
+    try { fs.rmSync(`${chunkPath}.done`, { force: true }); } catch {}
+  }
+
   console.log(`[capture] done: ${outMp4}  (${totalFrames} frames, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
 }
 
