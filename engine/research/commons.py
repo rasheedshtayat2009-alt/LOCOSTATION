@@ -54,14 +54,21 @@ def search(query: str, limit: int = 20, file_type: str | None = None) -> list[di
     return out
 
 
-def imageinfo(title: str) -> dict | None:
-    """title can be with or without the 'File:' prefix."""
+def imageinfo(title: str, thumb_width: int | None = None) -> dict | None:
+    """title can be with or without the 'File:' prefix.
+
+    thumb_width: when given, also asks Commons for a resized rendition (via
+    iiurlwidth) and returns its URL as "thumb_url". See download()'s
+    docstring for why this exists."""
     if not title.startswith("File:"):
         title = "File:" + title
-    url = http.build_url(API_URL, {
+    params = {
         "action": "query", "titles": title, "prop": "imageinfo",
         "iiprop": IIPROPS, "format": "json",
-    })
+    }
+    if thumb_width:
+        params["iiurlwidth"] = thumb_width
+    url = http.build_url(API_URL, params)
     data = http.getjson(url)
     pages = data.get("query", {}).get("pages", {})
     page = next(iter(pages.values()), None)
@@ -76,6 +83,7 @@ def imageinfo(title: str) -> dict | None:
     return {
         "title": title,
         "url": ii.get("url"),
+        "thumb_url": ii.get("thumburl"),
         "descriptionurl": ii.get("descriptionurl"),
         "width": ii.get("width"), "height": ii.get("height"),
         "mime": ii.get("mime"), "duration": ii.get("duration"),
@@ -132,10 +140,25 @@ def judge_rights(info: dict) -> dict:
     return out
 
 
-def download(title: str, dest: Path, max_mb: float = 1500) -> dict:
-    info = imageinfo(title)
+# Commons' own full-resolution "original" file CDN path enforces a much stricter
+# rate limit than its resized-thumbnail path -- a real, repeated HTTP 429 found
+# while researching for this project's acceptance-test production, not a
+# hypothetical. Wikimedia's own 429 error body says exactly this: "please ...
+# instead use thumbnail images in sizes listed on https://w.wiki/GHai". A 2200px-
+# wide render is already well above this project's 1920x1080 output (comfortable
+# margin for a scene's own pan/zoom), so there is no real quality reason to ever
+# pull the multi-thousand-pixel original by default.
+DEFAULT_THUMB_WIDTH = 2200
+
+
+def download(title: str, dest: Path, max_mb: float = 1500, thumb_width: "int | None" = DEFAULT_THUMB_WIDTH) -> dict:
+    info = imageinfo(title, thumb_width=thumb_width)
     if not info or not info.get("url"):
         raise ValueError(f"not found on Commons: {title}")
-    result = http.download(info["url"], dest, max_mb=max_mb)
-    result["url"] = info["url"]
+    # Fall back to the full original when there's no separate thumbnail rendition
+    # (e.g. the file is already narrower than thumb_width, or is a non-rasterized
+    # type like .svg that Commons doesn't thumbnail this way).
+    use_url = info.get("thumb_url") or info["url"]
+    result = http.download(use_url, dest, max_mb=max_mb)
+    result["url"] = use_url
     return result
