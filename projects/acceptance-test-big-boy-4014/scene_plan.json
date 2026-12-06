@@ -1,0 +1,670 @@
+{
+  "title": "Union Pacific Big Boy 4014: The Return of the Giants",
+  "topic": "Union Pacific Big Boy 4014 steam locomotive history and restoration",
+  "fps": 30,
+  "size": "1920x1080",
+  "scenes": [
+    {
+      "id": "s01-may-twenty-nineteen",
+      "type": "historical-reconstruction",
+      "narration_text": "In May twenty nineteen, a machine that had spent more than half a century in retirement returned to the American railroad.",
+      "params": {
+        "duration": 8.0,
+        "title": "IN MAY TWENTY NINETEEN, A MACHINE THAT HAD SPENT…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "In May twenty nineteen, a machine that had spent more than half a century in retirement returned to the American railroad."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s02-its-enormous-driving",
+      "type": "mechanical-cutaway",
+      "narration_text": "Its enormous driving wheels began turning, steam escaped from its cylinders, and crowds gathered to witness something that many people had never seen before.",
+      "params": {
+        "duration": 10.2,
+        "title": "ITS ENORMOUS DRIVING WHEELS BEGAN TURNING, STEAM ESCAPED FR…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s03-was-union-pacific",
+      "type": "mechanical-cutaway",
+      "narration_text": "This was Union Pacific Big Boy number forty fourteen, a locomotive weighing approximately one point two million pounds with its tender.",
+      "params": {
+        "duration": 8.4,
+        "title": "THIS WAS UNION PACIFIC BIG BOY NUMBER FORTY FOURTEEN, A LOC…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (best-scoring candidate commons:File:Union Pacific Big Boy 4000 1941.JPG (score=8) failed the strict railway-entity identification gate -- a specific manufacturer/locomotive_class/component claim in this sentence is not supported by that asset's own metadata at tier exact/verified/disclosed-illustrative; see railway_entities.py); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s04-but-understanding-why",
+      "type": "historical-reconstruction",
+      "narration_text": "But understanding why this machine existed requires going back to the early nineteen forties.",
+      "params": {
+        "duration": 5.6,
+        "title": "BUT UNDERSTANDING WHY THIS MACHINE EXISTED REQUIR…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "But understanding why this machine existed requires going back to the early nineteen forties."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s05-chapter-geography-route",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE ROUTE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'engineering/mechanical' to 'geography/route' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s06-union-pacific-faced",
+      "type": "archival-photo",
+      "narration_text": "Union Pacific faced an enormous engineering challenge in the mountains of the American West.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4000_1941_construction/big_boy_4000_1941_construction.JPG",
+        "duration": 5.28,
+        "caption": "1941 · UNION PACIFIC BIG BOY 4000 1941",
+        "panDirection": "in"
+      },
+      "assets": [
+        "commons:File:Union Pacific Big Boy 4000 1941.JPG"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Union Pacific Big Boy 4000 1941.JPG (heuristic text-overlap score=4, matched terms: ['pacific', 'union']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s07-heavy-freight-trains",
+      "type": "fullscreen-footage",
+      "narration_text": "Heavy freight trains traveling east from Ogden, Utah, had to climb through the Wasatch Mountains.",
+      "params": {
+        "videoPath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/golden_spike_no119_nps/96d41ba7-42a4-4dc6-9542-a343b81e2eca1080p.mp4",
+        "duration": 5.88,
+        "caption": "NO. 119 READY FOR WINTER STEAM FESTIVAL (GOLDEN SPIKE NATIONAL HISTOR…",
+        "cameraMove": "slowPushIn"
+      },
+      "assets": [
+        "ia:nps-video-gosp-no-119-ready-for-winter-steam-festival"
+      ],
+      "verification_status": "auto-selected (fullscreen-footage): matched a real video asset via asset_matcher.py -- default treatment for a plain narrative sentence with real footage; asset-matched ia:nps-video-gosp-no-119-ready-for-winter-steam-festival (heuristic text-overlap score=2, matched terms: ['utah']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s08-farther-east-another",
+      "type": "historical-reconstruction",
+      "narration_text": "Farther east, another challenging section crossed Sherman Hill in Wyoming.",
+      "params": {
+        "duration": 4.96,
+        "title": "FARTHER EAST, ANOTHER CHALLENGING SECTION CROSSED…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Farther east, another challenging section crossed Sherman Hill in Wyoming."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s09-mountain-gradients-increased",
+      "type": "historical-reconstruction",
+      "narration_text": "Mountain gradients increased the resistance against moving trains.",
+      "params": {
+        "duration": 4.52,
+        "title": "MOUNTAIN GRADIENTS INCREASED THE RESISTANCE AGAIN…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Mountain gradients increased the resistance against moving trains."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s10-longer-heavier-trains",
+      "type": "historical-reconstruction",
+      "narration_text": "Longer and heavier trains demanded greater pulling force, and using additional locomotives meant additional crews, fuel, and operating costs.",
+      "params": {
+        "duration": 10.68,
+        "title": "LONGER AND HEAVIER TRAINS DEMANDED GREATER PULLIN…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Longer and heavier trains demanded greater pulling force, and using additional locomotives meant additional crews, fuel, and operating costs."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s11-chapter-engineering-mechanical",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE MACHINE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'geography/route' to 'engineering/mechanical' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s12-union-pacific-needed",
+      "type": "archival-photo",
+      "narration_text": "Union Pacific needed a steam locomotive capable of handling exceptionally heavy freight trains across this demanding territory.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4000_1941_construction/big_boy_4000_1941_construction.JPG",
+        "duration": 8.68,
+        "caption": "1941 · UNION PACIFIC BIG BOY 4000 1941",
+        "panDirection": "left"
+      },
+      "assets": [
+        "commons:File:Union Pacific Big Boy 4000 1941.JPG"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Union Pacific Big Boy 4000 1941.JPG (heuristic text-overlap score=4, matched terms: ['pacific', 'union']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s13-working-with-american",
+      "type": "route-map",
+      "narration_text": "Working with the American Locomotive Company in Schenectady, New York, the railroad developed one of the most remarkable machines of the steam age.",
+      "params": {
+        "duration": 8.24,
+        "title": "WORKING WITH THE AMERICAN LOCOMOTIVE COMPANY IN S…",
+        "bounds": {
+          "lonMin": -76.01,
+          "lonMax": -72.01,
+          "latMin": 38.71,
+          "latMax": 42.71
+        },
+        "points": [
+          {
+            "label": "New York",
+            "lat": 40.71,
+            "lon": -74.01,
+            "primary": true
+          }
+        ]
+      },
+      "assets": [],
+      "verification_status": "auto-selected (route-map): sentence names a recognized place (New York) with known real coordinates; no asset match (best-scoring candidate ia:nps-video-gosp-no-119-ready-for-winter-steam-festival (score=3) failed the strict railway-entity identification gate -- a specific manufacturer/locomotive_class/component claim in this sentence is not supported by that asset's own metadata at tier exact/verified/disclosed-illustrative; see railway_entities.py); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s14-twenty-big-boy",
+      "type": "archival-photo",
+      "narration_text": "Twenty Big Boy locomotives were delivered in nineteen forty-one.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4014_in_operation/big_boy_4014_in_operation.jpg",
+        "duration": 3.84,
+        "caption": "2019-10-13 09:14:30 · BIG BOY 4014 IN OPERATION",
+        "panDirection": "right"
+      },
+      "assets": [
+        "commons:File:Big Boy 4014 In Operation.jpg"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Big Boy 4014 In Operation.jpg (heuristic text-overlap score=4, matched terms: ['big', 'boy']); strict identification: 'Big Boy'=exact; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s15-five-more-followed",
+      "type": "historical-reconstruction",
+      "narration_text": "Five more followed in nineteen forty-four, bringing the total production to twenty-five.",
+      "params": {
+        "duration": 5.76,
+        "title": "FIVE MORE FOLLOWED IN NINETEEN FORTY-FOUR, BRINGI…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Five more followed in nineteen forty-four, bringing the total production to twenty-five."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s16-their-most-distinctive",
+      "type": "mechanical-cutaway",
+      "narration_text": "Their most distinctive feature was the unusual four-eight-eight-four wheel arrangement.",
+      "params": {
+        "duration": 4.72,
+        "title": "THEIR MOST DISTINCTIVE FEATURE WAS THE UNUSUAL FOUR-EIGHT-E…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s17-four-leading-wheels",
+      "type": "mechanical-cutaway",
+      "narration_text": "Four leading wheels guided the locomotive.",
+      "params": {
+        "duration": 2.84,
+        "title": "FOUR LEADING WHEELS GUIDED THE LOCOMOTIVE."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s18-behind-them-were",
+      "type": "mechanical-cutaway",
+      "narration_text": "Behind them were two separate groups of eight driving wheels.",
+      "params": {
+        "duration": 3.56,
+        "title": "BEHIND THEM WERE TWO SEPARATE GROUPS OF EIGHT DRIVING WHEEL…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s19-another-four-wheels",
+      "type": "mechanical-cutaway",
+      "narration_text": "Another four wheels supported the enormous rear section.",
+      "params": {
+        "duration": 3.8,
+        "title": "ANOTHER FOUR WHEELS SUPPORTED THE ENORMOUS REAR SECTION."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s20-but-placing-sixteen",
+      "type": "mechanical-cutaway",
+      "narration_text": "But placing sixteen driving wheels beneath a single locomotive introduced a serious engineering problem.",
+      "params": {
+        "duration": 6.52,
+        "title": "BUT PLACING SIXTEEN DRIVING WHEELS BENEATH A SINGLE LOCOMOT…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s21-completely-rigid-frame",
+      "type": "historical-reconstruction",
+      "narration_text": "A completely rigid frame of that length would struggle to negotiate railway curves.",
+      "params": {
+        "duration": 4.76,
+        "title": "A COMPLETELY RIGID FRAME OF THAT LENGTH WOULD STR…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "A completely rigid frame of that length would struggle to negotiate railway curves."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s22-solution-was-articulation",
+      "type": "historical-reconstruction",
+      "narration_text": "The solution was articulation.",
+      "params": {
+        "duration": 2.68,
+        "title": "THE SOLUTION WAS ARTICULATION.",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "The solution was articulation."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s23-front-engine-could",
+      "type": "mechanical-cutaway",
+      "narration_text": "The front engine could pivot relative to the locomotive's main structure, allowing the two groups of driving wheels to negotiate curves without requiring the entire machine to behave like one rigid assembly.",
+      "params": {
+        "duration": 12.96,
+        "title": "THE FRONT ENGINE COULD PIVOT RELATIVE TO THE LOCOMOTIVE'S M…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s24-created-another-challenge",
+      "type": "historical-reconstruction",
+      "narration_text": "This created another challenge.",
+      "params": {
+        "duration": 2.32,
+        "title": "THIS CREATED ANOTHER CHALLENGE.",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "This created another challenge."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s25-steam-still-needed",
+      "type": "mechanical-cutaway",
+      "narration_text": "Steam still needed to travel from the boiler to the cylinders of the moving front engine.",
+      "params": {
+        "duration": 5.08,
+        "title": "STEAM STILL NEEDED TO TRAVEL FROM THE BOILER TO THE CYLINDE…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s26-engineers-incorporated-flexible",
+      "type": "mechanical-cutaway",
+      "narration_text": "Engineers incorporated flexible steam connections with large spherical joints, allowing steam pipes to accommodate movement while maintaining a sealed connection.",
+      "params": {
+        "duration": 9.52,
+        "title": "ENGINEERS INCORPORATED FLEXIBLE STEAM CONNECTIONS WITH LARG…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s27-inside-boiler-heat",
+      "type": "mechanical-cutaway",
+      "narration_text": "Inside the boiler, heat from the firebox converted water into steam.",
+      "params": {
+        "duration": 4.76,
+        "title": "INSIDE THE BOILER, HEAT FROM THE FIREBOX CONVERTED WATER IN…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s28-steam-entered-cylinders",
+      "type": "mechanical-cutaway",
+      "narration_text": "The steam entered the cylinders, pushing pistons backward and forward.",
+      "params": {
+        "duration": 4.84,
+        "title": "THE STEAM ENTERED THE CYLINDERS, PUSHING PISTONS BACKWARD A…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s29-connecting-rods-transformed",
+      "type": "mechanical-cutaway",
+      "narration_text": "Connecting rods transformed that movement into rotation, driving the locomotive's enormous wheels.",
+      "params": {
+        "duration": 7.08,
+        "title": "CONNECTING RODS TRANSFORMED THAT MOVEMENT INTO ROTATION, DR…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s30-each-driving-wheel",
+      "type": "mechanical-cutaway",
+      "narration_text": "Each driving wheel measured sixty-eight inches in diameter, and the boiler operated at a pressure of three hundred pounds per square inch.",
+      "params": {
+        "duration": 8.0,
+        "title": "EACH DRIVING WHEEL MEASURED SIXTY-EIGHT INCHES IN DIAMETER,…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s31-tender-carried-water",
+      "type": "mechanical-cutaway",
+      "narration_text": "The tender carried the water and fuel required to sustain this process.",
+      "params": {
+        "duration": 4.16,
+        "title": "THE TENDER CARRIED THE WATER AND FUEL REQUIRED TO SUSTAIN T…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s32-its-original-configuration",
+      "type": "historical-reconstruction",
+      "narration_text": "In its original configuration, number forty fourteen could carry fifty-six thousand pounds of coal.",
+      "params": {
+        "duration": 7.44,
+        "title": "IN ITS ORIGINAL CONFIGURATION, NUMBER FORTY FOURT…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "In its original configuration, number forty fourteen could carry fifty-six thousand pounds of coal."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s33-yet-despite-its",
+      "type": "archival-photo",
+      "narration_text": "Yet despite its extraordinary power, the Big Boy had a weakness that no amount of engineering could completely eliminate.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4014_in_operation/big_boy_4014_in_operation.jpg",
+        "duration": 7.64,
+        "caption": "2019-10-13 09:14:30 · BIG BOY 4014 IN OPERATION",
+        "panDirection": "up"
+      },
+      "assets": [
+        "commons:File:Big Boy 4014 In Operation.jpg"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Big Boy 4014 In Operation.jpg (heuristic text-overlap score=4, matched terms: ['big', 'boy']); strict identification: 'Big Boy'=exact; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s34-steam-locomotives-required",
+      "type": "mechanical-cutaway",
+      "narration_text": "Steam locomotives required extensive maintenance, regular servicing, and enormous quantities of fuel and water.",
+      "params": {
+        "duration": 8.0,
+        "title": "STEAM LOCOMOTIVES REQUIRED EXTENSIVE MAINTENANCE, REGULAR S…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s35-diesel-electric-locomotives",
+      "type": "mechanical-cutaway",
+      "narration_text": "Diesel-electric locomotives offered a different approach.",
+      "params": {
+        "duration": 3.6,
+        "title": "DIESEL-ELECTRIC LOCOMOTIVES OFFERED A DIFFERENT APPROACH."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s36-instead-using-steam",
+      "type": "engineering-cutaway",
+      "narration_text": "Instead of using steam cylinders and external connecting rods, a diesel engine generated electricity that powered traction motors connected to the driving axles.",
+      "params": {
+        "duration": 10.4,
+        "title": "INSTEAD OF USING STEAM CYLINDERS AND EXTERNAL CONNECTING RO…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (engineering-cutaway): sentence names both steam and diesel explicitly -- mechanism comparison schematic chosen over a single photo or fabricated numeric comparison; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s37-by-end-nineteen",
+      "type": "engineering-cutaway",
+      "narration_text": "By the end of the nineteen fifties, diesel power was replacing Union Pacific's steam giants.",
+      "params": {
+        "duration": 6.88,
+        "title": "BY THE END OF THE NINETEEN FIFTIES, DIESEL POWER WAS REPLAC…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (engineering-cutaway): sentence names both steam and diesel explicitly -- mechanism comparison schematic chosen over a single photo or fabricated numeric comparison; no asset match (best-scoring candidate commons:File:Union Pacific Big Boy 4000 1941.JPG (score=4) failed the strict railway-entity identification gate -- a specific manufacturer/locomotive_class/component claim in this sentence is not supported by that asset's own metadata at tier exact/verified/disclosed-illustrative; see railway_entities.py); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s38-number-forty-fourteen",
+      "type": "historical-reconstruction",
+      "narration_text": "Number forty fourteen was officially retired in December nineteen sixty-one, after traveling more than one million miles.",
+      "params": {
+        "duration": 7.92,
+        "title": "NUMBER FORTY FOURTEEN WAS OFFICIALLY RETIRED IN D…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Number forty fourteen was officially retired in December nineteen sixty-one, after traveling more than one million miles."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s39-it-was-preserved",
+      "type": "historical-reconstruction",
+      "narration_text": "It was preserved at the RailGiants Train Museum in Pomona, California, where visitors could admire its enormous size, but its working days appeared to be over.",
+      "params": {
+        "duration": 10.32,
+        "title": "IT WAS PRESERVED AT THE RAILGIANTS TRAIN MUSEUM I…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "It was preserved at the RailGiants Train Museum in Pomona, California, where visitors could admire its enormous size, but its working days appeared to be over."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s40-then-twenty-thirteen",
+      "type": "archival-photo",
+      "narration_text": "Then, in twenty thirteen, Union Pacific reacquired the locomotive.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4000_1941_construction/big_boy_4000_1941_construction.JPG",
+        "duration": 6.12,
+        "caption": "1941 · UNION PACIFIC BIG BOY 4000 1941",
+        "panDirection": "down"
+      },
+      "assets": [
+        "commons:File:Union Pacific Big Boy 4000 1941.JPG"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Union Pacific Big Boy 4000 1941.JPG (heuristic text-overlap score=4, matched terms: ['pacific', 'union']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s41-chapter-chronology-history",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE TIMELINE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'engineering/mechanical' to 'chronology/history' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s42-it-was-transported",
+      "type": "historical-reconstruction",
+      "narration_text": "It was transported to Cheyenne, Wyoming, where specialists began the difficult process of returning it to operating condition.",
+      "params": {
+        "duration": 8.64,
+        "title": "IT WAS TRANSPORTED TO CHEYENNE, WYOMING, WHERE SP…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "It was transported to Cheyenne, Wyoming, where specialists began the difficult process of returning it to operating condition."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s43-chapter-engineering-mechanical",
+      "type": "chapter-transition",
+      "narration_text": null,
+      "params": {
+        "title": "THE MACHINE",
+        "kicker": "",
+        "duration": 3
+      },
+      "assets": [],
+      "verification_status": "auto-inserted: subject-tag changed from 'chronology/history' to 'engineering/mechanical' (chapter-worthy tag change heuristic, composer.py)"
+    },
+    {
+      "id": "s44-restoration-involved-separating",
+      "type": "mechanical-cutaway",
+      "narration_text": "The restoration involved separating major assemblies, inspecting mechanical components, rebuilding steam connections, and converting the original coal-burning system to burn fuel oil.",
+      "params": {
+        "duration": 12.48,
+        "title": "THE RESTORATION INVOLVED SEPARATING MAJOR ASSEMBLIES, INSPE…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s45-january-twenty-nineteen",
+      "type": "mechanical-cutaway",
+      "narration_text": "In January twenty nineteen, the front engine was reunited with the boiler and rear engine, bringing the enormous locomotive back together.",
+      "params": {
+        "duration": 8.8,
+        "title": "IN JANUARY TWENTY NINETEEN, THE FRONT ENGINE WAS REUNITED W…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s46-may-number-forty",
+      "type": "historical-reconstruction",
+      "narration_text": "That May, number forty fourteen returned to service to commemorate the one hundred and fiftieth anniversary of the completion of America's transcontinental railroad.",
+      "params": {
+        "duration": 10.56,
+        "title": "THAT MAY, NUMBER FORTY FOURTEEN RETURNED TO SERVI…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "That May, number forty fourteen returned to service to commemorate the one hundred and fiftieth anniversary of the completion of America's transcontinental railroad."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s47-twenty-five-big",
+      "type": "archival-photo",
+      "narration_text": "Of the twenty-five Big Boys originally constructed, eight survived preservation.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4014_in_operation/big_boy_4014_in_operation.jpg",
+        "duration": 5.4,
+        "caption": "2019-10-13 09:14:30 · BIG BOY 4014 IN OPERATION",
+        "panDirection": "out"
+      },
+      "assets": [
+        "commons:File:Big Boy 4014 In Operation.jpg"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Big Boy 4014 In Operation.jpg (heuristic text-overlap score=2, matched terms: ['big']); entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s48-only-number-forty",
+      "type": "historical-reconstruction",
+      "narration_text": "Only number forty fourteen has returned to operating condition.",
+      "params": {
+        "duration": 4.44,
+        "title": "ONLY NUMBER FORTY FOURTEEN HAS RETURNED TO OPERAT…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "Only number forty fourteen has returned to operating condition."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py); NEEDS MANUAL REVIEW: low-confidence entity extraction (no entities/years found)"
+    },
+    {
+      "id": "s49-its-survival-represents",
+      "type": "mechanical-cutaway",
+      "narration_text": "Its survival represents something greater than the preservation of an old locomotive.",
+      "params": {
+        "duration": 5.0,
+        "title": "ITS SURVIVAL REPRESENTS SOMETHING GREATER THAN THE PRESERVA…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s50-it-preserves-entire",
+      "type": "mechanical-cutaway",
+      "narration_text": "It preserves an entire philosophy of mechanical engineering, from the enormous boiler and articulated frames to the moving pistons and exposed connecting rods.",
+      "params": {
+        "duration": 10.76,
+        "title": "IT PRESERVES AN ENTIRE PHILOSOPHY OF MECHANICAL ENGINEERING…"
+      },
+      "assets": [],
+      "verification_status": "auto-selected (mechanical-cutaway): sentence tagged engineering/mechanical with no matched asset -- generic mechanism cutaway (always-valid default geometry) chosen over blueprint/exploded-assembly types that would need fabricated geometry data; no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s51-modern-locomotives-may",
+      "type": "archival-photo",
+      "narration_text": "Modern locomotives may be more economical and practical, but few machines communicate the physical power of railroading as visibly as the Big Boy.",
+      "params": {
+        "imagePath": "/home/user/locostation/projects/acceptance-test-big-boy-4014/cache/big_boy_4014_in_operation/big_boy_4014_in_operation.jpg",
+        "duration": 10.04,
+        "caption": "2019-10-13 09:14:30 · BIG BOY 4014 IN OPERATION",
+        "panDirection": "in"
+      },
+      "assets": [
+        "commons:File:Big Boy 4014 In Operation.jpg"
+      ],
+      "verification_status": "auto-selected (archival-photo): matched a real photo asset via asset_matcher.py -- default treatment for a plain narrative sentence with a real image; asset-matched commons:File:Big Boy 4014 In Operation.jpg (heuristic text-overlap score=4, matched terms: ['big', 'boy']); strict identification: 'Big Boy'=exact; entities via deterministic rule-based extraction (entity_extractor.py)"
+    },
+    {
+      "id": "s52-more-than-eight",
+      "type": "historical-reconstruction",
+      "narration_text": "More than eight decades after its construction, number forty fourteen remains a living connection to the industrial era that helped move America.",
+      "params": {
+        "duration": 9.32,
+        "title": "MORE THAN EIGHT DECADES AFTER ITS CONSTRUCTION, N…",
+        "reconstructionLabel": "ILLUSTRATIVE RECONSTRUCTION — NO ARCHIVAL IMAGE MATCHED FOR THIS MOMENT",
+        "description": "More than eight decades after its construction, number forty fourteen remains a living connection to the industrial era that helped move America."
+      },
+      "assets": [],
+      "verification_status": "auto-selected (historical-reconstruction): no real asset matched and no other rule applied -- honest code-drawn fallback (never substitutes a wrong/irrelevant asset); no asset match (no candidate scored at/above MIN_MATCH_SCORE=2); code-drawn fallback; entities via deterministic rule-based extraction (entity_extractor.py)"
+    }
+  ],
+  "director_notes": {
+    "asset_usage_forecast": {
+      "commons:File:Union Pacific Big Boy 4000 1941.JPG": 4,
+      "ia:nps-video-gosp-no-119-ready-for-winter-steam-festival": 1,
+      "commons:File:Big Boy 4014 In Operation.jpg": 4
+    },
+    "forecast_note": "computed in a whole-script pre-pass before per-scene continuity adjustment; see generate_scene_plan()'s own comment for why the final per-scene counts can differ slightly from this forecast."
+  }
+}
