@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import random
 
-from .asset_matcher import match_asset, score_asset
+from .asset_matcher import (
+    match_asset, match_asset_ranked, match_asset_strict, score_asset,
+    select_asset_with_continuity, _check_identification_gate,
+)
 
 
 def main() -> None:
@@ -82,6 +85,62 @@ def main() -> None:
     assert m2 is not None and m2.asset["asset_id"] == strong["asset_id"], \
         f"a strictly higher score must win regardless of asset_id, got {m2.asset['asset_id'] if m2 else None!r}"
     print(f"PASS: {strong['asset_id']!r} (highest score) wins over the tied, alphabetically-earlier candidates.\n")
+
+    print("=== fallback-hierarchy fix (Task #32): match_asset_strict() must fall through past a "
+          "top bag-of-words candidate that FAILS the strict identification gate to a lower-scoring "
+          "candidate that actually supports the claim, instead of giving up on an asset match entirely ===")
+    strict_text = ("The EMD SD40-2 diesel locomotive hauled freight across the plains near the river "
+                    "bridge in the valley.")
+    wrong_but_top_score = {
+        "asset_id": "zz:top-but-wrong-engine",
+        "title": "A diesel locomotive hauling freight across the plains near a river bridge in a valley",
+        "subject": "An EMD GP9 diesel-electric locomotive hauling freight across the plains near a river "
+                    "bridge in a valley",
+    }
+    correct_but_lower_score = {
+        "asset_id": "zz:second-but-correct",
+        "title": "EMD SD40-2 locomotive",
+        "subject": "An EMD SD40-2 diesel-electric locomotive",
+    }
+    fixture = [wrong_but_top_score, correct_but_lower_score]
+    ranked = match_asset_ranked(strict_text, [], fixture)
+    assert ranked[0].asset["asset_id"] == "zz:top-but-wrong-engine" and ranked[0].score > ranked[1].score, \
+        "test fixture must have the WRONG-model candidate score higher to be meaningful"
+    assert _check_identification_gate(strict_text, ranked[0].asset) is None, \
+        "test fixture's top candidate must actually fail the gate (it claims GP9, sentence claims SD40-2)"
+    rescued = match_asset_strict(strict_text, [], fixture)
+    assert rescued is not None and rescued.asset["asset_id"] == "zz:second-but-correct", \
+        f"expected match_asset_strict() to fall through to the correct lower-scoring candidate, got " \
+        f"{rescued.asset['asset_id'] if rescued else None!r}"
+    print("PASS: higher-scoring but factually-wrong candidate (GP9, sentence claims SD40-2) is correctly "
+          "rejected by the identification gate, and the lower-scoring but factually-correct SD40-2 "
+          "candidate is used instead of abandoning the asset match altogether.\n")
+
+    print("=== select_asset_with_continuity() (Task #32): among a genuine score TIE, prefer a "
+          "candidate that wasn't just used in the immediately preceding scene ===")
+    ranked_tie = match_asset_ranked(text, [], base)  # a, b, c all tied at the same score (see above)
+    alphabetically_first = ranked_tie[0].asset["asset_id"]
+    assert alphabetically_first == min(tied)
+    chosen = select_asset_with_continuity(ranked_tie, prev_asset_id=alphabetically_first)
+    assert chosen is not None and chosen.asset["asset_id"] != alphabetically_first, \
+        f"expected a non-repeating tied candidate, got {chosen.asset['asset_id']!r} (same as prev)"
+    print(f"PASS: prev scene used {alphabetically_first!r}; among the tie, "
+          f"{chosen.asset['asset_id']!r} (not a repeat) is chosen instead.\n")
+
+    print("=== select_asset_with_continuity() never trades a REAL score advantage for diversity ===")
+    ranked_clear_winner = match_asset_ranked(text, [], [strong, a, b, c])  # 'strong' uniquely scores highest
+    chosen2 = select_asset_with_continuity(ranked_clear_winner, prev_asset_id=strong["asset_id"])
+    assert chosen2 is not None and chosen2.asset["asset_id"] == strong["asset_id"], \
+        "a uniquely highest-scoring candidate must still win even if it repeats the previous scene's asset"
+    print(f"PASS: {strong['asset_id']!r} is the uniquely best-scoring candidate, so it is kept even "
+          f"though it repeats the previous scene's asset -- continuity never overrides a real score lead.\n")
+
+    print("=== select_asset_with_continuity() with no prior scene (prev_asset_id=None) just returns "
+          "the top candidate, same as match_asset() ===")
+    chosen3 = select_asset_with_continuity(ranked_tie, prev_asset_id=None)
+    assert chosen3 is not None and chosen3.asset["asset_id"] == alphabetically_first
+    print(f"PASS: with no previous asset to avoid repeating, {alphabetically_first!r} (the normal "
+          f"deterministic tie-break winner) is chosen, unchanged from match_asset()'s own behavior.\n")
 
     print("ALL SELF-TESTS PASSED.")
 

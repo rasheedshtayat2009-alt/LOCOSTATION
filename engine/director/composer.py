@@ -9,10 +9,19 @@ Turns a plain-text script + its forced-alignment JSON (engine/alignment/
 align.py) + a project's asset_manifest.json (engine/research/manifest.py)
 into a scene_plan.json in exactly the hand-written format this project has
 used for every example so far (see projects/steam-to-diesel-demo/
-scene_plan.json): `{title, topic, fps, size, scenes: [...]}`, each scene
-`{id, type, narration_text, params, assets, verification_status}`.
+scene_plan.json): `{title, topic, fps, size, scenes: [...], director_notes}`,
+each scene `{id, type, narration_text, params, assets, verification_status}`.
 
-Pipeline, per sentence (in script order):
+Pipeline:
+  0. WHOLE-SCRIPT FORECAST PASS (Task #32, runs once before any per-sentence
+     decision): every sentence is run through deterministic entity
+     extraction + asset_matcher.match_asset_strict_ranked() to tally how
+     reused each asset WOULD be with no continuity adjustment, logged and
+     recorded as `plan["director_notes"]["asset_usage_forecast"]`. This
+     replaces pure sentence-by-sentence greediness with a real (if
+     approximate -- see the in-code comment) look at the whole piece
+     before any single scene is finalized.
+  Then, per sentence (in script order):
   1. script_parser.parse_script()            -- split script into sentences
   2. match each sentence's exact text against the alignment JSON's
      `sentences` field to get real start/end timestamps (falls back to
@@ -22,12 +31,24 @@ Pipeline, per sentence (in script order):
      given AND ANTHROPIC_API_KEY is set AND the call succeeds,
      llm_assist.llm_extract() (see that module + `maybe_llm_extract()`
      below for the fallback guarantee)
-  4. asset_matcher.match_asset() against the real asset manifest -- never
-     forces a weak match (see that module's docstring)
+  4. asset_matcher.match_asset_strict_ranked() against the real asset
+     manifest -- a FALLBACK HIERARCHY (Task #32), not a single try: walks
+     past any top bag-of-words candidate that fails the strict railway-
+     entity identification gate to the next-best candidate that actually
+     supports the sentence's claim, rather than giving up on a real asset
+     match the moment the #1 candidate fails (see that module's docstring).
+     Never forces a weak/unsupported match either way.
+  4a. asset_matcher.select_asset_with_continuity() -- CONTINUITY (Task
+      #32): among genuinely tied top candidates from step 4, prefers one
+      that wasn't just used in the immediately preceding scene. Never
+      trades a real score lead for variety (see that function's docstring
+      for exactly why this is scoped narrowly, per the user directive's
+      own caution against chasing diversity metrics for their own sake).
   5. scene_selector.select_scene_type() -- deterministic rule list (see
      that module's docstring for exactly which rules exist and why)
   6. build that scene type's exact params (this file, `_build_params()`)
-  7. assign a stable id, an honest verification_status string
+  7. assign a stable id, an honest verification_status string (notes when
+     step 4a actually changed the pick, and why)
   8. before appending, insert an auto chapter-transition scene if the
      sentence's subject tag has changed chapter-worthy categories since
      the last one (see `_maybe_insert_chapter()`)
@@ -35,8 +56,9 @@ Pipeline, per sentence (in script order):
 HONESTY NOTE: like every module in this package, this is a rule-based v1.
 It covers 7 of the 25 scene types (see scene_selector.py's docstring for
 the full list of what's NOT wired in and why), and its visual-diversity
-discipline (varying panDirection/cameraMove) and chapter-insertion logic
-are simple fixed heuristics, not learned pacing/editing judgment.
+discipline (varying panDirection/cameraMove, step 4a above, and chapter-
+insertion logic) are simple fixed heuristics, not learned pacing/editing
+judgment.
 """
 from __future__ import annotations
 
@@ -54,7 +76,10 @@ sys.path.insert(0, str(HERE))
 from script_parser import parse_script, ParsedSentence  # noqa: E402
 from entity_extractor import extract, ExtractedSentence  # noqa: E402
 import entity_extractor as _ee  # noqa: E402
-from asset_matcher import load_manifest, match_asset, match_asset_strict, MIN_MATCH_SCORE  # noqa: E402
+from asset_matcher import (  # noqa: E402
+    load_manifest, match_asset, match_asset_strict, match_asset_strict_ranked,
+    select_asset_with_continuity, MIN_MATCH_SCORE,
+)
 from scene_selector import select_scene_type, GAZETTEER, find_gazetteer_hits  # noqa: E402
 import llm_assist  # noqa: E402
 
@@ -425,21 +450,51 @@ def generate_scene_plan(
     out_dir = Path(output_path).resolve().parent
     clips_cache_dir = out_dir / "director_cache" / "clips"
 
+    # --- Task #32: whole-script forecast pass -------------------------------------------------
+    # Before making any single-sentence decision, look at the ENTIRE script once (deterministic
+    # entity extraction only -- never --use-llm here, so this costs nothing and never makes a
+    # real API call twice for one sentence) and tally which asset each sentence would match on
+    # its own, with no continuity adjustment applied. This is a real, auditable step beyond pure
+    # per-sentence greediness (there was previously no whole-script signal computed or recorded
+    # anywhere in this pipeline): it tells a human reviewer, before the detailed per-scene loop
+    # even runs, how reused any given asset is likely to be across the whole piece. It is a
+    # forecast, not a guarantee -- the continuity adjustment below (select_asset_with_continuity)
+    # can still shift an individual scene's pick away from this forecast's prediction for that
+    # one sentence, so the final per-scene choices and this count can differ slightly; that
+    # possible drift is documented here rather than papered over.
+    asset_usage_forecast: dict[str, int] = {}
+    for s in sentences:
+        forecast_extracted = extract(s.text, s.order)
+        forecast_ranked = match_asset_strict_ranked(s.text, forecast_extracted.entities, manifest)
+        if forecast_ranked:
+            aid = forecast_ranked[0].asset.get("asset_id")
+            asset_usage_forecast[aid] = asset_usage_forecast.get(aid, 0) + 1
+    heavily_reused = {aid: n for aid, n in asset_usage_forecast.items() if n >= 3}
+    if heavily_reused:
+        log(f"[composer] whole-script forecast: {len(heavily_reused)} asset(s) would be matched in "
+            f"3+ of this script's {len(sentences)} sentences before any diversity adjustment: "
+            f"{heavily_reused} -- reviewer should check these for genuine over-reuse")
+
     scenes = []
     pan_state: dict = {}
     prev_chapter_tag: "str | None" = None
+    prev_asset_id: "str | None" = None
 
     for s, timing in zip(sentences, timings):
         duration = max(0.5, timing["end"] - timing["start"])
         extracted, provenance = maybe_llm_extract(s.text, s.order, use_llm)
 
-        matched = match_asset_strict(s.text, extracted.entities, manifest)
-        # Bag-of-words-only candidate, for an honest status string even when match_asset_strict()
-        # rejects it: lets the caller tell "nothing scored above MIN_MATCH_SCORE at all" apart from
-        # "something scored well but failed the strict railway-entity identification gate" (see
-        # railway_entities.py / asset_matcher.match_asset_strict's own docstring for why that gate
-        # exists -- it's the fix for the user directive's "EMD SD40-2 must not silently become an
-        # unrelated diesel" class of failure).
+        strict_ranked = match_asset_strict_ranked(s.text, extracted.entities, manifest)
+        matched = select_asset_with_continuity(strict_ranked, prev_asset_id)
+        continuity_switched = (
+            matched is not None and strict_ranked and matched.asset.get("asset_id") != strict_ranked[0].asset.get("asset_id")
+        )
+        # Bag-of-words-only candidate, for an honest status string even when the strict gate
+        # rejects every candidate: lets the caller tell "nothing scored above MIN_MATCH_SCORE at
+        # all" apart from "something scored well but failed the strict railway-entity
+        # identification gate" (see railway_entities.py / asset_matcher.match_asset_strict_ranked's
+        # own docstring for why that gate exists -- it's the fix for the user directive's "EMD
+        # SD40-2 must not silently become an unrelated diesel" class of failure).
         raw_matched = matched if matched is not None else match_asset(s.text, extracted.entities, manifest)
         matched_type = None
         if matched is not None and matched.asset.get("type") in ("photo", "video"):
@@ -467,10 +522,17 @@ def generate_scene_plan(
             if matched.identification:
                 tiers = ", ".join(f"{i['entity']!r}={i['tier']}" for i in matched.identification)
                 ident = f"; strict identification: {tiers}"
+            continuity_note = ""
+            if continuity_switched:
+                continuity_note = (
+                    f"; visual-diversity note: {strict_ranked[0].asset.get('asset_id')} tied at the "
+                    f"same score but was just used in the immediately preceding scene, so this tied "
+                    f"candidate was preferred instead (see select_asset_with_continuity())"
+                )
             status = (
                 f"auto-selected ({choice.scene_type}): {choice.reason}; "
                 f"asset-matched {assets[0]} (heuristic text-overlap score={matched.score}, "
-                f"matched terms: {matched.matched_terms}){ident}; entities via {provenance}"
+                f"matched terms: {matched.matched_terms}){ident}{continuity_note}; entities via {provenance}"
             )
         else:
             if raw_matched is None:
@@ -498,8 +560,10 @@ def generate_scene_plan(
             "verification_status": status,
         }
         scenes.append(scene)
+        prev_asset_id = matched.asset.get("asset_id") if matched is not None else None
         log(f"[composer] sentence #{s.order} -> {choice.scene_type} "
-            f"(duration={duration:.2f}s, assets={assets}, tag={extracted.subject_tag})")
+            f"(duration={duration:.2f}s, assets={assets}, tag={extracted.subject_tag})"
+            + (" [continuity-adjusted]" if continuity_switched else ""))
 
     plan = {
         "title": title or Path(script_path).stem.replace("_", " ").title(),
@@ -507,6 +571,12 @@ def generate_scene_plan(
         "fps": fps,
         "size": size,
         "scenes": scenes,
+        "director_notes": {
+            "asset_usage_forecast": asset_usage_forecast,
+            "forecast_note": "computed in a whole-script pre-pass before per-scene continuity "
+                              "adjustment; see generate_scene_plan()'s own comment for why the "
+                              "final per-scene counts can differ slightly from this forecast.",
+        },
     }
 
     Path(output_path).write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
