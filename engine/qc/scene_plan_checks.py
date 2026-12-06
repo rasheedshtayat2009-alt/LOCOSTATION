@@ -23,6 +23,15 @@ final video):
       time). This module calls into them if present, and otherwise reports
       that check as "not available in this build" rather than silently
       skipping it without saying so.
+  (6) strict-identification consistency (Task #33): independently RE-
+      DERIVES, via engine/director/railway_entities.py, whether every
+      manufacturer/locomotive_class/component claim a scene's narration
+      names is still supported by that scene's actual currently-assigned
+      asset -- a real "trust but verify" layer on top of composer.py's own
+      Task #27/#32 strict-identification gate, catching a stale scene_plan
+      (edited asset_manifest.json since the plan was generated) or a bug
+      in that gate, rather than just re-reading the Director's own
+      verification_status string and trusting it.
 
 Usage:
   python3 scene_plan_checks.py <scene_plan.json> <asset_manifest.json> [--project-root DIR] [--out report.md]
@@ -54,9 +63,13 @@ def _manifest_assets(manifest):
     return manifest.get("assets", [])
 
 
-def check_missing_assets(scene_plan, manifest, project_root):
-    lines = []
-    ok = True
+def check_missing_assets_structured(scene_plan, manifest, project_root):
+    """Same logic as check_missing_assets(), but returns a plain list of
+    failure dicts ({"scene_id", "asset_id" (None for a bare param-path
+    failure), "kind", "detail"}) instead of pre-formatted text lines, so a
+    caller (auto_correct.py) can act on exactly which scene/asset failed
+    without parsing prose back out of a report string."""
+    failures = []
     manifest_assets = _manifest_assets(manifest)
     manifest_by_id = {a.get("asset_id"): a for a in manifest_assets}
 
@@ -69,15 +82,19 @@ def check_missing_assets(scene_plan, manifest, project_root):
                 continue
             record = manifest_by_id.get(asset_id)
             if record is None:
-                ok = False
-                lines.append(f"FAIL: scene `{sid}` references asset_id `{asset_id}` not found in asset_manifest.json")
+                failures.append({
+                    "scene_id": sid, "asset_id": asset_id, "kind": "asset_not_in_manifest", "param_key": None,
+                    "line": f"FAIL: scene `{sid}` references asset_id `{asset_id}` not found in asset_manifest.json",
+                })
                 continue
             local_path = record.get("local_cache_path")
             if local_path and not os.path.isabs(local_path):
                 local_path = os.path.join(project_root, local_path)
             if local_path and not os.path.exists(local_path):
-                ok = False
-                lines.append(f"FAIL: scene `{sid}` asset `{asset_id}` manifest points to missing file: {local_path}")
+                failures.append({
+                    "scene_id": sid, "asset_id": asset_id, "kind": "missing_file", "param_key": None,
+                    "line": f"FAIL: scene `{sid}` asset `{asset_id}` manifest points to missing file: {local_path}",
+                })
 
         # also check direct param-level paths (videoPath/imagePath), since
         # some scenes reference files directly without going through assets[]
@@ -85,12 +102,18 @@ def check_missing_assets(scene_plan, manifest, project_root):
             if key.lower().endswith("path") and isinstance(val, str):
                 p = val if os.path.isabs(val) else os.path.join(project_root, val)
                 if not os.path.exists(p):
-                    ok = False
-                    lines.append(f"FAIL: scene `{sid}` param `{key}` points to missing file: {p}")
+                    failures.append({
+                        "scene_id": sid, "asset_id": None, "kind": "missing_param_path", "param_key": key,
+                        "line": f"FAIL: scene `{sid}` param `{key}` points to missing file: {p}",
+                    })
+    return failures
 
-    if ok:
-        lines.insert(0, "PASS: every referenced asset resolves to a real file")
-    return ok, lines
+
+def check_missing_assets(scene_plan, manifest, project_root):
+    failures = check_missing_assets_structured(scene_plan, manifest, project_root)
+    if not failures:
+        return True, ["PASS: every referenced asset resolves to a real file"]
+    return False, [f["line"] for f in failures]
 
 
 def check_repeated_footage(scene_plan):
@@ -153,13 +176,47 @@ def check_aspect_ratio_sanity(scene_plan, manifest, project_root):
     return True, lines
 
 
+def probe_scene_text_overflow(scene, project_root, node_bin="node"):
+    """Run the single-scene Node/Playwright probe for one scene dict and
+    return a plain result dict: {"scene_id", "scene_type", "checked": bool,
+    "overflow": [...], "info": str | None}. Shared by check_text_overflow()
+    (reporting) and auto_correct.py (which needs to re-probe just the one
+    scene it just edited, not the whole plan, after each correction step)."""
+    driver = os.path.join(os.path.dirname(__file__), "_text_overflow_driver.mjs")
+    sid = scene.get("id", "?")
+    stype = scene.get("type")
+    if not os.path.exists(driver):
+        return {"scene_id": sid, "scene_type": stype, "checked": False, "overflow": [],
+                 "info": "missing _text_overflow_driver.mjs (internal error)"}
+    scene_file = os.path.join(SCENES_DIR, f"{stype}.mjs")
+    if not os.path.exists(scene_file):
+        return {"scene_id": sid, "scene_type": stype, "checked": False, "overflow": [], "info": None}
+    params = scene.get("params", {})
+    params_json = json.dumps(params)
+    r = subprocess.run(
+        [node_bin, driver, scene_file, params_json],
+        capture_output=True, text=True, cwd=os.path.dirname(driver))
+    if r.returncode != 0:
+        info = r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "no output"
+        return {"scene_id": sid, "scene_type": stype, "checked": False, "overflow": [],
+                 "info": f"has no usable window.TEXTS(t) or probe failed: {info}"}
+    try:
+        result = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as e:
+        return {"scene_id": sid, "scene_type": stype, "checked": False, "overflow": [],
+                 "info": f"TEXTS probe returned unparseable output: {e}"}
+    return {"scene_id": sid, "scene_type": stype, "checked": True,
+             "overflow": result.get("overflow", []), "info": None}
+
+
 def check_text_overflow(scene_plan, project_root, node_bin="node"):
     """For each scene, build its page and probe window.TEXTS(t) at a few
     sample times via a tiny headless-less Node check: we don't need a browser
     for this -- TEXTS() is plain JS math, so we can execute the built page's
     module logic... in practice the scene files expect a DOM/canvas, so the
     safest real check is via Playwright. We shell out to a small driver
-    script that does exactly that."""
+    script that does exactly that. (See probe_scene_text_overflow() above
+    for the per-scene mechanics, shared with auto_correct.py.)"""
     lines = []
     driver = os.path.join(os.path.dirname(__file__), "_text_overflow_driver.mjs")
     if not os.path.exists(driver):
@@ -173,22 +230,13 @@ def check_text_overflow(scene_plan, project_root, node_bin="node"):
         scene_file = os.path.join(SCENES_DIR, f"{stype}.mjs")
         if not os.path.exists(scene_file):
             continue
-        params = scene.get("params", {})
-        params_json = json.dumps(params)
-        r = subprocess.run(
-            [node_bin, driver, scene_file, params_json],
-            capture_output=True, text=True, cwd=os.path.dirname(driver))
-        if r.returncode != 0:
-            lines.append(f"INFO: scene `{sid}` ({stype}) has no usable window.TEXTS(t) or probe failed: "
-                          f"{r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'no output'}")
+        result = probe_scene_text_overflow(scene, project_root, node_bin)
+        if not result["checked"]:
+            if result["info"]:
+                lines.append(f"INFO: scene `{sid}` ({stype}) {result['info']}")
             continue
         any_checked = True
-        try:
-            result = json.loads(r.stdout.strip().splitlines()[-1])
-        except Exception as e:
-            lines.append(f"INFO: scene `{sid}` TEXTS probe returned unparseable output: {e}")
-            continue
-        overflow_boxes = result.get("overflow", [])
+        overflow_boxes = result["overflow"]
         if overflow_boxes:
             any_fail = True
             for ob in overflow_boxes:
@@ -223,6 +271,68 @@ def check_verification_availability():
         lines.append("NOT AVAILABLE: engine/research/licensing.py not present in this build yet -- "
                       "unified licensing validation cannot run")
     return lines
+
+
+_DIRECTOR_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "director"))
+
+
+def check_identification_consistency(scene_plan, manifest):
+    """TRUST BUT VERIFY (Task #33): independently RE-DERIVES, from scratch,
+    whether every strict-category claim (manufacturer/locomotive_class/
+    component -- see engine/director/railway_entities.py's STRICT_CATEGORIES)
+    a scene's narration actually names is still supported by the real asset
+    that scene currently uses, by calling railway_entities.py directly
+    against the two files on disk -- rather than trusting the
+    verification_status string composer.py already wrote when the plan was
+    generated. This is a real gap closed, not a duplicate check: before this,
+    QC had ZERO independent knowledge of the Director's strict-identification
+    gate (Task #27/#32) at all -- a bug in that gate, or a scene_plan.json
+    that has gone stale against a since-edited asset_manifest.json (e.g. an
+    asset's `reconstruction_status`/title corrected after the plan was
+    written), would never be caught by anything in this QC suite. Hard-fails
+    on any claim that no longer clears the gate; the exact tier/reasoning
+    recomputed fresh is reported, not re-read from the stale status string."""
+    if _DIRECTOR_DIR not in sys.path:
+        sys.path.insert(0, _DIRECTOR_DIR)
+    import railway_entities
+
+    manifest_assets = _manifest_assets(manifest)
+    manifest_by_id = {a.get("asset_id"): a for a in manifest_assets}
+
+    lines = []
+    any_fail = False
+    checked = 0
+    for scene in scene_plan.get("scenes", []):
+        sid = scene.get("id", "?")
+        text = scene.get("narration_text", "")
+        for asset_ref in scene.get("assets", []) or []:
+            asset_id = asset_ref if isinstance(asset_ref, str) else asset_ref.get("asset_id")
+            record = manifest_by_id.get(asset_id) if asset_id else None
+            if record is None:
+                continue  # already reported by check_missing_assets -- not this check's job
+            for ent in railway_entities.extract_structured_entities(text):
+                if ent.category not in railway_entities.STRICT_CATEGORIES:
+                    continue
+                checked += 1
+                result = railway_entities.is_acceptable_for_strict_entity(ent.text, ent.category, record)
+                if not result["acceptable"]:
+                    any_fail = True
+                    lines.append(
+                        f"FAIL: scene `{sid}` narration names {ent.category} {ent.text!r}, but its "
+                        f"currently-assigned asset `{asset_id}` does not support this claim at an "
+                        f"acceptable tier on independent re-verification (tier={result['tier']!r}, "
+                        f"reasoning: {result['reasoning']}) -- this scene_plan.json entry is either "
+                        f"stale against a changed asset_manifest.json, or the Director's own "
+                        f"identification gate was bypassed when this plan was generated"
+                    )
+    if checked == 0:
+        lines.append("INFO: no scene names a strict-category entity (manufacturer/locomotive_class/"
+                      "component) alongside a currently-matched asset -- nothing to independently re-verify")
+        return True, lines
+    if not any_fail:
+        lines.insert(0, f"PASS: independently re-verified {checked} strict-category claim(s) against "
+                          f"each scene's actual currently-assigned asset -- all still support their claim")
+    return (not any_fail), lines
 
 
 def main():
@@ -263,6 +373,12 @@ def main():
 
     report.append("## (5) Locomotive-model / licensing verification availability\n")
     report += [f"- {l}" for l in check_verification_availability()]
+    report.append("")
+
+    report.append("## (6) Strict-identification consistency (independent re-verification)\n")
+    ok, lines = check_identification_consistency(scene_plan, manifest)
+    overall_ok &= ok
+    report += [f"- {l}" for l in lines]
     report.append("")
 
     report.append("## Overall (hard-fail checks only; FLAG items need human review)\n")

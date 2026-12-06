@@ -68,6 +68,15 @@ _KNOWN_VARIANTS: dict[str, tuple[str, ...]] = {
     "emd e unit": ("e-unit", "e unit"),
     "alco pa": ("pa-1", "pa1", "alco pa-1"),
     "baldwin ds-4-4-1000": ("ds-4-4-1000", "baldwin shark"),
+    # Manufacturer full-name <-> standard abbreviation pairs -- these are NOT a fuzzy guess, they
+    # are the literal same real-world company/division under its own two standard names (found via
+    # real QC testing: a narration sentence saying "Electro-Motive" against a real caption that
+    # says "EMD" was reported unverifiable, even though every other mechanism in this project
+    # (e.g. engine/director/asset_matcher.py's own ALIASES dict) already treats them as equivalent
+    # for matching purposes -- this closes that inconsistency for the strict identification gate).
+    "electro-motive": ("emd",),
+    "electro-motive division": ("emd",),
+    "general motors": ("gm",),
 }
 
 

@@ -42,6 +42,28 @@ def main() -> None:
     assert r["verified"] is True and r["confidence"] == "medium", r
     print("PASS: the legitimate hyphenated variant 'EMD-FT' still verifies at medium confidence.")
 
+    # Manufacturer full-name <-> abbreviation (Task #33, found via a real QC check against real
+    # data): a sentence saying "Electro-Motive" must verify against the real loc:fsac.1a34711
+    # record's own `notes` text, which says "EMD FT" (not "Electro-Motive" verbatim) -- these are
+    # the same real company under its own two standard names, not a fuzzy guess.
+    REAL_NOTES_EMD_FT = ("Model identified as 'EMD FT' via the Wikimedia Commons mirror of this "
+                          "same LOC image (File:ATSF DL in Kansas.jpg, also public domain, "
+                          "description: 'Washing one of the Santa Fe R.R. 5,400 horse power EMD FT "
+                          "diesel freight locomotives'); LOC's own item record states the horsepower "
+                          "and railroad but not the model name verbatim.")
+    r = verify_locomotive_claim("Electro-Motive", "", REAL_NOTES_EMD_FT)
+    assert r["verified"] is True and r["confidence"] == "medium", r
+    print("PASS: 'Electro-Motive' verifies (medium confidence, known variant 'EMD') against the real "
+          "loc:fsac.1a34711 record's own notes text, which says 'EMD FT' rather than the full company name.")
+
+    # Guard: this must still be an exact, listed pairing, not a general fuzzy company-name matcher --
+    # an unrelated manufacturer claim must NOT be waved through just because some abbreviation exists.
+    r = verify_locomotive_claim("Baldwin Locomotive Works", "", REAL_NOTES_EMD_FT)
+    assert r["verified"] is False and r["confidence"] == "unverifiable", r
+    print("PASS: an unrelated manufacturer claim ('Baldwin Locomotive Works') against the same EMD "
+          "FT notes text still correctly fails to verify -- the new variant pairing is specific to "
+          "Electro-Motive/EMD/General Motors, not a general manufacturer-name fuzzy matcher.")
+
     # Word-boundary guard: a short claim must not match inside an unrelated longer word.
     r = verify_locomotive_claim("H", "Mr. Smith inspected the Washington yard.", "")
     assert r["verified"] is False, r

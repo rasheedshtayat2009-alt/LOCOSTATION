@@ -65,8 +65,18 @@ try {
       return (r && typeof r.then === 'function') ? await r : r;
     }, t);
     for (const box of boxes || []) {
-      const x = box.x ?? 0, y = box.y ?? 0, w = box.w ?? 0, h = box.h ?? 0;
-      if (x < -MARGIN || y < -MARGIN || x + w > CANVAS_W + MARGIN || y + h > CANVAS_H + MARGIN) {
+      // Every real engine/scenes/*.mjs module's window.TEXTS() emits {x0, y0, x1, y1} (a box's two
+      // corners), e.g. archival-photo.mjs's caption box: { x0: 0, y0: H - 90, x1: W, y1: H - 90 + 64 }.
+      // This driver used to read box.x/box.y/box.w/box.h instead -- fields NO real scene module has
+      // ever actually emitted -- so every one of those lookups silently fell through to `?? 0`, the
+      // overflow condition below was always comparing 0s, and this check had been an unconditional
+      // PASS for every scene, in every project, since it was written. Found via a real end-to-end
+      // test built for Task #33 (engine/qc/auto_correct.py's text-overflow correction): a
+      // deliberately overflowing test scene was fed through this exact driver and reported ZERO
+      // overflow, which is what exposed the field-name mismatch. Fixed by reading the fields the
+      // real contract actually uses.
+      const x0 = box.x0 ?? 0, y0 = box.y0 ?? 0, x1 = box.x1 ?? x0, y1 = box.y1 ?? y0;
+      if (x0 < -MARGIN || y0 < -MARGIN || x1 > CANVAS_W + MARGIN || y1 > CANVAS_H + MARGIN) {
         overflow.push({ t, box });
       }
     }
