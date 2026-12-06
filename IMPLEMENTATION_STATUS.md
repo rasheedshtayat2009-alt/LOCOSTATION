@@ -399,7 +399,11 @@ a technical blocker to push through). I have not silently skipped past that appr
 not spent further effort building a full demo film in a separate codebase that the user hasn't
 asked to use, beyond LOCOSTATION's own scope — the draft is ready to finish once asked.
 
-## 9. Phase 7 — Final production improvements per user's Dec 2026 directive (IN PROGRESS)
+## 9. Phase 7 — Final production improvements per user's Dec 2026 directive (COMPLETE)
+
+See `PHASE7_FINAL_REPORT.md` at the repo root for the consolidated final report (executive
+summary, the full bug list found and fixed this round, and an honest account of what this
+round deliberately did not do) written for the user ahead of the official acceptance test.
 
 Governing constraint, stated explicitly by the user and followed throughout this phase: **do not
 restart the long-form production test, do not create another long demonstration video, do not pick
