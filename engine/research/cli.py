@@ -601,18 +601,31 @@ def cmd_report(a: argparse.Namespace) -> None:
 #                              file, so the agent's own multimodal Read can actually look at it
 #                              (a photo asset needs no extraction -- its local_cache_path is
 #                              already a viewable image).
+#   sample-frames             the video-content-analysis workflow: pulls several frames spread
+#                              across a long cached video (evenly, or at given timestamps) in one
+#                              call, so the agent can actually find WHERE in a long archival film
+#                              the relevant footage is, instead of guessing or always using the
+#                              start of the file (see composer.py's ensure_playable_video()).
+#   set-video-segment         records the chosen in/out point (video_start_seconds/
+#                              video_end_seconds) against the existing record, in place, once the
+#                              agent has actually identified which segment is relevant.
 #   set-visual-verification   records the result of that inspection against the existing record,
 #                              in place, without re-fetching or re-downloading anything.
-# Neither of these performs any computer-vision/image-understanding itself -- see
+# None of these perform any computer-vision/image-understanding themselves -- see
 # engine/research/web.py's module docstring for why (no vision-model API credential in this
 # environment) and the same honesty note applies here.
 
+def _require_source_record(paths: dict, asset_id: str) -> dict:
+    records = load_records(paths["sources"])
+    match = next((r for r in records if r.get("asset_id") == asset_id), None)
+    if match is None:
+        sys.exit(f"no SOURCES.jsonl record found for asset_id {asset_id!r} in {paths['sources']}")
+    return match
+
+
 def cmd_extract_frame(a: argparse.Namespace) -> None:
     paths = _project_paths(a.project)
-    records = load_records(paths["sources"])
-    match = next((r for r in records if r.get("asset_id") == a.asset_id), None)
-    if match is None:
-        sys.exit(f"no SOURCES.jsonl record found for asset_id {a.asset_id!r} in {paths['sources']}")
+    match = _require_source_record(paths, a.asset_id)
     src = match.get("local_cache_path")
     if not src or not Path(src).exists():
         sys.exit(f"record {a.asset_id!r} has no existing local_cache_path to extract a frame from "
@@ -636,13 +649,78 @@ def cmd_extract_frame(a: argparse.Namespace) -> None:
           f"read this file directly to actually look at it before recording a verification result")
 
 
+def cmd_sample_frames(a: argparse.Namespace) -> None:
+    paths = _project_paths(a.project)
+    match = _require_source_record(paths, a.asset_id)
+    src = match.get("local_cache_path")
+    if not src or not Path(src).exists():
+        sys.exit(f"record {a.asset_id!r} has no existing local_cache_path to sample frames from "
+                  f"(local_cache_path={src!r})")
+
+    if a.times:
+        times = [float(t) for t in a.times.split(",")]
+    else:
+        duration = match.get("duration_seconds")
+        if not duration:
+            sys.exit(f"record {a.asset_id!r} has no duration_seconds on file -- pass --times explicitly "
+                      f"(cannot compute --count evenly-spaced timestamps without a known duration)")
+        # Evenly spaced strictly inside the file, never exactly at 0 or the very last frame
+        # (both are disproportionately likely to be black/title-card/cut-point frames rather
+        # than representative footage).
+        margin = min(1.0, duration * 0.05)
+        span = max(duration - 2 * margin, 0.1)
+        times = [margin + span * i / max(a.count - 1, 1) for i in range(a.count)] if a.count > 1 else [duration / 2]
+
+    out_dir = Path(a.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    extracted = []
+    for t in times:
+        frame_path = out_dir / f"{re.sub(r'[^A-Za-z0-9_.-]', '_', a.asset_id)}_t{t:.2f}.jpg"
+        try:
+            subprocess.run(
+                ["ffmpeg", "-y", "-ss", str(t), "-i", str(src), "-frames:v", "1", "-q:v", "2", str(frame_path)],
+                capture_output=True, text=True, timeout=60, check=True,
+            )
+        except FileNotFoundError:
+            sys.exit("ffmpeg is not available in this environment -- cannot sample frames")
+        except subprocess.CalledProcessError as e:
+            print(f"WARNING: ffmpeg failed at t={t:.2f}s: {e.stderr.strip()[-300:]}", file=sys.stderr)
+            continue
+        if frame_path.exists() and frame_path.stat().st_size > 0:
+            extracted.append({"time": round(t, 2), "path": str(frame_path)})
+        else:
+            print(f"WARNING: t={t:.2f}s produced no usable frame (past the end of the video?)", file=sys.stderr)
+
+    if not extracted:
+        sys.exit(f"no frames could be extracted from {src} at any of the requested timestamps")
+    print(json.dumps({"asset_id": a.asset_id, "source_duration_seconds": match.get("duration_seconds"),
+                       "frames": extracted}, indent=2))
+    print(f"\n{len(extracted)} frame(s) written -- read each file directly to actually look at it, "
+          f"then record the segment that's actually relevant with set-video-segment.", file=sys.stderr)
+
+
+def cmd_set_video_segment(a: argparse.Namespace) -> None:
+    paths = _project_paths(a.project)
+    match = _require_source_record(paths, a.asset_id)
+    if a.end is not None and a.end <= a.start:
+        sys.exit(f"--end ({a.end}) must be greater than --start ({a.start})")
+    duration = match.get("duration_seconds")
+    if duration and a.start >= duration:
+        sys.exit(f"--start ({a.start}s) is at/past this asset's own duration_seconds ({duration}s)")
+    record = AssetRecord(**{k: v for k, v in match.items() if k in AssetRecord.__dataclass_fields__})
+    record.video_start_seconds = a.start
+    record.video_end_seconds = a.end
+    if a.reason:
+        record.reason_for_selection = a.reason
+    append_record(paths["sources"], record)
+    print(f"recorded video_start_seconds={a.start}, video_end_seconds={a.end} for {a.asset_id} in "
+          f"{paths['sources']} -- composer.py's ensure_playable_video() will seek to this segment "
+          f"the next time a scene_plan is generated from this project's asset_manifest.json")
+
+
 def cmd_set_visual_verification(a: argparse.Namespace) -> None:
     paths = _project_paths(a.project)
-    records = load_records(paths["sources"])
-    idx = next((i for i, r in enumerate(records) if r.get("asset_id") == a.asset_id), None)
-    if idx is None:
-        sys.exit(f"no SOURCES.jsonl record found for asset_id {a.asset_id!r} in {paths['sources']}")
-    record_dict = records[idx]
+    record_dict = _require_source_record(paths, a.asset_id)
     record = AssetRecord(**{k: v for k, v in record_dict.items() if k in AssetRecord.__dataclass_fields__})
     record.visual_verification = {"performed": True, "result": a.result, "reasoning": a.reasoning}
     append_record(paths["sources"], record)
@@ -928,6 +1006,32 @@ def main() -> None:
     sv.add_argument("--result", required=True, choices=["verified", "uncertain", "rejected"])
     sv.add_argument("--reasoning", required=True, help="what was actually seen in the image/frame")
 
+    sf = sp.add_parser("sample-frames", help="video content analysis: pull several frames spread "
+                        "across a long cached video asset in one call, to actually find where the "
+                        "relevant footage is rather than guessing or always using the start of the file")
+    sf.add_argument("--project", required=True)
+    sf.add_argument("--asset-id", required=True, dest="asset_id")
+    sf.add_argument("--out-dir", required=True, dest="out_dir")
+    sf.add_argument("--count", type=int, default=6,
+                     help="number of evenly-spaced frames to extract across the video's own "
+                          "duration_seconds (default 6; ignored if --times is given)")
+    sf.add_argument("--times", default=None,
+                     help="comma-separated explicit timestamps in seconds instead of evenly-spaced "
+                          "sampling, e.g. '10,25.5,60' -- use this for a second, narrower pass once "
+                          "the first evenly-spaced pass has narrowed down roughly where to look")
+
+    sg = sp.add_parser("set-video-segment", help="record the chosen in/out point "
+                        "(video_start_seconds/video_end_seconds) for an already-fetched video "
+                        "asset, once the orchestrating agent has identified which segment of a "
+                        "long source file is actually relevant")
+    sg.add_argument("--project", required=True)
+    sg.add_argument("--asset-id", required=True, dest="asset_id")
+    sg.add_argument("--start", type=float, required=True, help="in-point, in seconds")
+    sg.add_argument("--end", type=float, default=None,
+                     help="out-point, in seconds; omit to use a duration computed from the scene's "
+                          "own narration timing at render time instead of a fixed out-point")
+    sg.add_argument("--reason", default=None, help="one line: why this segment, over the rest of the file")
+
     a = ap.parse_args()
     if a.cmd == "fallback-chain":
         result = cmd_fallback_chain(a)
@@ -936,6 +1040,7 @@ def main() -> None:
     {
         "search": cmd_search, "fetch": cmd_fetch, "report": cmd_report,
         "extract-frame": cmd_extract_frame, "set-visual-verification": cmd_set_visual_verification,
+        "sample-frames": cmd_sample_frames, "set-video-segment": cmd_set_video_segment,
     }[a.cmd](a)
 
 

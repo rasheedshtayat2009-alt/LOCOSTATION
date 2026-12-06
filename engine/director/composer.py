@@ -172,32 +172,55 @@ def _ffprobe_video_codec(path: str) -> "str | None":
 def ensure_playable_video(asset: dict, clips_cache_dir: Path, needed_duration: float) -> str:
     """Returns an absolute path to a web-playable (h264/vp8/vp9/av1) mp4 of
     this asset. If the asset's local_cache_path is already in a web-safe
-    codec, returns it unchanged. Otherwise transcodes (once; cached by
-    asset_id, re-runs are idempotent) a short clip -- just long enough for
-    `needed_duration` plus a little padding, capped to the source's own
-    duration -- into clips_cache_dir, via ffmpeg. This mirrors what was
-    done by hand for the existing demo (projects/steam-to-diesel-demo/
-    render/clips/*.mp4 from the same kind of raw .mpg cache files)."""
+    codec AND no specific in-point was chosen (`video_start_seconds`),
+    returns it unchanged -- the exact previous behavior, so every asset
+    fetched before video_start_seconds/video_end_seconds existed renders
+    identically to before. Otherwise transcodes (once; cached by asset_id
+    *and* the actual start/duration used, so two scenes drawing different
+    segments of the same long source file never collide on the same cache
+    file -- re-runs are idempotent) a clip starting at `video_start_seconds`
+    (default 0, i.e. the start of the file, same as before) via ffmpeg.
+
+    WHY video_start_seconds MATTERS: without it, this function (like every
+    version of it before this phase) always took its excerpt from the very
+    start of the source file, regardless of where in a long archival film
+    the actually-relevant footage is -- exactly the "arbitrary excerpt
+    rather than the exact relevant timestamp" gap the user's own directive
+    named. engine/research/cli.py's `extract-frame`/`set-video-segment`
+    subcommands are how an in/out point actually gets chosen and recorded
+    on the asset record in the first place (see their own docstrings)."""
     src = asset["local_cache_path"]
+    start = float(asset.get("video_start_seconds") or 0.0)
+    end = asset.get("video_end_seconds")
     codec = _ffprobe_video_codec(src)
-    if codec in WEB_SAFE_VIDEO_CODECS:
+    if codec in WEB_SAFE_VIDEO_CODECS and start <= 0:
         return src
 
     clips_cache_dir.mkdir(parents=True, exist_ok=True)
     safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", asset["asset_id"])
-    out_path = clips_cache_dir / f"{safe_id}.mp4"
+
+    src_duration = asset.get("duration_seconds")
+    if end is not None and end > start:
+        clip_duration = end - start
+        if src_duration:
+            clip_duration = min(clip_duration, max(src_duration - start, 0.1))
+    else:
+        remaining = (src_duration - start) if src_duration else None
+        clip_duration = min(remaining, needed_duration + 1.0) if remaining else needed_duration + 1.0
+    clip_duration = max(clip_duration, 0.1)
+
+    out_path = clips_cache_dir / f"{safe_id}_s{start:.3f}_d{clip_duration:.3f}.mp4"
     if out_path.exists():
         return str(out_path)
 
-    src_duration = asset.get("duration_seconds") or needed_duration
-    clip_duration = min(src_duration, needed_duration + 1.0)
-    log(f"[composer] transcoding non-web-safe video asset {asset['asset_id']!r} "
-        f"(codec={codec}) -> {out_path} ({clip_duration:.1f}s)")
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", src, "-t", f"{clip_duration:.3f}",
-         "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", str(out_path)],
-        check=True,
-    )
+    log(f"[composer] {'transcoding' if codec not in WEB_SAFE_VIDEO_CODECS else 'extracting segment from'} "
+        f"video asset {asset['asset_id']!r} (codec={codec}, start={start:.2f}s) -> {out_path} ({clip_duration:.1f}s)")
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    if start > 0:
+        cmd += ["-ss", f"{start:.3f}"]
+    cmd += ["-i", src, "-t", f"{clip_duration:.3f}",
+            "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", str(out_path)]
+    subprocess.run(cmd, check=True)
     return str(out_path)
 
 

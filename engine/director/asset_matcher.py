@@ -99,11 +99,24 @@ def score_asset(sentence_text: str, entities: list[str], asset: dict) -> AssetMa
 def match_asset(sentence_text: str, entities: list[str], manifest: list[dict]) -> "AssetMatch | None":
     """Score every asset in `manifest` against the sentence, return the
     best match if its score clears MIN_MATCH_SCORE, else None (see module
-    docstring -- never force a weak/irrelevant match)."""
+    docstring -- never force a weak/irrelevant match).
+
+    Ties are broken deterministically by asset_id, NOT by manifest list
+    order. Without this, two (or more) assets scoring identically would
+    have whichever happened to appear earliest in the manifest "win" by
+    pure accident of file order -- so adding, removing or re-appending an
+    unrelated record elsewhere in the manifest (e.g. recording a
+    video_start_seconds value, which rewrites that record to the end of
+    SOURCES.jsonl) could silently flip which asset gets chosen for a
+    totally unrelated scene, with no principled reason behind the switch.
+    This was discovered as a real bug, not a hypothetical: see
+    IMPLEMENTATION_STATUS.md Task #29."""
     best: "AssetMatch | None" = None
     for asset in manifest:
         m = score_asset(sentence_text, entities, asset)
-        if best is None or m.score > best.score:
+        if best is None or m.score > best.score or (
+            m.score == best.score and str(asset.get("asset_id", "")) < str(best.asset.get("asset_id", ""))
+        ):
             best = m
     if best is not None and best.score >= MIN_MATCH_SCORE:
         return best
