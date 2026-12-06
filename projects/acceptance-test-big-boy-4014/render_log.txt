@@ -1,0 +1,482 @@
+[run_production] plan: 'Union Pacific Big Boy 4014: The Return of the Giants' -- 52 scene(s), fps=30 size=1920x1080 encoder=libx264 chunk_seconds=10.0
+[run_production] scene 1/52 's01-may-twenty-nineteen' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8s fps=30 frames=240 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-239
+[capture] chunk 1/1 frame 0/240  0.1s
+[capture] chunk 1/1 frame 60/240  4.8s
+[capture] chunk 1/1 frame 120/240  9.8s
+[capture] chunk 1/1 frame 180/240  14.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s01-may-twenty-nineteen.mp4  (240 frames, 22.1s)
+[run_production] scene 2/52 's02-its-enormous-driving' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.2s fps=30 frames=306 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/306  0.1s
+[capture] chunk 1/2 frame 60/306  4.4s
+[capture] chunk 1/2 frame 120/306  9.3s
+[capture] chunk 1/2 frame 180/306  14.1s
+[capture] chunk 1/2 frame 240/306  18.7s
+[capture] rendering chunk 2/2: frames 300-305
+[capture] chunk 2/2 frame 300/306  25.8s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s02-its-enormous-driving.mp4  (306 frames, 26.8s)
+[run_production] scene 3/52 's03-was-union-pacific' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.4s fps=30 frames=252 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-251
+[capture] chunk 1/1 frame 0/252  0.1s
+[capture] chunk 1/1 frame 60/252  4.3s
+[capture] chunk 1/1 frame 120/252  9.2s
+[capture] chunk 1/1 frame 180/252  14.1s
+[capture] chunk 1/1 frame 240/252  18.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s03-was-union-pacific.mp4  (252 frames, 22.3s)
+[run_production] scene 4/52 's04-but-understanding-why' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.6s fps=30 frames=168 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-167
+[capture] chunk 1/1 frame 0/168  0.1s
+[capture] chunk 1/1 frame 60/168  4.8s
+[capture] chunk 1/1 frame 120/168  9.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s04-but-understanding-why.mp4  (168 frames, 16.0s)
+[run_production] scene 5/52 's05-chapter-geography-route' (chapter-transition): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-89
+[capture] chunk 1/1 frame 0/90  0.1s
+[capture] chunk 1/1 frame 60/90  4.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s05-chapter-geography-route.mp4  (90 frames, 10.0s)
+[run_production] scene 6/52 's06-union-pacific-faced' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.28s fps=30 frames=158 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-157
+[capture] chunk 1/1 frame 0/158  0.2s
+[capture] chunk 1/1 frame 60/158  6.4s
+[capture] chunk 1/1 frame 120/158  12.7s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s06-union-pacific-faced.mp4  (158 frames, 19.1s)
+[run_production] scene 7/52 's07-heavy-freight-trains' (fullscreen-footage): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.88s fps=30 frames=176 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-175
+[capture] chunk 1/1 frame 0/176  0.1s
+[capture] chunk 1/1 frame 60/176  14.1s
+[capture] chunk 1/1 frame 120/176  28.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s07-heavy-freight-trains.mp4  (176 frames, 46.2s)
+[run_production] scene 8/52 's08-farther-east-another' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.96s fps=30 frames=149 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-148
+[capture] chunk 1/1 frame 0/149  0.1s
+[capture] chunk 1/1 frame 60/149  4.6s
+[capture] chunk 1/1 frame 120/149  9.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s08-farther-east-another.mp4  (149 frames, 13.8s)
+[run_production] scene 9/52 's09-mountain-gradients-increased' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.52s fps=30 frames=136 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-135
+[capture] chunk 1/1 frame 0/136  0.1s
+[capture] chunk 1/1 frame 60/136  4.6s
+[capture] chunk 1/1 frame 120/136  9.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s09-mountain-gradients-increased.mp4  (136 frames, 13.0s)
+[run_production] scene 10/52 's10-longer-heavier-trains' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.68s fps=30 frames=320 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/320  0.1s
+[capture] chunk 1/2 frame 60/320  4.6s
+[capture] chunk 1/2 frame 120/320  9.6s
+[capture] chunk 1/2 frame 180/320  14.4s
+[capture] chunk 1/2 frame 240/320  19.2s
+[capture] rendering chunk 2/2: frames 300-319
+[capture] chunk 2/2 frame 300/320  26.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s10-longer-heavier-trains.mp4  (320 frames, 28.9s)
+[run_production] scene 11/52 's11-chapter-engineering-mechanical' (chapter-transition): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-89
+[capture] chunk 1/1 frame 0/90  0.1s
+[capture] chunk 1/1 frame 60/90  4.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s11-chapter-engineering-mechanical.mp4  (90 frames, 10.0s)
+[run_production] scene 12/52 's12-union-pacific-needed' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.68s fps=30 frames=260 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-259
+[capture] chunk 1/1 frame 0/260  0.2s
+[capture] chunk 1/1 frame 60/260  6.0s
+[capture] chunk 1/1 frame 120/260  12.3s
+[capture] chunk 1/1 frame 180/260  18.6s
+[capture] chunk 1/1 frame 240/260  24.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s12-union-pacific-needed.mp4  (260 frames, 29.4s)
+[run_production] scene 13/52 's13-working-with-american' (route-map): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.24s fps=30 frames=247 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-246
+[capture] chunk 1/1 frame 0/247  0.1s
+[capture] chunk 1/1 frame 60/247  4.2s
+[capture] chunk 1/1 frame 120/247  8.7s
+[capture] chunk 1/1 frame 180/247  13.2s
+[capture] chunk 1/1 frame 240/247  17.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s13-working-with-american.mp4  (247 frames, 20.5s)
+[run_production] scene 14/52 's14-twenty-big-boy' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.84s fps=30 frames=115 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-114
+[capture] chunk 1/1 frame 0/115  0.3s
+[capture] chunk 1/1 frame 60/115  6.3s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s14-twenty-big-boy.mp4  (115 frames, 14.7s)
+[run_production] scene 15/52 's15-five-more-followed' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.76s fps=30 frames=173 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-172
+[capture] chunk 1/1 frame 0/173  0.1s
+[capture] chunk 1/1 frame 60/173  4.5s
+[capture] chunk 1/1 frame 120/173  9.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s15-five-more-followed.mp4  (173 frames, 15.8s)
+[run_production] scene 16/52 's16-their-most-distinctive' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.72s fps=30 frames=142 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-141
+[capture] chunk 1/1 frame 0/142  0.1s
+[capture] chunk 1/1 frame 60/142  4.5s
+[capture] chunk 1/1 frame 120/142  9.3s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s16-their-most-distinctive.mp4  (142 frames, 13.5s)
+[run_production] scene 17/52 's17-four-leading-wheels' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=2.84s fps=30 frames=85 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-84
+[capture] chunk 1/1 frame 0/85  0.1s
+[capture] chunk 1/1 frame 60/85  4.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s17-four-leading-wheels.mp4  (85 frames, 8.8s)
+[run_production] scene 18/52 's18-behind-them-were' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.56s fps=30 frames=107 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-106
+[capture] chunk 1/1 frame 0/107  0.1s
+[capture] chunk 1/1 frame 60/107  4.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s18-behind-them-were.mp4  (107 frames, 9.9s)
+[run_production] scene 19/52 's19-another-four-wheels' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.8s fps=30 frames=114 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-113
+[capture] chunk 1/1 frame 0/114  0.1s
+[capture] chunk 1/1 frame 60/114  4.2s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s19-another-four-wheels.mp4  (114 frames, 10.7s)
+[run_production] scene 20/52 's20-but-placing-sixteen' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=6.52s fps=30 frames=196 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-195
+[capture] chunk 1/1 frame 0/196  0.1s
+[capture] chunk 1/1 frame 60/196  4.2s
+[capture] chunk 1/1 frame 120/196  8.8s
+[capture] chunk 1/1 frame 180/196  13.3s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s20-but-placing-sixteen.mp4  (196 frames, 17.1s)
+[run_production] scene 21/52 's21-completely-rigid-frame' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.76s fps=30 frames=143 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-142
+[capture] chunk 1/1 frame 0/143  0.1s
+[capture] chunk 1/1 frame 60/143  4.7s
+[capture] chunk 1/1 frame 120/143  9.8s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s21-completely-rigid-frame.mp4  (143 frames, 13.7s)
+[run_production] scene 22/52 's22-solution-was-articulation' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=2.68s fps=30 frames=80 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-79
+[capture] chunk 1/1 frame 0/80  0.1s
+[capture] chunk 1/1 frame 60/80  4.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s22-solution-was-articulation.mp4  (80 frames, 8.3s)
+[run_production] scene 23/52 's23-front-engine-could' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=12.96s fps=30 frames=389 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/389  0.1s
+[capture] chunk 1/2 frame 60/389  4.4s
+[capture] chunk 1/2 frame 120/389  9.3s
+[capture] chunk 1/2 frame 180/389  14.3s
+[capture] chunk 1/2 frame 240/389  19.0s
+[capture] rendering chunk 2/2: frames 300-388
+[capture] chunk 2/2 frame 300/389  26.0s
+[capture] chunk 2/2 frame 360/389  30.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s23-front-engine-could.mp4  (389 frames, 34.9s)
+[run_production] scene 24/52 's24-created-another-challenge' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=2.32s fps=30 frames=70 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-69
+[capture] chunk 1/1 frame 0/70  0.1s
+[capture] chunk 1/1 frame 60/70  4.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s24-created-another-challenge.mp4  (70 frames, 7.4s)
+[run_production] scene 25/52 's25-steam-still-needed' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.08s fps=30 frames=152 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-151
+[capture] chunk 1/1 frame 0/152  0.1s
+[capture] chunk 1/1 frame 60/152  4.6s
+[capture] chunk 1/1 frame 120/152  9.3s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s25-steam-still-needed.mp4  (152 frames, 14.2s)
+[run_production] scene 26/52 's26-engineers-incorporated-flexible' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=9.52s fps=30 frames=286 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-285
+[capture] chunk 1/1 frame 0/286  0.1s
+[capture] chunk 1/1 frame 60/286  4.2s
+[capture] chunk 1/1 frame 120/286  8.8s
+[capture] chunk 1/1 frame 180/286  13.4s
+[capture] chunk 1/1 frame 240/286  18.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s26-engineers-incorporated-flexible.mp4  (286 frames, 24.2s)
+[run_production] scene 27/52 's27-inside-boiler-heat' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.76s fps=30 frames=143 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-142
+[capture] chunk 1/1 frame 0/143  0.1s
+[capture] chunk 1/1 frame 60/143  4.2s
+[capture] chunk 1/1 frame 120/143  9.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s27-inside-boiler-heat.mp4  (143 frames, 13.3s)
+[run_production] scene 28/52 's28-steam-entered-cylinders' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.84s fps=30 frames=145 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-144
+[capture] chunk 1/1 frame 0/145  0.1s
+[capture] chunk 1/1 frame 60/145  4.2s
+[capture] chunk 1/1 frame 120/145  9.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s28-steam-entered-cylinders.mp4  (145 frames, 13.4s)
+[run_production] scene 29/52 's29-connecting-rods-transformed' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7.08s fps=30 frames=212 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-211
+[capture] chunk 1/1 frame 0/212  0.1s
+[capture] chunk 1/1 frame 60/212  4.4s
+[capture] chunk 1/1 frame 120/212  9.1s
+[capture] chunk 1/1 frame 180/212  13.7s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s29-connecting-rods-transformed.mp4  (212 frames, 18.9s)
+[run_production] scene 30/52 's30-each-driving-wheel' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8s fps=30 frames=240 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-239
+[capture] chunk 1/1 frame 0/240  0.1s
+[capture] chunk 1/1 frame 60/240  4.5s
+[capture] chunk 1/1 frame 120/240  9.2s
+[capture] chunk 1/1 frame 180/240  14.2s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s30-each-driving-wheel.mp4  (240 frames, 21.5s)
+[run_production] scene 31/52 's31-tender-carried-water' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.16s fps=30 frames=125 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-124
+[capture] chunk 1/1 frame 0/125  0.1s
+[capture] chunk 1/1 frame 60/125  4.4s
+[capture] chunk 1/1 frame 120/125  9.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s31-tender-carried-water.mp4  (125 frames, 11.8s)
+[run_production] scene 32/52 's32-its-original-configuration' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7.44s fps=30 frames=223 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-222
+[capture] chunk 1/1 frame 0/223  0.1s
+[capture] chunk 1/1 frame 60/223  5.2s
+[capture] chunk 1/1 frame 120/223  10.5s
+[capture] chunk 1/1 frame 180/223  15.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s32-its-original-configuration.mp4  (223 frames, 21.1s)
+[run_production] scene 33/52 's33-yet-despite-its' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7.64s fps=30 frames=229 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-228
+[capture] chunk 1/1 frame 0/229  0.2s
+[capture] chunk 1/1 frame 60/229  6.7s
+[capture] chunk 1/1 frame 120/229  13.7s
+[capture] chunk 1/1 frame 180/229  20.8s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s33-yet-despite-its.mp4  (229 frames, 29.6s)
+[run_production] scene 34/52 's34-steam-locomotives-required' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8s fps=30 frames=240 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-239
+[capture] chunk 1/1 frame 0/240  0.1s
+[capture] chunk 1/1 frame 60/240  4.8s
+[capture] chunk 1/1 frame 120/240  9.8s
+[capture] chunk 1/1 frame 180/240  14.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s34-steam-locomotives-required.mp4  (240 frames, 21.7s)
+[run_production] scene 35/52 's35-diesel-electric-locomotives' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3.6s fps=30 frames=108 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-107
+[capture] chunk 1/1 frame 0/108  0.1s
+[capture] chunk 1/1 frame 60/108  4.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s35-diesel-electric-locomotives.mp4  (108 frames, 10.8s)
+[run_production] scene 36/52 's36-instead-using-steam' (engineering-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.4s fps=30 frames=312 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/312  0.1s
+[capture] chunk 1/2 frame 60/312  4.6s
+[capture] chunk 1/2 frame 120/312  9.4s
+[capture] chunk 1/2 frame 180/312  14.2s
+[capture] chunk 1/2 frame 240/312  19.1s
+[capture] rendering chunk 2/2: frames 300-311
+[capture] chunk 2/2 frame 300/312  26.4s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s36-instead-using-steam.mp4  (312 frames, 28.2s)
+[run_production] scene 37/52 's37-by-end-nineteen' (engineering-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=6.88s fps=30 frames=206 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-205
+[capture] chunk 1/1 frame 0/206  0.1s
+[capture] chunk 1/1 frame 60/206  4.3s
+[capture] chunk 1/1 frame 120/206  9.0s
+[capture] chunk 1/1 frame 180/206  13.8s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s37-by-end-nineteen.mp4  (206 frames, 18.3s)
+[run_production] scene 38/52 's38-number-forty-fourteen' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=7.92s fps=30 frames=238 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-237
+[capture] chunk 1/1 frame 0/238  0.1s
+[capture] chunk 1/1 frame 60/238  4.7s
+[capture] chunk 1/1 frame 120/238  9.5s
+[capture] chunk 1/1 frame 180/238  14.3s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s38-number-forty-fourteen.mp4  (238 frames, 20.9s)
+[run_production] scene 39/52 's39-it-was-preserved' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.32s fps=30 frames=310 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/310  0.1s
+[capture] chunk 1/2 frame 60/310  4.7s
+[capture] chunk 1/2 frame 120/310  9.5s
+[capture] chunk 1/2 frame 180/310  14.4s
+[capture] chunk 1/2 frame 240/310  19.3s
+[capture] rendering chunk 2/2: frames 300-309
+[capture] chunk 2/2 frame 300/310  26.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s39-it-was-preserved.mp4  (310 frames, 27.6s)
+[run_production] scene 40/52 's40-then-twenty-thirteen' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=6.12s fps=30 frames=184 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-183
+[capture] chunk 1/1 frame 0/184  0.2s
+[capture] chunk 1/1 frame 60/184  5.9s
+[capture] chunk 1/1 frame 120/184  12.4s
+[capture] chunk 1/1 frame 180/184  18.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s40-then-twenty-thirteen.mp4  (184 frames, 21.7s)
+[run_production] scene 41/52 's41-chapter-chronology-history' (chapter-transition): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-89
+[capture] chunk 1/1 frame 0/90  0.1s
+[capture] chunk 1/1 frame 60/90  5.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s41-chapter-chronology-history.mp4  (90 frames, 9.9s)
+[run_production] scene 42/52 's42-it-was-transported' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.64s fps=30 frames=259 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-258
+[capture] chunk 1/1 frame 0/259  0.1s
+[capture] chunk 1/1 frame 60/259  4.7s
+[capture] chunk 1/1 frame 120/259  9.6s
+[capture] chunk 1/1 frame 180/259  14.4s
+[capture] chunk 1/1 frame 240/259  19.2s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s42-it-was-transported.mp4  (259 frames, 22.8s)
+[run_production] scene 43/52 's43-chapter-engineering-mechanical' (chapter-transition): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=3s fps=30 frames=90 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-89
+[capture] chunk 1/1 frame 0/90  0.1s
+[capture] chunk 1/1 frame 60/90  4.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s43-chapter-engineering-mechanical.mp4  (90 frames, 9.8s)
+[run_production] scene 44/52 's44-restoration-involved-separating' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=12.48s fps=30 frames=374 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/374  0.1s
+[capture] chunk 1/2 frame 60/374  4.1s
+[capture] chunk 1/2 frame 120/374  8.6s
+[capture] chunk 1/2 frame 180/374  13.3s
+[capture] chunk 1/2 frame 240/374  18.1s
+[capture] rendering chunk 2/2: frames 300-373
+[capture] chunk 2/2 frame 300/374  25.0s
+[capture] chunk 2/2 frame 360/374  29.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s44-restoration-involved-separating.mp4  (374 frames, 32.5s)
+[run_production] scene 45/52 's45-january-twenty-nineteen' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=8.8s fps=30 frames=264 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-263
+[capture] chunk 1/1 frame 0/264  0.1s
+[capture] chunk 1/1 frame 60/264  4.3s
+[capture] chunk 1/1 frame 120/264  9.2s
+[capture] chunk 1/1 frame 180/264  13.9s
+[capture] chunk 1/1 frame 240/264  18.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s45-january-twenty-nineteen.mp4  (264 frames, 22.7s)
+[run_production] scene 46/52 's46-may-number-forty' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.56s fps=30 frames=317 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/317  0.1s
+[capture] chunk 1/2 frame 60/317  4.5s
+[capture] chunk 1/2 frame 120/317  9.3s
+[capture] chunk 1/2 frame 180/317  13.8s
+[capture] chunk 1/2 frame 240/317  18.5s
+[capture] rendering chunk 2/2: frames 300-316
+[capture] chunk 2/2 frame 300/317  25.0s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s46-may-number-forty.mp4  (317 frames, 27.5s)
+[run_production] scene 47/52 's47-twenty-five-big' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5.4s fps=30 frames=162 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-161
+[capture] chunk 1/1 frame 0/162  0.3s
+[capture] chunk 1/1 frame 60/162  6.0s
+[capture] chunk 1/1 frame 120/162  13.1s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s47-twenty-five-big.mp4  (162 frames, 20.3s)
+[run_production] scene 48/52 's48-only-number-forty' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=4.44s fps=30 frames=133 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-132
+[capture] chunk 1/1 frame 0/133  0.1s
+[capture] chunk 1/1 frame 60/133  4.7s
+[capture] chunk 1/1 frame 120/133  9.7s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s48-only-number-forty.mp4  (133 frames, 12.7s)
+[run_production] scene 49/52 's49-its-survival-represents' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=5s fps=30 frames=150 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-149
+[capture] chunk 1/1 frame 0/150  0.1s
+[capture] chunk 1/1 frame 60/150  4.7s
+[capture] chunk 1/1 frame 120/150  9.6s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s49-its-survival-represents.mp4  (150 frames, 14.2s)
+[run_production] scene 50/52 's50-it-preserves-entire' (mechanical-cutaway): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.76s fps=30 frames=323 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/323  0.1s
+[capture] chunk 1/2 frame 60/323  4.3s
+[capture] chunk 1/2 frame 120/323  9.0s
+[capture] chunk 1/2 frame 180/323  13.7s
+[capture] chunk 1/2 frame 240/323  18.4s
+[capture] rendering chunk 2/2: frames 300-322
+[capture] chunk 2/2 frame 300/323  25.9s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s50-it-preserves-entire.mp4  (323 frames, 29.1s)
+[run_production] scene 51/52 's51-modern-locomotives-may' (archival-photo): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=10.04s fps=30 frames=301 size=1920x1080 encoder=libx264 chunks=2 (10s/chunk)
+[capture] rendering chunk 1/2: frames 0-299
+[capture] chunk 1/2 frame 0/301  0.2s
+[capture] chunk 1/2 frame 60/301  6.3s
+[capture] chunk 1/2 frame 120/301  12.9s
+[capture] chunk 1/2 frame 180/301  19.7s
+[capture] chunk 1/2 frame 240/301  26.4s
+[capture] rendering chunk 2/2: frames 300-300
+[capture] chunk 2/2 frame 300/301  35.5s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s51-modern-locomotives-may.mp4  (301 frames, 36.1s)
+[run_production] scene 52/52 's52-more-than-eight' (historical-reconstruction): building + capturing
+[capture] launching headless chromium (/opt/pw-browsers/chromium)
+[capture] DUR=9.32s fps=30 frames=280 size=1920x1080 encoder=libx264 chunks=1 (10s/chunk)
+[capture] rendering chunk 1/1: frames 0-279
+[capture] chunk 1/1 frame 0/280  0.1s
+[capture] chunk 1/1 frame 60/280  4.9s
+[capture] chunk 1/1 frame 120/280  9.7s
+[capture] chunk 1/1 frame 180/280  14.6s
+[capture] chunk 1/1 frame 240/280  19.7s
+[capture] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/scenes/s52-more-than-eight.mp4  (280 frames, 25.2s)
+[run_production] assemble: joining 52 scene segment(s) -> silent_cut.mp4
+[assemble] probing 52 segment(s)...
+[assemble] all segments match: {"codec":"h264","width":1920,"height":1080,"fps":"30/1","pix_fmt":"yuv420p"}
+[assemble] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/silent_cut.mp4
+[mix] video duration: 343.400s
+[mix] building pre-mastering mix (narration/music/SFX)...
+[mix] pass 1: measuring loudness...
+[mix]   measured input_i=-14.74 input_tp=0.06 input_lra=3.20
+[mix] pass 2: mastering to target loudness...
+[mix] verifying mastered output...
+[mix]   verified: -14.00 LUFS integrated, peak -1.0 dB
+[mix] muxing final audio onto /home/user/locostation/projects/acceptance-test-big-boy-4014/render_work/silent_cut.mp4 -> /home/user/locostation/projects/acceptance-test-big-boy-4014/final_video.mp4
+[mix] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/final_video.mp4  (-14.00 LUFS, peak -1.0 dB)
+[run_production] done: /home/user/locostation/projects/acceptance-test-big-boy-4014/final_video.mp4 (52 scenes, 1097.4s total this invocation)
