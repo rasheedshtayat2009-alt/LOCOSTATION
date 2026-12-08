@@ -1,0 +1,38 @@
+{
+ "_note": "Comparison only (styleframe-vs-base): the technique base Visual Investigation's colours, flat lighting and type, drawn by this engine. Loaded with ?tokens=base. Never used for a film.",
+ "color": {
+  "black": "#0B0C0E",
+  "charcoal": "#141619",
+  "paper": "#E4E0D4",
+  "red": "#FF4A2E",
+  "yellow": "#FF4A2E",
+  "panel": "#141619",
+  "desk": "#0B0C0E",
+  "text": "#ECEAE4",
+  "text2": "#8B9097",
+  "faint": "#4A4F57",
+  "hair": "#2E3238",
+  "ink": "#1D1D1B",
+  "ink2": "#4A4F57",
+  "red_text": "#FF4A2E"
+ },
+ "light": {
+  "key_dir": [
+   0,
+   -1
+  ],
+  "shadow_rgba": "rgba(0,0,0,0)",
+  "pool": "rgba(0,0,0,0)",
+  "vignette": 0.0
+ },
+ "grain": {
+  "photo": 0.22,
+  "paper": 0.1
+ },
+ "type": {
+  "display": "PlexCond",
+  "label": "PlexMono",
+  "typewriter": "PlexMono",
+  "band": "PlexCond"
+ }
+}

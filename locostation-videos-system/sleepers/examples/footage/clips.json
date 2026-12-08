@@ -1,0 +1,11 @@
+{
+ "eichmann": {"src": "../raw/raw/eichmann_trial.mpeg", "crop": "686:480:4:0",
+   "note": "Universal-International News, 1961-04-13, 'Trial of Century' (NARA, public domain)",
+   "shots": {"exterior": [5.0, 8.4], "court": [9.3, 12.9], "booth": [15.0, 18.6], "stands": [48.0, 54.6]}},
+ "hoover": {"src": "../raw/raw/hoover_parole.mpeg", "crop": "706:480:8:0",
+   "note": "Universal Newsreel, 1937-10-04, 'G-Man Hoover Blasts Lenient Parole Boards' (NARA, public domain)",
+   "shots": {"speaks": [8.0, 14.4], "range": [68.4, 72.4], "pistol": [85.6, 89.4], "line": [89.95, 91.55]}},
+ "hauptmann": {"src": "../raw/raw/haupt_testifies.mpeg", "crop": "710:480:4:0",
+   "note": "Universal Newsreel, 1935-01-30, Hauptmann on the stand, Flemington N.J. (NARA, public domain)",
+   "shots": {"card": [18.0, 23.0], "stand": [26.4, 35.6]}}
+}

@@ -1,0 +1,10 @@
+{
+ "sleepers_pile_taunton": {"file": "assets/sleepers_pile_taunton.jpg", "tag": "© Neil Owen, Geograph (CC BY-SA 2.0) — “Dug up and disused”, Taunton, 2014", "status": "authentic", "max_scale": 1.6},
+ "runner_beans": {"file": "assets/runner_beans.jpg", "tag": "© Robin Stott, Geograph (CC BY-SA 2.0) — “Runner beans to come”, Warwick, 2024", "status": "authentic", "max_scale": 1.6},
+ "tamping_machine": {"file": "assets/tamping_machine.jpg", "tag": "© Roger Jones, Geograph (CC BY-SA 2.0) — Beccles Loop track renewal, 2012", "status": "authentic", "max_scale": 1.6},
+ "concrete_sleepers": {"file": "assets/concrete_sleepers.jpg", "tag": "© Jaggery, Geograph (CC BY-SA 2.0) — Gowerton railway station, 2015", "status": "authentic", "max_scale": 1.6},
+ "creosoting_plant": {"file": "assets/creosoting_plant.jpg", "tag": "© Chris Allen, Geograph (CC BY-SA 2.0) — Calders Ltd, Brandon, creosoting plant, 1983", "status": "authentic", "max_scale": 1.6},
+ "plastic_sleeper_specimens": {"file": "assets/plastic_sleeper_specimens.jpg", "tag": "Luomala, Halme & Jönkkäri, 2024, Frontiers in Sustainability (CC BY 4.0) — lab test specimens", "status": "illustrative", "max_scale": 1.6},
+ "stockpile_south_meadow_lane": {"file": "assets/stockpile_south_meadow_lane.jpg", "tag": "© Vieve Forward, Geograph (CC BY-SA 2.0) — South Meadow Lane", "status": "authentic", "max_scale": 1.6},
+ "doc_hse_creosote": {"file": "assets/doc_hse_creosote.jpg", "tag": "HSE, GB opinion on the renewal of creosote (biocidal product type 8), Nov 2025, p.22 (cropped) · OGL", "status": "authentic", "max_scale": 1.5}
+}

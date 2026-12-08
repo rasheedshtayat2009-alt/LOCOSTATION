@@ -1,0 +1,112 @@
+{
+ "title": "LOCOSTATION — Sleepers: The Second Life",
+ "vo_file": "audio/vo/vo.wav",
+ "start": 0.0,
+ "tail": 0.0,
+ "lines": [],
+ "events": [
+  {"t": 30.0, "k": "chapter"},
+  {"t": 68.04, "k": "chapter"}
+ ],
+ "scenes": [
+  {
+   "id": "s1", "type": "character", "t0": 0.0, "t1": 16.18,
+   "p": {
+    "photo": "sleepers_pile_taunton", "side": "left", "halftone": false,
+    "print": {"w": 760, "x": 1260, "y": 560, "rot": 0.016},
+    "tagAt": 1.2
+   }
+  },
+  {
+   "id": "s2", "type": "document", "t0": 16.18, "t1": 22.96,
+   "p": {
+    "doc": "doc_hse_creosote",
+    "place": {"w": 1500, "x": 960, "y": 540, "rot": -0.006},
+    "enter": {"type": "rise", "at": 0.05},
+    "shots": [
+     {"t": 0.0, "box": "all"},
+     {"t": 1.1, "box": [50, 740, 2150, 900], "fill": 0.6},
+     {"t": 3.9, "box": [50, 1140, 2150, 1260], "fill": 0.72}
+    ],
+    "marks": [
+     {"t": "hl", "box": [100, 772, 1950, 840], "at": 1.5, "label": "NAMES RAILWAY SLEEPERS EXPLICITLY"},
+     {"t": "hl", "box": [50, 1195, 2000, 1255], "at": "@L3:hazardous-0.2", "c": "red", "label": "‘DISPOSAL AS HAZARDOUS WASTE’"}
+    ],
+    "caption": {"title": "HSE · GB OPINION ON CREOSOTE RENEWAL (2025), P.22", "at": 0.4, "al": "left"},
+    "tagAt": 0.6
+   }
+  },
+  {
+   "id": "s3", "type": "character", "t0": 22.96, "t1": 30.0,
+   "p": {
+    "photo": "runner_beans", "side": "right", "halftone": false,
+    "print": {"w": 700, "x": 660, "y": 540, "rot": -0.018},
+    "tagAt": 1.0
+   }
+  },
+  {
+   "id": "s4", "type": "typography", "t0": 30.0, "t1": 34.06,
+   "p": {
+    "al": "center",
+    "lines": [
+     {"text": "SLEEPERS", "at": 0.1, "s": 100, "f": "display"},
+     {"text": "THE SECOND LIFE", "at": 0.65, "s": 26, "f": "label", "ls": 7, "c": "text2", "caps": true}
+    ],
+    "rule": {"at": 0.95, "w": 200},
+    "bg": {"id": "sleepers_pile_taunton", "a": 0.1}
+   }
+  },
+  {
+   "id": "s5", "type": "character", "t0": 34.06, "t1": 44.38,
+   "p": {
+    "photo": "tamping_machine", "side": "left", "halftone": false,
+    "print": {"w": 780, "x": 1280, "y": 540, "rot": 0.014},
+    "tagAt": 1.0
+   }
+  },
+  {
+   "id": "s6", "type": "character", "t0": 44.38, "t1": 46.86,
+   "p": {
+    "photo": "concrete_sleepers", "side": "right", "halftone": false,
+    "print": {"w": 640, "x": 660, "y": 540, "rot": -0.015},
+    "tagAt": 0.5
+   }
+  },
+  {
+   "id": "s7", "type": "character", "t0": 46.86, "t1": 56.46,
+   "p": {
+    "photo": "creosoting_plant", "side": "left", "halftone": false,
+    "print": {"w": 740, "x": 1280, "y": 540, "rot": 0.017},
+    "tagAt": 1.0
+   }
+  },
+  {
+   "id": "s8", "type": "character", "t0": 56.46, "t1": 64.0,
+   "p": {
+    "photo": "plastic_sleeper_specimens", "side": "right", "halftone": false,
+    "print": {"w": 700, "x": 660, "y": 540, "rot": -0.016},
+    "tagAt": 1.0
+   }
+  },
+  {
+   "id": "s9", "type": "character", "t0": 64.0, "t1": 68.04,
+   "p": {
+    "photo": "stockpile_south_meadow_lane", "side": "left", "halftone": false,
+    "print": {"w": 680, "x": 1260, "y": 540, "rot": 0.015},
+    "tagAt": 0.5
+   }
+  },
+  {
+   "id": "s10", "type": "typography", "t0": 68.04, "t1": 79.0607,
+   "trans": {"type": "band", "dur": 0.6},
+   "p": {
+    "al": "center",
+    "lines": [
+     {"text": "THIS FILM ASKS", "at": 0.2, "s": 22, "f": "label", "ls": 6, "c": "text2", "caps": true},
+     {"text": "WHERE DOES IT GO?", "at": 0.7, "s": 72, "f": "display"}
+    ],
+    "bg": {"id": "stockpile_south_meadow_lane", "a": 0.1}
+   }
+  }
+ ]
+}
