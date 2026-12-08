@@ -1,20 +1,29 @@
-# CREDITS — RASHEED HISTORY VIDEOS SYSTEM (demo reel and engine)
+# CREDITS — LOCOSTATION (engine acceptance test: SP 4449 "Daylight")
 
-## Archive film (part 2 of test.mp4)
+## Archive film
 
-- Universal-International News, "Trial of Century: Eichmann Tried for War Crimes", 13 April 1961. US National Archives (Universal Newsreel library, donated by MCA in 1974), via Internet Archive 1961-04-13_Eichmann_trial. Public domain.
-- Universal Newsreel, "G-Man Hoover Blasts Lenient Parole Boards", Washington D.C. and Quantico, Va., 4 October 1937. Same collection, via Internet Archive 1937-10-04_Hoover_Blasts_Parole_Boards. Public domain.
-- Universal Newsreel, Hauptmann on the stand, Flemington N.J., 30 January 1935. Same collection, via Internet Archive 1935-01-30_Hauptmann_Testifies. Public domain.
-  Shots used: `examples/footage/FOOTAGE_USED.md`. The frames were inverse-telecined, cropped, scaled and lightly denoised. Nothing was colourised, interpolated or AI-processed.
+- Ben Franske, "SP4449 Steam Train Minneapolis MN to La Crosse WI, Raw Video Footage", 2009. Via Internet Archive
+  (`sp4449mpls`). CC BY-SA 4.0. Southern Pacific GS-4 class No. 4449 "Daylight" at a station stop and in motion;
+  clip used for the `on_the_main` footage scene and the `loco_intro` / `daylight_portrait` still frames.
+- Pare Lorentz / US Resettlement Administration, "The Plow That Broke the Plains", 1936 (excerpt). Via Internet
+  Archive (`CEP515`). Public domain. Wide horizon shot of a steam train on the Great Plains, used for the
+  `the_era` interstitial for its establishing atmosphere — not presented as the same locomotive.
+  Shots used, source timecodes and crop/IVTC parameters: `clips.json`.
+
+## Document
+
+- Southern Pacific Lines, "Common Standard Specification CSL-1007, For a 4-8-4 Type Locomotive, Class GS-4 or
+  GS-80", dated 15 June 1940. Digitized via a California State Library collection on Internet Archive
+  (`csl-1007-gs-4-general-description`). No explicit rights statement was found on the source page; carried here
+  as **UNCONFIRMED** status (see `assets/manifest.json`, `SOURCES.jsonl`) and used only for this internal engine
+  acceptance test, not for public release. All dimensions shown on screen (wheel arrangement, cylinder bore and
+  stroke, driving-wheel diameter, boiler pressure, wheelbase, weight) are transcribed verbatim from this document.
 
 ## Maps
 
-- Natural Earth 1:10m vector data and the SR_HR shaded relief raster (naturalearthdata.com). Public domain.
-- Street-level examples: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).
-
-## Voice (part 1 of test.mp4)
-
-- The producer's own narration (ElevenLabs voice, from the 14-criminals episode), used here as a test voice.
+- Natural Earth 1:10m vector data and the SR_HR shaded-relief raster (naturalearthdata.com). Public domain.
+  Baked by `tools/mapbake.py` into `assets/atlas_coast_route.png` for the `coast_route` scene (the Southern
+  Pacific Coast Line corridor, Los Angeles–San Francisco, via San Luis Obispo and the Central Coast).
 
 ## Type
 
@@ -25,9 +34,21 @@ All fonts are under the SIL Open Font License 1.1. The licence texts are in `fon
 - Courier Prime, by Alan Dague-Greene.
 - Oswald, by Vernon Adams and contributors.
 
+## Audio
+
+- Score: CC0 orchestral samples (VSCO 2 Community Edition; Versilian Community Sample Library), synthesised by
+  `core/audio/sampler` from the edit, scored by `audio/mix.py`.
+- Foley: synthesised by `tools/foley.py` from the events the edit describes (wheel, steam, points, paper, pen,
+  marker, chapter).
+- Archive film's own sound (station ambience, steam, crowd) is the real soundtrack of the Ben Franske clip
+  above, mixed in under `p.sound: "full"` for the `on_the_main` scene.
+
 ## Software
 
 - Built on Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar.
-  - Its render tools (still, video, events, readcheck, mux, sheet, srt) are used as they are.
-  - The true-peak limiter in `audio/mix.py` is adapted from a Lemo-Opuscar demo mix (MIT License; © 2026 SecondFirst Pty Ltd, trading as LemoLab).
-- The engine (`engine/`), scene modules, tools and data handling were written for Rasheed History.
+  - Its render, audio-sampler and tooling infrastructure (`core/`, `tools/fetch.sh`) are used as shipped.
+  - The true-peak limiter in `audio/mix.py` is adapted from a Lemo-Opuscar demo mix (MIT License;
+    © 2026 SecondFirst Pty Ltd, trading as LemoLab).
+- The LOCOSTATION style (`engine/tokens.json`, scene modules under `engine/scenes/`, `tools/clipprep.py`'s
+  colour-safe pipeline, the railway sound palette in `tools/foley.py` and `audio/mix.py`) was adapted for this
+  project from the Rasheed History Videos System, built on the same engine.
