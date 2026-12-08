@@ -1,0 +1,50 @@
+{
+ "sleepers_pile_taunton": {
+  "file": "assets/prepared/photos/dug_up_disused_wooden_sleepers_taunton.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Neil Owen, Geograph, CC BY-SA 2.0 — \"Dug up and disused\", Taunton, 2014",
+  "rights": "CC BY-SA 2.0"
+ },
+ "doc_hse_creosote": {
+  "file": "assets/prepared/documents/hse_creosote_sleepers_hazardous_waste.jpg",
+  "kind": "document", "max_scale": 1.5,
+  "credit": "HSE, \"GB opinion on the renewal of the approval of a biocidal active substance — Creosote, Product type 8\", Nov 2025, p.22 (cropped) — Crown copyright / OGL",
+  "rights": "Crown copyright, Open Government Licence v3.0"
+ },
+ "runner_beans": {
+  "file": "assets/prepared/photos/runner_beans_warwick.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Robin Stott, Geograph, CC BY-SA 2.0 — \"Runner beans to come, Warwick\", 2024",
+  "rights": "CC BY-SA 2.0"
+ },
+ "tamping_machine": {
+  "file": "assets/prepared/photos/track_tamping_machine_beccles_loop_2012.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Roger Jones, Geograph, CC BY-SA 2.0 — \"Tamping machine on the newly installed Beccles Loop (1)\", 2012",
+  "rights": "CC BY-SA 2.0"
+ },
+ "concrete_sleepers": {
+  "file": "assets/prepared/photos/concrete_sleepers_gowerton_crop.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Jaggery, Geograph, CC BY-SA 2.0 — \"Concrete sleepers at the edge of Gowerton railway station\", 2015 (cropped)",
+  "rights": "CC BY-SA 2.0"
+ },
+ "creosoting_plant": {
+  "file": "assets/prepared/photos/creosoting_plant_calders_brandon_1983.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Chris Allen, Geograph, CC BY-SA 2.0 — \"Calders Ltd, Brandon - creosoting plant\", 1983",
+  "rights": "CC BY-SA 2.0"
+ },
+ "plastic_sleeper_specimens": {
+  "file": "assets/prepared/photos/plastic_sleeper_test_specimens_luomala2024.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "Luomala, Halme & Jönkkäri, © 2024, \"Reducing the carbon footprint of railway sleepers using recycled plastics\", Frontiers in Sustainability, fig. 7h (cropped) — CC BY 4.0",
+  "rights": "CC BY 4.0"
+ },
+ "stockpile_south_meadow_lane": {
+  "file": "assets/prepared/photos/disused_sleepers_rolling_stock_south_meadow_lane.jpg",
+  "kind": "photo", "max_scale": 1.6,
+  "credit": "© Vieve Forward, Geograph, CC BY-SA 2.0 — \"Disused sleepers and rolling stock near South Meadow Lane\"",
+  "rights": "CC BY-SA 2.0"
+ }
+}

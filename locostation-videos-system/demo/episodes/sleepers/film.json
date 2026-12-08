@@ -1,0 +1,26 @@
+{
+ "fps": 24,
+ "dur": 79.07,
+ "scenes": [
+  { "id": "s1", "type": "photograph", "t0": 0, "t1": 16.18,
+    "p": { "photo": "sleepers_pile_taunton", "box": { "wFrac": 0.6 }, "fy": 0.55 } },
+  { "id": "s2", "type": "document", "t0": 16.18, "t1": 22.96, "trans": { "type": "dissolve", "dur": 0.6 },
+    "p": { "doc": "doc_hse_creosote", "rot": 0 } },
+  { "id": "s3", "type": "photograph", "t0": 22.96, "t1": 30.00, "trans": { "type": "dissolve", "dur": 0.6 },
+    "p": { "photo": "runner_beans", "box": { "wFrac": 0.62 } } },
+  { "id": "s4", "type": "chapter", "t0": 30.00, "t1": 34.06, "trans": { "type": "dissolve", "dur": 0.8 },
+    "p": { "kicker": "LOCOSTATION", "title": "SLEEPERS: THE SECOND LIFE", "al": "center" } },
+  { "id": "s5", "type": "photograph", "t0": 34.06, "t1": 44.38, "trans": { "type": "dissolve", "dur": 0.8 },
+    "p": { "photo": "tamping_machine", "box": { "wFrac": 0.64 } } },
+  { "id": "s6", "type": "photograph", "t0": 44.38, "t1": 46.86,
+    "p": { "photo": "concrete_sleepers", "box": { "wFrac": 0.5 } } },
+  { "id": "s7", "type": "photograph", "t0": 46.86, "t1": 56.46,
+    "p": { "photo": "creosoting_plant", "box": { "wFrac": 0.62 } } },
+  { "id": "s8", "type": "photograph", "t0": 56.46, "t1": 64.00,
+    "p": { "photo": "plastic_sleeper_specimens", "box": { "wFrac": 0.5 } } },
+  { "id": "s9", "type": "photograph", "t0": 64.00, "t1": 68.04,
+    "p": { "photo": "stockpile_south_meadow_lane", "box": { "wFrac": 0.56 } } },
+  { "id": "s10", "type": "chapter", "t0": 68.04, "t1": 79.07, "trans": { "type": "dissolve", "dur": 0.8 },
+    "p": { "kicker": "THIS FILM ASKS", "title": "WHERE DOES IT GO?", "al": "center" } }
+ ]
+}
