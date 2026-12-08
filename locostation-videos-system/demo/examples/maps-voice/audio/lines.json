@@ -1,0 +1,50 @@
+[
+ {
+  "id": "L4",
+  "para": 3,
+  "sec": 1,
+  "text": "Born in New Hampshire in 1861, Holmes studied medicine before eventually settling in Chicago.",
+  "t": 1.0,
+  "end": 6.4
+ },
+ {
+  "id": "L88",
+  "para": 45,
+  "sec": 4,
+  "text": "In October 1933, members of his group arrived at a jail in Lima, Ohio, pretending to be officers.",
+  "t": 8.05,
+  "end": 14.38
+ },
+ {
+  "id": "L90",
+  "para": 46,
+  "sec": 4,
+  "text": "Several months later, Dillinger escaped from another jail in Crown Point, Indiana.",
+  "t": 15.33,
+  "end": 19.33
+ },
+ {
+  "id": "L211",
+  "para": 110,
+  "sec": 9,
+  "text": "Piest worked at a pharmacy in Des Plaines, Illinois.",
+  "t": 20.98,
+  "end": 23.94
+ },
+ {
+  "id": "L144",
+  "para": 75,
+  "sec": 6,
+  "text": "In May 1960, agents of Israel’s intelligence service seized Eichmann in Argentina and secretly transported him to Israel.",
+  "t": 25.59,
+  "end": 32.81
+ },
+ {
+  "id": "L146",
+  "para": 76,
+  "sec": 6,
+  "text": "Eichmann was put on trial in Jerusalem in 1961.",
+  "t": 33.76,
+  "end": 36.68
+ }
+]

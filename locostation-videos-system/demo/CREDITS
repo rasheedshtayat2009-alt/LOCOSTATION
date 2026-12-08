@@ -1,0 +1,33 @@
+# CREDITS — RASHEED HISTORY VIDEOS SYSTEM (demo reel and engine)
+
+## Archive film (part 2 of test.mp4)
+
+- Universal-International News, "Trial of Century: Eichmann Tried for War Crimes", 13 April 1961. US National Archives (Universal Newsreel library, donated by MCA in 1974), via Internet Archive 1961-04-13_Eichmann_trial. Public domain.
+- Universal Newsreel, "G-Man Hoover Blasts Lenient Parole Boards", Washington D.C. and Quantico, Va., 4 October 1937. Same collection, via Internet Archive 1937-10-04_Hoover_Blasts_Parole_Boards. Public domain.
+- Universal Newsreel, Hauptmann on the stand, Flemington N.J., 30 January 1935. Same collection, via Internet Archive 1935-01-30_Hauptmann_Testifies. Public domain.
+  Shots used: `examples/footage/FOOTAGE_USED.md`. The frames were inverse-telecined, cropped, scaled and lightly denoised. Nothing was colourised, interpolated or AI-processed.
+
+## Maps
+
+- Natural Earth 1:10m vector data and the SR_HR shaded relief raster (naturalearthdata.com). Public domain.
+- Street-level examples: © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).
+
+## Voice (part 1 of test.mp4)
+
+- The producer's own narration (ElevenLabs voice, from the 14-criminals episode), used here as a test voice.
+
+## Type
+
+All fonts are under the SIL Open Font License 1.1. The licence texts are in `fonts/`.
+
+- Newsreader, by Production Type.
+- IBM Plex Sans Condensed and IBM Plex Mono, by IBM.
+- Courier Prime, by Alan Dague-Greene.
+- Oswald, by Vernon Adams and contributors.
+
+## Software
+
+- Built on Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar.
+  - Its render tools (still, video, events, readcheck, mux, sheet, srt) are used as they are.
+  - The true-peak limiter in `audio/mix.py` is adapted from a Lemo-Opuscar demo mix (MIT License; © 2026 SecondFirst Pty Ltd, trading as LemoLab).
+- The engine (`engine/`), scene modules, tools and data handling were written for Rasheed History.

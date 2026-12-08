@@ -10,3 +10,10 @@ engine/assets/fonts/*.otf
 *.log
 .DS_Store
 __pycache__/
+# Lemo-Opuscar shared library: sample instrument packs are fetched from the library's GitHub release
+# (sh tools/fetch.sh instruments <lib>), not authored here; re-fetchable, so never committed.
+**/lib/lemo-opuscar/core/audio/instruments/
+**/lib/lemo-opuscar/.release/
+# transient render-lock artifacts left in out/ while core/render/video.mjs is running
+*.mp4.lock
+.*_segs-*/

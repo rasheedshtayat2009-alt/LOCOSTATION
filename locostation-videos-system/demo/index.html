@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LOCOSTATION VIDEOS SYSTEM</title>
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader.ttf) format('truetype');font-weight:200 800;font-style:normal}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.ttf) format('truetype');font-weight:200 800;font-style:italic}
+@font-face{font-family:PlexCond;src:url(fonts/PlexCond-500.ttf) format('truetype');font-weight:500}
+@font-face{font-family:PlexCond;src:url(fonts/PlexCond-600.ttf) format('truetype');font-weight:600}
+@font-face{font-family:PlexMono;src:url(fonts/PlexMono-400.ttf) format('truetype');font-weight:400}
+@font-face{font-family:PlexMono;src:url(fonts/PlexMono-500.ttf) format('truetype');font-weight:500}
+@font-face{font-family:CourierPrime;src:url(fonts/CourierPrime-400.ttf) format('truetype');font-weight:400}
+@font-face{font-family:CourierPrime;src:url(fonts/CourierPrime-700.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Oswald;src:url(fonts/Oswald.ttf) format('truetype');font-weight:200 700}
+html,body{margin:0;background:#101820;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// The page only boots the engine: the story is film.json, the look is engine/tokens.json, the scenes are engine/scenes/*.
+import { start } from './engine/film.js';
+window.EV = [];
+start(document.getElementById('c')).catch(e => { console.error(e); throw e; });
+</script></body></html>

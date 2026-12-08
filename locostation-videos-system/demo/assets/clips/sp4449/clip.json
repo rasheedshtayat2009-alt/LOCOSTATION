@@ -1,0 +1,22 @@
+{
+ "fps": 23.976023976023978,
+ "w": 1924,
+ "h": 1080,
+ "src": "raw/sp4449_station.mp4",
+ "page": null,
+ "sound": true,
+ "shots": {
+  "stop": {
+   "in": 0.0,
+   "out": 24.0,
+   "n": 574,
+   "wav": "stop.wav"
+  },
+  "roll": {
+   "in": 75.0,
+   "out": 112.0,
+   "n": 887,
+   "wav": "roll.wav"
+  }
+ }
+}

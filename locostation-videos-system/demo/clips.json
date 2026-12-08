@@ -1,0 +1,8 @@
+{
+ "sp4449": {"src": "raw/sp4449_station.mp4", "crop": "852:480:0:0",
+   "note": "Ben Franske, 2009, Southern Pacific GS-4 No. 4449 \"Daylight\" excursion, Minneapolis MN to La Crosse WI (Internet Archive sp4449mpls, CC BY-SA 4.0)",
+   "shots": {"stop": [0.0, 24.0], "roll": [75.0, 112.0]}},
+ "steamhorizon": {"src": "raw/steamhorizon.mpg", "crop": "710:474:8:0", "bw": true,
+   "note": "Pare Lorentz, \"The Plow That Broke the Plains\", 1936 (US Resettlement Administration; Internet Archive CEP515, public domain)",
+   "shots": {"horizon": [0.3, 8.6]}}
+}

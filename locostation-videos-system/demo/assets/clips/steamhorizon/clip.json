@@ -1,0 +1,16 @@
+{
+ "fps": 23.976023976023978,
+ "w": 1436,
+ "h": 1080,
+ "src": "raw/steamhorizon.mpg",
+ "page": null,
+ "sound": true,
+ "shots": {
+  "horizon": {
+   "in": 0.3,
+   "out": 8.6,
+   "n": 199,
+   "wav": "horizon.wav"
+  }
+ }
+}
