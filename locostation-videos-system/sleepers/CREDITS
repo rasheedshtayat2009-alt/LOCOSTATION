@@ -1,0 +1,59 @@
+# CREDITS — LOCOSTATION: "Sleepers: The Second Life"
+
+## Photographs
+
+- Neil Owen, "Dug up and disused", Taunton, 2014. Geograph. CC BY-SA 2.0. Pile of removed, creosote-blackened
+  wooden sleepers; opening shot.
+- Robin Stott, "Runner beans to come", Warwick, 2024. Geograph. CC BY-SA 2.0. Runner beans grown up canes next
+  to a raised-bed timber edge; illustrates the voice-over's "same stuff, holding up runner beans" line.
+- Roger Jones, track renewal at the Beccles Loop, 2012. Geograph. CC BY-SA 2.0. A tamping machine and track crew
+  mid-renewal.
+- Jaggery, Gowerton railway station, 2015. Geograph. CC BY-SA 2.0. Concrete sleepers in modern track.
+- Chris Allen, Calders Ltd creosoting plant, Brandon, 1983. Geograph. CC BY-SA 2.0. Original black-and-white
+  photograph, kept black-and-white — not colourised.
+- Luomala, Halme & Jönkkäri (2024), "Recycled polymer composites as a railway sleeper material", Frontiers in
+  Sustainability. CC BY 4.0. Figure panel (h): mechanical test specimens of a recycled-plastic composite,
+  reproduced as published, with its own figure caption box left intact. These are laboratory specimens, not an
+  installed sleeper — see LIMITATIONS.md.
+- Vieve Forward, stockpiled sleepers and rolling stock, South Meadow Lane. Geograph. CC BY-SA 2.0. Closing
+  photograph before the final question card.
+
+## Document
+
+- Health and Safety Executive, "GB opinion on the renewal of creosote (biocidal product type 8)", November 2025,
+  p.22. Crown copyright, Open Government Licence v3.0. Two excerpts are highlighted on screen, both transcribed
+  verbatim: risk-mitigation measure 2 (naming railway sleepers as the explicit exception to the surface-water
+  restriction) and measure 3's closing clause (requiring disposal of recovered creosote as hazardous waste). This
+  is a technical regulatory opinion, not a consumer-facing hazardous-waste notice — see LIMITATIONS.md.
+
+## Narration
+
+- The original "Sleepers" voice-over recording (`raw/vo.mp3`, 79.07s), carried over unedited from the prior
+  build. Word-level timing (`audio/vo/words.json`) comes from `raw/transcript.json`, a faster-whisper `small.en`
+  forced alignment of that same recording. Scene boundaries (`audio/lines.json`) reuse the prior team's
+  hand-verified line breaks, cross-checked against the recording's pause structure, not re-derived from raw ASR
+  segmentation (which does not reliably land on sentence boundaries).
+
+## Type
+
+All fonts are under the SIL Open Font License 1.1. The licence texts are in `fonts/`.
+
+- Newsreader, by Production Type.
+- IBM Plex Sans Condensed and IBM Plex Mono, by IBM.
+- Courier Prime, by Alan Dague-Greene.
+- Oswald, by Vernon Adams and contributors.
+
+## Audio
+
+- Score: CC0 orchestral samples (VSCO 2 Community Edition; Versilian Community Sample Library), synthesised by
+  `core/audio/sampler` from the edit, scored by `audio/mix.py`.
+- Foley: synthesised by `tools/foley.py` from the events the edit describes (paper, chapter) and the two manually
+  placed `chapter` cues at the title and closing cards.
+
+## Software
+
+- Built on Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar.
+  - Its render, audio-sampler and tooling infrastructure (`core/`, `tools/fetch.sh`) are used as shipped.
+- The LOCOSTATION style (`engine/tokens.json`, scene modules under `engine/scenes/`, the railway sound palette in
+  `tools/foley.py` and `audio/mix.py`) is the same adapted build used for the Milestone 1 acceptance test
+  (`../demo/`), copied into this sibling project folder per the engine's one-film-per-folder convention.
