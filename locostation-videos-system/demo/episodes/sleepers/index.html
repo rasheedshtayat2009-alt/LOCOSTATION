@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LOCOSTATION · Sleepers: The Second Life</title>
+<style>
+@font-face{font-family:BarlowCond;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype');font-weight:500}
+@font-face{font-family:BarlowCond;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype');font-weight:600}
+@font-face{font-family:BarlowCond;src:url(fonts/BarlowCondensed-Bold.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:PlexMono;src:url(fonts/IBMPlexMono-Regular.ttf) format('truetype');font-weight:400}
+@font-face{font-family:PlexMono;src:url(fonts/IBMPlexMono-Medium.ttf) format('truetype');font-weight:500}
+html,body{margin:0;background:#101820;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// The page only boots the engine: the story is film.json, the look is engine/tokens.json, the scenes are engine/scenes/*.
+import { start } from './engine/film.js';
+window.EV = [];
+start(document.getElementById('c')).catch(e => { console.error(e); throw e; });
+</script></body></html>
