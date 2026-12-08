@@ -58,6 +58,11 @@
    "type": "character",
    "t0": 0.0,
    "t1": 16.18,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.22
+   },
    "p": {
     "photo": "sleepers_pile_taunton",
     "side": "left",
@@ -86,6 +91,11 @@
    "type": "document",
    "t0": 16.18,
    "t1": 22.96,
+   "trans": {
+    "type": "mask",
+    "dir": "right",
+    "dur": 0.4
+   },
    "p": {
     "doc": "doc_hse_creosote",
     "place": {
@@ -162,6 +172,16 @@
    "type": "character",
    "t0": 22.96,
    "t1": 30.0,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.2
+   },
+   "trans": {
+    "type": "mask",
+    "dir": "left",
+    "dur": 0.4
+   },
    "p": {
     "photo": "runner_beans",
     "side": "right",
@@ -182,6 +202,10 @@
    "type": "typography",
    "t0": 30.0,
    "t1": 34.06,
+   "trans": {
+    "type": "flash",
+    "dur": 0.35
+   },
    "p": {
     "al": "center",
     "lines": [
@@ -216,6 +240,15 @@
    "type": "character",
    "t0": 34.06,
    "t1": 44.38,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.2
+   },
+   "trans": {
+    "type": "focus",
+    "dur": 0.45
+   },
    "p": {
     "photo": "tamping_machine",
     "side": "left",
@@ -236,6 +269,16 @@
    "type": "character",
    "t0": 44.38,
    "t1": 46.86,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.15
+   },
+   "trans": {
+    "type": "mask",
+    "dir": "right",
+    "dur": 0.3
+   },
    "p": {
     "photo": "concrete_sleepers",
     "side": "right",
@@ -253,6 +296,15 @@
    "type": "character",
    "t0": 46.86,
    "t1": 56.46,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.2
+   },
+   "trans": {
+    "type": "focus",
+    "dur": 0.45
+   },
    "p": {
     "photo": "creosoting_plant",
     "side": "left",
@@ -273,6 +325,16 @@
    "type": "character",
    "t0": 56.46,
    "t1": 64.0,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.18
+   },
+   "trans": {
+    "type": "mask",
+    "dir": "left",
+    "dur": 0.4
+   },
    "p": {
     "photo": "plastic_sleeper_specimens",
     "side": "right",
@@ -293,6 +355,16 @@
    "type": "character",
    "t0": 64.0,
    "t1": 68.04,
+   "cam": {
+    "move": "push",
+    "z0": 1.0,
+    "z1": 1.22
+   },
+   "trans": {
+    "type": "mask",
+    "dir": "right",
+    "dur": 0.3
+   },
    "p": {
     "photo": "stockpile_south_meadow_lane",
     "side": "left",
