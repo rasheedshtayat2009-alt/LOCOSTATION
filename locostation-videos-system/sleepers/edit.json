@@ -12,9 +12,11 @@
   {
    "id": "s1", "type": "character", "t0": 0.0, "t1": 16.18,
    "p": {
-    "photo": "sleepers_pile_taunton", "side": "left", "halftone": false,
+    "photo": "sleepers_pile_taunton", "side": "left",
     "print": {"w": 760, "x": 1260, "y": 560, "rot": 0.016},
-    "tagAt": 1.2
+    "card": {"tab": "GEOGRAPH · 2014", "head": "DUG UP AND DISUSED", "lines": ["TAUNTON, SOMERSET"], "at": 1.0},
+    "name": "TAUNTON, SOMERSET", "role": "REMOVED SLEEPERS · 2014", "nameAt": 1.2,
+    "tagAt": 2.4
    }
   },
   {
@@ -39,8 +41,9 @@
   {
    "id": "s3", "type": "character", "t0": 22.96, "t1": 30.0,
    "p": {
-    "photo": "runner_beans", "side": "right", "halftone": false,
+    "photo": "runner_beans", "side": "right",
     "print": {"w": 700, "x": 660, "y": 540, "rot": -0.018},
+    "name": "WARWICK", "role": "ALLOTMENT GARDEN · 2024", "nameAt": 0.6,
     "tagAt": 1.0
    }
   },
@@ -59,15 +62,16 @@
   {
    "id": "s5", "type": "character", "t0": 34.06, "t1": 44.38,
    "p": {
-    "photo": "tamping_machine", "side": "left", "halftone": false,
+    "photo": "tamping_machine", "side": "left",
     "print": {"w": 780, "x": 1280, "y": 540, "rot": 0.014},
+    "name": "BECCLES LOOP", "role": "TRACK RENEWAL · 2012", "nameAt": 0.8,
     "tagAt": 1.0
    }
   },
   {
    "id": "s6", "type": "character", "t0": 44.38, "t1": 46.86,
    "p": {
-    "photo": "concrete_sleepers", "side": "right", "halftone": false,
+    "photo": "concrete_sleepers", "side": "right",
     "print": {"w": 640, "x": 660, "y": 540, "rot": -0.015},
     "tagAt": 0.5
    }
@@ -75,24 +79,27 @@
   {
    "id": "s7", "type": "character", "t0": 46.86, "t1": 56.46,
    "p": {
-    "photo": "creosoting_plant", "side": "left", "halftone": false,
+    "photo": "creosoting_plant", "side": "left",
     "print": {"w": 740, "x": 1280, "y": 540, "rot": 0.017},
+    "name": "BRANDON, SUFFOLK", "role": "CREOSOTING PLANT · 1983", "nameAt": 0.8,
     "tagAt": 1.0
    }
   },
   {
    "id": "s8", "type": "character", "t0": 56.46, "t1": 64.0,
    "p": {
-    "photo": "plastic_sleeper_specimens", "side": "right", "halftone": false,
+    "photo": "plastic_sleeper_specimens", "side": "right",
     "print": {"w": 700, "x": 660, "y": 540, "rot": -0.016},
+    "name": "LABORATORY SPECIMENS", "role": "RECYCLED PLASTIC COMPOSITE · 2024", "nameAt": 0.6,
     "tagAt": 1.0
    }
   },
   {
    "id": "s9", "type": "character", "t0": 64.0, "t1": 68.04,
    "p": {
-    "photo": "stockpile_south_meadow_lane", "side": "left", "halftone": false,
+    "photo": "stockpile_south_meadow_lane", "side": "left",
     "print": {"w": 680, "x": 1260, "y": 540, "rot": 0.015},
+    "name": "SOUTH MEADOW LANE", "role": "STOCKPILED SLEEPERS", "nameAt": 0.4,
     "tagAt": 0.5
    }
   },

@@ -61,14 +61,24 @@
    "p": {
     "photo": "sleepers_pile_taunton",
     "side": "left",
-    "halftone": false,
     "print": {
      "w": 760,
      "x": 1260,
      "y": 560,
      "rot": 0.016
     },
-    "tagAt": 1.2
+    "card": {
+     "tab": "GEOGRAPH · 2014",
+     "head": "DUG UP AND DISUSED",
+     "lines": [
+      "TAUNTON, SOMERSET"
+     ],
+     "at": 1.0
+    },
+    "name": "TAUNTON, SOMERSET",
+    "role": "REMOVED SLEEPERS · 2014",
+    "nameAt": 1.2,
+    "tagAt": 2.4
    }
   },
   {
@@ -155,13 +165,15 @@
    "p": {
     "photo": "runner_beans",
     "side": "right",
-    "halftone": false,
     "print": {
      "w": 700,
      "x": 660,
      "y": 540,
      "rot": -0.018
     },
+    "name": "WARWICK",
+    "role": "ALLOTMENT GARDEN · 2024",
+    "nameAt": 0.6,
     "tagAt": 1.0
    }
   },
@@ -207,13 +219,15 @@
    "p": {
     "photo": "tamping_machine",
     "side": "left",
-    "halftone": false,
     "print": {
      "w": 780,
      "x": 1280,
      "y": 540,
      "rot": 0.014
     },
+    "name": "BECCLES LOOP",
+    "role": "TRACK RENEWAL · 2012",
+    "nameAt": 0.8,
     "tagAt": 1.0
    }
   },
@@ -225,7 +239,6 @@
    "p": {
     "photo": "concrete_sleepers",
     "side": "right",
-    "halftone": false,
     "print": {
      "w": 640,
      "x": 660,
@@ -243,13 +256,15 @@
    "p": {
     "photo": "creosoting_plant",
     "side": "left",
-    "halftone": false,
     "print": {
      "w": 740,
      "x": 1280,
      "y": 540,
      "rot": 0.017
     },
+    "name": "BRANDON, SUFFOLK",
+    "role": "CREOSOTING PLANT · 1983",
+    "nameAt": 0.8,
     "tagAt": 1.0
    }
   },
@@ -261,13 +276,15 @@
    "p": {
     "photo": "plastic_sleeper_specimens",
     "side": "right",
-    "halftone": false,
     "print": {
      "w": 700,
      "x": 660,
      "y": 540,
      "rot": -0.016
     },
+    "name": "LABORATORY SPECIMENS",
+    "role": "RECYCLED PLASTIC COMPOSITE · 2024",
+    "nameAt": 0.6,
     "tagAt": 1.0
    }
   },
@@ -279,13 +296,15 @@
    "p": {
     "photo": "stockpile_south_meadow_lane",
     "side": "left",
-    "halftone": false,
     "print": {
      "w": 680,
      "x": 1260,
      "y": 540,
      "rot": 0.015
     },
+    "name": "SOUTH MEADOW LANE",
+    "role": "STOCKPILED SLEEPERS",
+    "nameAt": 0.4,
     "tagAt": 0.5
    }
   },
