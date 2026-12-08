@@ -1,0 +1,74 @@
+{
+  "ash_pit_roundhouse_chicago_1943": {
+    "file": "assets/prepared/photos/ash_pit_roundhouse_chicago_1943.jpg",
+    "size": [
+      686,
+      903
+    ],
+    "kind": "photo"
+  },
+  "conductor_engineer_corwith_yard_1943": {
+    "file": "assets/prepared/photos/conductor_engineer_corwith_yard_1943.jpg",
+    "size": [
+      704,
+      916
+    ],
+    "kind": "photo"
+  },
+  "locomotive_shops_topeka_1943": {
+    "file": "assets/prepared/photos/locomotive_shops_topeka_1943.jpg",
+    "size": [
+      909,
+      689
+    ],
+    "kind": "photo"
+  },
+  "overhauled_engine_transfer_table_albuquerque_1943": {
+    "file": "assets/prepared/photos/overhauled_engine_transfer_table_albuquerque_1943.jpg",
+    "size": [
+      911,
+      693
+    ],
+    "kind": "photo"
+  },
+  "santa_fe_curve_gleed_az_1943": {
+    "file": "assets/prepared/photos/santa_fe_curve_gleed_az_1943.jpg",
+    "size": [
+      921,
+      697
+    ],
+    "kind": "photo"
+  },
+  "santa_fe_yards_argentine_kansas_1943": {
+    "file": "assets/prepared/photos/santa_fe_yards_argentine_kansas_1943.jpg",
+    "size": [
+      916,
+      698
+    ],
+    "kind": "photo"
+  },
+  "super_chief_albuquerque_1943": {
+    "file": "assets/prepared/photos/super_chief_albuquerque_1943.jpg",
+    "size": [
+      684,
+      904
+    ],
+    "kind": "photo"
+  },
+  "women_wipers_hclass_clinton_iowa_1943": {
+    "file": "assets/prepared/photos/women_wipers_hclass_clinton_iowa_1943.jpg",
+    "size": [
+      915,
+      697
+    ],
+    "kind": "photo"
+  },
+  "locomotive_valve_gear_patent_US355770_1887_fig1": {
+    "file": "assets/prepared/drawings/locomotive_valve_gear_patent_US355770_1887_fig1.png",
+    "size": [
+      2320,
+      3408
+    ],
+    "kind": "document"
+  }
+}

@@ -1,0 +1,57 @@
+{ "fps": 24, "dur": 52.0, "scenes": [
+  { "id":"d1", "type":"footage", "t0":0, "t1":6.0, "p": {
+    "clip": "steam_harpers_ferry", "mode": "full",
+    "shots": [ { "shot": "a", "a": 0, "b": 6.0 } ],
+    "place": "Along the Potomac, WV", "date": "1940" } },
+
+  { "id":"d2", "type":"chapter", "t0":6.0, "t1":11.0, "trans": { "type": "dissolve", "dur": 0.9 }, "p": {
+    "kicker": "LOCOSTATION", "title": "The Santa Fe Line", "sub": "A silent cinematic demonstration — real footage, photographs and drawings, 1887–1943",
+    "al": "left" } },
+
+  { "id":"d3", "type":"footage", "t0":11.0, "t1":17.0, "p": {
+    "clip": "streamliner_approach", "mode": "full",
+    "shots": [ { "shot": "a", "a": 0, "b": 6.0 } ],
+    "place": "Santa Fe streamliner", "date": "1940" } },
+
+  { "id":"d4", "type":"photograph", "t0":17.0, "t1":23.0, "p": {
+    "photo": "conductor_engineer_corwith_yard_1943",
+    "fx": 0.46, "fy": 0.42, "z0": 1.0, "z1": 1.08,
+    "place": "Corwith Yard, Chicago", "date": "1943",
+    "caption": "Conductor and engineer comparing time before departure" } },
+
+  { "id":"d5", "type":"locomotive", "t0":23.0, "t1":29.0, "p": {
+    "photo": "super_chief_albuquerque_1943", "fx": 0.5, "fy": 0.38,
+    "name": "Santa Fe “Super Chief”", "role": "Diesel-electric streamliner · Albuquerque, NM · 1943",
+    "specs": [
+      { "label": "BUILDER", "value": "EMD" },
+      { "label": "TYPE", "value": "DIESEL-ELECTRIC" },
+      { "label": "TRUCK ARRGT.", "value": "A1A-A1A" }
+    ] } },
+
+  { "id":"d6", "type":"footage", "t0":29.0, "t1":34.0, "p": {
+    "clip": "level_crossing", "mode": "full",
+    "shots": [ { "shot": "a", "a": 4.0, "b": 9.0 } ],
+    "place": "A grade crossing, rural America", "date": "1940" } },
+
+  { "id":"d7", "type":"document", "t0":34.0, "t1":39.0, "trans": { "type": "dissolve", "dur": 0.7 }, "p": {
+    "doc": "locomotive_valve_gear_patent_US355770_1887_fig1",
+    "place": "U.S. Patent Office", "date": "1887",
+    "caption": "W. J. Lewis, “Locomotive Valve Gear,” U.S. Patent 355,770" } },
+
+  { "id":"d8", "type":"map", "t0":39.0, "t1":46.0, "trans": { "type": "dissolve", "dur": 0.8 }, "p": {
+    "place": "Santa Fe Railway", "date": "1943",
+    "route": [
+      {"name":"Chicago, IL","lon":-87.6298,"lat":41.8781},
+      {"name":"Kansas City, MO","lon":-94.5786,"lat":39.0997},
+      {"name":"Amarillo, TX","lon":-101.8313,"lat":35.2220},
+      {"name":"Albuquerque, NM","lon":-106.6504,"lat":35.0844},
+      {"name":"Winslow, AZ","lon":-110.6974,"lat":35.0242},
+      {"name":"Barstow, CA","lon":-117.0173,"lat":34.8958},
+      {"name":"Los Angeles, CA","lon":-118.2437,"lat":34.0522}
+    ] } },
+
+  { "id":"d9", "type":"mechanism", "t0":46.0, "t1":52.0, "trans": { "type": "dissolve", "dur": 0.8 }, "p": {
+    "title": "TWO WAYS TO TURN A WHEEL",
+    "sub": "Schematic for illustration, not a measured drawing of one locomotive"
+  } }
+] }

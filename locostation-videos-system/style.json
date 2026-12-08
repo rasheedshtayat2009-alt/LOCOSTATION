@@ -1,0 +1,37 @@
+{
+  "name": "LOCOSTATION — Cinematic Railway Heritage",
+  "status": "provisional — milestone 1 only, not yet registered as a finished style",
+  "slug": "locostation-videos-system",
+  "base_reference": "kino-montage (Opuscar), constructivist elements and aggressive cutting removed",
+  "secondary_references": ["archive-lighttable", "precise-mechanism", "map-explainer", "blueprint", "newsreel"],
+  "architecture_reference": "Rasheed History engine (demo/engine core, camera, transitions, footage playback) — see CHANGES.md",
+  "palette": {
+    "steel_black": "#101820",
+    "industrial_gray": "#34434D",
+    "historical_ivory": "#E7E2D6",
+    "warm_copper": "#C69A52",
+    "rust_accent": "#A84B32"
+  },
+  "type": {
+    "display": "Barlow Condensed",
+    "label": "Inter",
+    "mono": "IBM Plex Mono",
+    "license": "SIL Open Font License 1.1 (all three, via Google Fonts)"
+  },
+  "frame": { "w": 1920, "h": 1080, "fps": 24 },
+  "scene_families_built": [
+    "chapter", "footage(full)", "footage(gate)", "photograph", "photograph(parallax)",
+    "locomotive", "document", "map", "mechanism"
+  ],
+  "scene_families_deferred": [
+    "technical/historical comparison (standalone)", "historical timeline", "dedicated opening/closing montage"
+  ],
+  "do_not": [
+    "evidence-desk aesthetics (rings, authenticity tag chips, halftone backdrop, index cards)",
+    "constructivist diagonal bands / collage wipes",
+    "sepia tint or desaturation of real colour material",
+    "generic wheel-and-piston loops standing in for a different mechanism",
+    "invented railway routes or track geometry presented as real",
+    "AI-generated imagery except as an absolute last resort, clearly labelled"
+  ]
+}
